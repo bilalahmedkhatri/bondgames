@@ -47,16 +47,16 @@ export async function submitGuestPost(
 ): Promise<GuestPostSubmission> {
   const item: GuestPostSubmission = {
     ...data,
-    id: 'gp-' + Date.now(),
+    id: Date.now(),
     status: 'Pending',
     createdAt: new Date().toISOString()
   };
 
-  await runNeonQuery(
-    `INSERT INTO guest_posts (id, title, draft_url, author_name, author_email, author_bio, package_type, payment_method, status, created_at)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+  const res = await runNeonQuery<any>(
+    `INSERT INTO guest_posts (title, draft_url, author_name, author_email, author_bio, package_type, payment_method, status, created_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+     RETURNING id, created_at`,
     [
-      item.id,
       item.title,
       item.draftUrl,
       item.authorName,
@@ -68,6 +68,11 @@ export async function submitGuestPost(
       item.createdAt
     ]
   );
+
+  if (res && res.length > 0) {
+    item.id = res[0].id;
+    if (res[0].created_at) item.createdAt = res[0].created_at;
+  }
 
   guestPostsStore.unshift(item);
   return item;
@@ -98,15 +103,15 @@ export async function submitAdInquiry(
 ): Promise<AdInquiry> {
   const item: AdInquiry = {
     ...data,
-    id: 'ad-' + Date.now(),
+    id: Date.now(),
     createdAt: new Date().toISOString()
   };
 
-  await runNeonQuery(
-    `INSERT INTO ad_inquiries (id, company_name, contact_name, email, budget_range, campaign_objective, message, created_at)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+  const res = await runNeonQuery<any>(
+    `INSERT INTO ad_inquiries (company_name, contact_name, email, budget_range, campaign_objective, message, created_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7)
+     RETURNING id, created_at`,
     [
-      item.id,
       item.companyName,
       item.contactName,
       item.email,
@@ -116,6 +121,11 @@ export async function submitAdInquiry(
       item.createdAt
     ]
   );
+
+  if (res && res.length > 0) {
+    item.id = res[0].id;
+    if (res[0].created_at) item.createdAt = res[0].created_at;
+  }
 
   adInquiriesStore.unshift(item);
   return item;
@@ -144,15 +154,15 @@ export async function submitContactMessage(
 ): Promise<ContactMessage> {
   const item: ContactMessage = {
     ...data,
-    id: 'msg-' + Date.now(),
+    id: Date.now(),
     createdAt: new Date().toISOString()
   };
 
-  await runNeonQuery(
-    `INSERT INTO contact_messages (id, name, email, subject, department, message, created_at)
-     VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+  const res = await runNeonQuery<any>(
+    `INSERT INTO contact_messages (name, email, subject, department, message, created_at)
+     VALUES ($1, $2, $3, $4, $5, $6)
+     RETURNING id, created_at`,
     [
-      item.id,
       item.name,
       item.email,
       item.subject,
@@ -161,6 +171,11 @@ export async function submitContactMessage(
       item.createdAt
     ]
   );
+
+  if (res && res.length > 0) {
+    item.id = res[0].id;
+    if (res[0].created_at) item.createdAt = res[0].created_at;
+  }
 
   contactMessagesStore.unshift(item);
   return item;

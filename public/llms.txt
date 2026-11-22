@@ -1,0 +1,51 @@
+# BondsGame
+
+> BondsGame is a high-performance gaming news, review, and hardware benchmark web portal inspired by IGN, GameSpot, and Polygon, covering PC, PlayStation 5, Xbox Series X, and Nintendo Switch.
+
+BondsGame delivers in-depth editorial journalism, verified hardware frame-rate testing (including flagship GPU benchmarks like RTX 5090 vs RTX 4090), comprehensive game scorecards, and expert walkthrough guides.
+
+Website: https://www.bondsgame.click
+
+## Core Hubs & Sections
+
+- [Latest Gaming News](https://www.bondsgame.click/news): Breaking industry news, studio acquisitions, publisher earnings, and patch breakdowns.
+- [Game Reviews & Scorecards](https://www.bondsgame.click/games): Rigorous editorial reviews, specs requirements, pros/cons, and verified scores (0-10) for AAA and indie releases.
+- [Hardware Testing Lab & Benchmarks](https://www.bondsgame.click/hardware): Real-world in-game FPS measurements across 4K Ultra and 1440p High, architectural deep dives, and flagship GPU showdowns.
+- [Curated Gaming Deals](https://www.bondsgame.click/deals): Verified discounts and bargain vaults across Steam, Epic Games Store, and PlayStation Network.
+- [Editorial Creators & Critics](https://www.bondsgame.click/creators): Official verified editorial staff, hardware test benches, specialized genres, and published dispatches.
+- [Community Hub & Polls](https://www.bondsgame.click/community): Community voting on Game of the Year, active discussions, and gaming debates.
+
+## Editorial Creators & Staff
+
+- [Bilal Ahmed](https://www.bondsgame.click/creators/bilal-ahmed): Full Stack Developer & Technical Architect. Focus: Core web performance, low-latency architecture, serverless infrastructure.
+- [Ashaaz Ahmed](https://www.bondsgame.click/creators/ashaaz-ahmed): Industry & Market Analyst. Focus: Gaming economy, studio M&A, digital storefronts.
+- [Alexender John](https://www.bondsgame.click/creators/alexender-john): Game Expert & Lead Walkthrough Guide. Focus: 100% completion guides, open-world mission mechanics.
+- [Alex Mercer](https://www.bondsgame.click/creators/alex-mercer): Lead Content Creator & Senior Tech Editor. Focus: Unreal Engine 5, ray tracing, DLSS, Souls-like RPGs.
+- [Elena Rostova](https://www.bondsgame.click/creators/elena-rostova): Senior Games Critic & Narrative Specialist. Focus: JRPGs, narrative architecture, psychological horror.
+- [Marcus Thorne](https://www.bondsgame.click/creators/marcus-thorne): Hardware Lab Director & Silicon Analyst. Focus: Frame-time latency, GPU thermals, silicon engineering.
+- [David Chen](https://www.bondsgame.click/creators/david-chen): Competitive & Action Combat Specialist. Focus: Frame data, fighting games, emergent co-op shooters.
+
+## Featured Games & Reviews
+
+- [Black Myth: Wukong](https://www.bondsgame.click/games/black-myth-wukong): Score 9.3/10. Action RPG rendered in Unreal Engine 5. Staff stances and yaoguai boss variety.
+- [Astro Bot](https://www.bondsgame.click/games/astro-bot): Score 9.7/10. 3D Platformer masterpiece celebrating PlayStation heritage with DualSense haptics.
+- [Elden Ring: Shadow of the Erdtree](https://www.bondsgame.click/games/elden-ring-shadow-of-the-erdtree): Score 9.8/10. Monumental expansion redefining vertical world design.
+- [Grand Theft Auto VI](https://www.bondsgame.click/games/gta-vi): Highly anticipated open-world crime thriller set across Vice City and Leonida with PSSR 60FPS mode.
+- [Warhammer 40,000: Space Marine 2](https://www.bondsgame.click/games/warhammer-40k-space-marine-2): Score 8.9/10. Visceral co-op horde shooter powered by Saber Swarm Engine.
+- [Metaphor: ReFantazio](https://www.bondsgame.click/games/metaphor-refantazio): Score 9.4/10. Political fantasy JRPG from Studio Zero / Atlus with 40+ Archetype classes.
+- [Cyberpunk 2077: Phantom Liberty](https://www.bondsgame.click/games/cyberpunk-2077-phantom-liberty): Score 9.5/10. Full path tracing overdrive spy thriller set in Dogtown.
+- [Silent Hill 2 Remake](https://www.bondsgame.click/games/silent-hill-2-remake): Score 9.0/10. Unreal Engine 5 psychological horror masterpiece.
+- [Final Fantasy VII Rebirth](https://www.bondsgame.click/games/final-fantasy-vii-rebirth): Score 9.3/10. Synergy combat and Queen's Blood open-world adventure.
+- [Monster Hunter Wilds](https://www.bondsgame.click/games/monster-hunter-wilds): Score 9.5/10. Dynamic climate shifts, living predator biomes, and Focus Mode.
+
+## Flagship Hardware Testing
+
+- [RTX 5090 vs RTX 4090 Flagship Showdown](https://www.bondsgame.click/hardware): Blackwell GB202 (21,760 CUDA cores, 32GB GDDR7, 512-bit bus, 1,792 GB/s bandwidth) vs Ada Lovelace RTX 4090 in 4K Path Tracing and rasterization.
+
+## Policies & Transparency
+
+- [Editorial Guidelines](https://www.bondsgame.click/editorial-guidelines): Ethics, review scoring methodology, and editorial independence.
+- [Affiliate & Transparency Policy](https://www.bondsgame.click/affiliate-policy): Commercial disclosures and purchase links.
+- [Terms of Service](https://www.bondsgame.click/terms)
+- [Privacy Policy](https://www.bondsgame.click/privacy-policy)
+- [Submit Guest Post](https://www.bondsgame.click/submit-post): Guidelines and editorial submission tiers.

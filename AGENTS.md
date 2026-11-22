@@ -77,9 +77,6 @@ d:/bondgame/
 │   ├── advertise/
 │   │   └── page.tsx            # Media kit, demographic metrics & ad inquiry form
 │   ├── contact/
-│   │   └── page.tsx            # Editorial staff roster & department dispatch form
-│   ├── dashboard/
-│   │   └── page.tsx            # User profile, tracked games watchlist & comments
 │   ├── compare/page.tsx        # Redirects to /hardware
 │   ├── guest-post/page.tsx      # Redirects to /submit-post
 │   ├── terms/page.tsx          # Terms of service & editorial independence policy
@@ -140,8 +137,6 @@ d:/bondgame/
         ├── games.ts            # Game queries, filtering, and slug lookups
         ├── articles.ts         # Article queries, categories, and view increments
         ├── comments.ts         # Comment retrieval, insertion, and upvoting
-        ├── poll.ts             # Community poll retrieval and vote recording
-        ├── dashboard.ts        # User bookmarks, watchlist, and activity log
         └── submissions.ts      # Guest post pitches, ad inquiries, and contact
 ```
 

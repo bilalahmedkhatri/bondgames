@@ -7,27 +7,29 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import { BenchmarkChart } from '@/components/BenchmarkChart';
 import { ArticleCard } from '@/components/ArticleCard';
 import { getArticles } from '@/lib/db/articles';
-import { INITIAL_BENCHMARKS, INITIAL_HARDWARE_COMPARISON } from '@/lib/db/seed-data';
+import { getHardwareBenchmarks, getHardwareComparison } from '@/lib/db/hardware';
 import { Cpu, Zap, HardDrive, CheckCircle2, Sliders, ShieldAlert } from 'lucide-react';
 
 export const metadata = pageMetadata({ "title": "Gaming Hardware Comparisons & Benchmarks", "description": "Compare gaming hardware specifications and explore GPU comparisons, PC performance breakdowns and game system requirements.", "path": "/hardware" });
 
 export default async function HardwarePage() {
-  const articles = await getArticles({ category: 'Hardware' });
+  const [articles, benchmarks, comparison] = await Promise.all([
+    getArticles({ category: 'Hardware' }),
+    getHardwareBenchmarks(),
+    getHardwareComparison(),
+  ]);
 
-  const benchmark4K = INITIAL_BENCHMARKS.map((b) => ({
+  const benchmark4K = benchmarks.map((b) => ({
     hardware: `${b.title} (${b.gpuNote})`,
     score: b.fps4k,
     unit: 'FPS @ 4K Ultra',
   }));
 
-  const benchmark1440p = INITIAL_BENCHMARKS.map((b) => ({
+  const benchmark1440p = benchmarks.map((b) => ({
     hardware: `${b.title} (${b.gpuNote})`,
     score: b.fps1440p,
     unit: 'FPS @ 1440p High',
   }));
-
-  const comparison = INITIAL_HARDWARE_COMPARISON;
 
   return (
     <div className="max-w-7xl mx-auto lg:px-0 md:px-4 p-3 space-y-10">

@@ -14,7 +14,7 @@ function formatCommentDate(value: string) {
 }
 
 export interface CommentItem {
-  id: string;
+  id: string | number;
   author: string;
   authorAvatar?: string;
   content: string;
@@ -25,7 +25,7 @@ export interface CommentItem {
 }
 
 interface CommentSectionProps {
-  targetId: string;
+  targetId: string | number;
   targetType: 'game' | 'article';
   initialComments?: CommentItem[];
   className?: string;

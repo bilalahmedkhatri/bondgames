@@ -1,97 +1,173 @@
-import { neon, neonConfig } from '@neondatabase/serverless';
+/*
+ ============================================================================
+  PREVIOUS NEON CODE (COMMENTED OUT AS PER PROJECT REQUIREMENTS)
+ ============================================================================
+ import { neon, neonConfig } from '@neondatabase/serverless';
+ neonConfig.fetchConnectionCache = true;
 
-// Configure Neon serverless if needed
-neonConfig.fetchConnectionCache = true;
+ const databaseUrl = process.env.DATABASE_URL;
+ export const isNeonConfigured = Boolean(databaseUrl && databaseUrl.trim().length > 0 && !databaseUrl.includes('placeholder'));
+
+ export async function runNeonQuery<T = any>(sqlQuery: string, params: any[] = []): Promise<T[] | null> {
+   if (!isNeonConfigured) return null;
+   try {
+     const sql = neon(databaseUrl!);
+     const result = await (sql as any).query(sqlQuery, params);
+     return result as unknown as T[];
+   } catch (error) {
+     console.warn('[Neon Postgres] Query failed, falling back to local store:', error);
+     return null;
+   }
+ }
+ ============================================================================
+*/
+
+import postgres from 'postgres';
 
 const databaseUrl = process.env.DATABASE_URL;
 
-export const isNeonConfigured = Boolean(databaseUrl && databaseUrl.trim().length > 0 && !databaseUrl.includes('placeholder'));
+// Check if database is configured (valid PostgreSQL / Supabase connection)
+export const isDatabaseConfigured = Boolean(
+  databaseUrl &&
+  databaseUrl.trim().length > 0 &&
+  !databaseUrl.includes('placeholder')
+);
 
-/**
- * Executes a SQL query against Neon Postgres if configured, otherwise returns null.
- */
-export async function runNeonQuery<T = any>(sqlQuery: string, params: any[] = []): Promise<T[] | null> {
-  if (!isNeonConfigured) {
-    return null;
-  }
+// Backward compatibility alias for modules expecting isNeonConfigured
+export const isNeonConfigured = isDatabaseConfigured;
+
+// Global singleton to prevent pool exhaustion in Next.js development / serverless functions
+const globalForDb = globalThis as typeof globalThis & {
+  bondsGameSql?: ReturnType<typeof postgres>;
+};
+
+function getSqlClient() {
+  if (!isDatabaseConfigured) return null;
+  if (globalForDb.bondsGameSql) return globalForDb.bondsGameSql;
 
   try {
-    const sql = neon(databaseUrl!);
-    const result = await (sql as any).query(sqlQuery, params);
-    return result as unknown as T[];
-  } catch (error) {
-    console.warn('[Neon Postgres] Query failed, falling back to local store:', error);
+    const url = new URL(databaseUrl!);
+    const isPooler =
+      process.env.BLOG_DATABASE_POOLER === 'true' ||
+      /pooler|pgbouncer|-pooler/i.test(url.hostname) ||
+      url.port === '6543';
+
+    globalForDb.bondsGameSql = postgres(databaseUrl!, {
+      prepare: false, // Essential for PgBouncer / Supabase transaction pooler
+      max: isPooler ? 3 : 5,
+      connect_timeout: 8,
+      idle_timeout: 20,
+      ssl: 'require',
+      onnotice: () => {},
+    });
+
+    return globalForDb.bondsGameSql;
+  } catch (err) {
+    console.error('[Database] Failed to initialize connection pool:', err);
     return null;
   }
 }
 
 /**
- * Initializes database tables in Neon if connected.
+ * Executes a parameterized SQL query against PostgreSQL / Supabase.
+ * Returns null if database is unconfigured or if query fails (graceful fallback).
  */
-export async function initializeNeonTables() {
-  if (!isNeonConfigured) {
-    return false;
-  }
+export async function runQuery<T = any>(sqlQuery: string, params: any[] = []): Promise<T[] | null> {
+  const sql = getSqlClient();
+  if (!sql) return null;
 
   try {
-    const sql = neon(databaseUrl!);
+    const result = params.length > 0
+      ? await sql.unsafe(sqlQuery, params)
+      : await sql.unsafe(sqlQuery);
+    return result as unknown as T[];
+  } catch (error) {
+    console.warn('[Database / Supabase] Query failed, falling back to local store:', error);
+    return null;
+  }
+}
+
+// Backward compatibility alias for modules importing runNeonQuery
+export const runNeonQuery = runQuery;
+
+/**
+ * Initializes database tables in Supabase / PostgreSQL if connected.
+ * Follows the relational model: creators (parent) -> blog_posts, game_reviews, hardware_benchmarks.
+ * All tables include updated_at.
+ */
+export async function initializeDatabaseTables(): Promise<boolean> {
+  const sql = getSqlClient();
+  if (!sql) return false;
+
+  try {
     await sql`
-      CREATE TABLE IF NOT EXISTS games (
-        id VARCHAR(64) PRIMARY KEY,
+      CREATE TABLE IF NOT EXISTS creators (
+        id SERIAL PRIMARY KEY,
         slug VARCHAR(128) UNIQUE NOT NULL,
-        title VARCHAR(255) NOT NULL,
-        subtitle VARCHAR(255),
-        excerpt TEXT,
+        name VARCHAR(128) NOT NULL,
+        handle VARCHAR(64),
+        role VARCHAR(128) NOT NULL,
+        department VARCHAR(128),
+        location VARCHAR(128),
+        bio TEXT,
+        avatar TEXT,
         cover_image TEXT,
-        hero_image TEXT,
-        genres TEXT[] NOT NULL,
-        platforms TEXT[] NOT NULL,
-        release_date VARCHAR(64),
-        release_status VARCHAR(32),
-        developer VARCHAR(128),
-        publisher VARCHAR(128),
-        rating NUMERIC(3, 1),
-        metacritic_score INT,
-        verdict JSONB,
-        specs JSONB,
-        purchase_links JSONB,
-        is_featured BOOLEAN DEFAULT FALSE,
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+        hardware_rig JSONB,
+        socials JSONB,
+        specialties TEXT[],
+        verified BOOLEAN DEFAULT TRUE,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
       );
 
-      CREATE TABLE IF NOT EXISTS articles (
-        id VARCHAR(64) PRIMARY KEY,
-        slug VARCHAR(128) UNIQUE NOT NULL,
-        title VARCHAR(255) NOT NULL,
-        subtitle TEXT,
-        excerpt TEXT,
-        content TEXT NOT NULL,
+      ALTER TABLE blog_posts 
+        ADD COLUMN IF NOT EXISTS creator_id INT REFERENCES creators(id) ON DELETE SET NULL;
+
+      CREATE TABLE IF NOT EXISTS game_reviews (
+        id SERIAL PRIMARY KEY,
+        creator_id INT REFERENCES creators(id) ON DELETE CASCADE,
+        game_title VARCHAR(255) NOT NULL,
+        game_slug VARCHAR(128) NOT NULL,
         cover_image TEXT,
-        category VARCHAR(64) NOT NULL,
-        platform VARCHAR(64),
-        author JSONB NOT NULL,
-        published_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-        read_time VARCHAR(32),
-        comment_count INT DEFAULT 0,
-        view_count INT DEFAULT 0,
-        tags TEXT[],
-        is_lead BOOLEAN DEFAULT FALSE,
-        is_breaking BOOLEAN DEFAULT FALSE
+        hero_image TEXT,
+        genres TEXT[] DEFAULT '{}',
+        platforms TEXT[] DEFAULT '{}',
+        release_date VARCHAR(64),
+        score NUMERIC(3, 1) NOT NULL,
+        verdict_summary TEXT,
+        pros TEXT[] DEFAULT '{}',
+        cons TEXT[] DEFAULT '{}',
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+      );
+
+      CREATE TABLE IF NOT EXISTS hardware_benchmarks (
+        id SERIAL PRIMARY KEY,
+        creator_id INT REFERENCES creators(id) ON DELETE CASCADE,
+        hardware_name VARCHAR(128) NOT NULL,
+        game_title VARCHAR(128) NOT NULL,
+        resolution VARCHAR(32) NOT NULL,
+        fps_score NUMERIC(5, 1) NOT NULL,
+        unit VARCHAR(16) DEFAULT 'FPS',
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
       );
 
       CREATE TABLE IF NOT EXISTS comments (
-        id VARCHAR(64) PRIMARY KEY,
-        article_slug VARCHAR(128) NOT NULL,
+        id SERIAL PRIMARY KEY,
+        target_id VARCHAR(128) NOT NULL,
+        target_type VARCHAR(32) NOT NULL,
         author_name VARCHAR(128) NOT NULL,
         author_avatar TEXT,
         content TEXT NOT NULL,
         upvotes INT DEFAULT 0,
         downvotes INT DEFAULT 0,
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
       );
 
       CREATE TABLE IF NOT EXISTS guest_posts (
-        id VARCHAR(64) PRIMARY KEY,
+        id SERIAL PRIMARY KEY,
         title VARCHAR(255) NOT NULL,
         draft_url TEXT NOT NULL,
         author_name VARCHAR(128) NOT NULL,
@@ -100,28 +176,31 @@ export async function initializeNeonTables() {
         package_type VARCHAR(64) NOT NULL,
         payment_method VARCHAR(64),
         status VARCHAR(32) DEFAULT 'Pending',
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
       );
 
       CREATE TABLE IF NOT EXISTS ad_inquiries (
-        id VARCHAR(64) PRIMARY KEY,
+        id SERIAL PRIMARY KEY,
         company_name VARCHAR(128) NOT NULL,
         contact_name VARCHAR(128) NOT NULL,
         email VARCHAR(128) NOT NULL,
         budget_range VARCHAR(64),
         campaign_objective VARCHAR(128),
         message TEXT,
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
       );
 
       CREATE TABLE IF NOT EXISTS contact_messages (
-        id VARCHAR(64) PRIMARY KEY,
+        id SERIAL PRIMARY KEY,
         name VARCHAR(128) NOT NULL,
         email VARCHAR(128) NOT NULL,
         subject VARCHAR(255) NOT NULL,
         department VARCHAR(64) NOT NULL,
         message TEXT NOT NULL,
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
       );
 
       CREATE TABLE IF NOT EXISTS poll_votes (
@@ -129,7 +208,8 @@ export async function initializeNeonTables() {
         poll_id VARCHAR(64) NOT NULL,
         option_id VARCHAR(64) NOT NULL,
         voter_ip VARCHAR(64),
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
       );
 
       CREATE TABLE IF NOT EXISTS bookmarks (
@@ -138,13 +218,63 @@ export async function initializeNeonTables() {
         item_type VARCHAR(32) NOT NULL,
         item_slug VARCHAR(128) NOT NULL,
         created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
         UNIQUE(user_id, item_type, item_slug)
       );
+
+      CREATE TABLE IF NOT EXISTS games (
+        id SERIAL PRIMARY KEY,
+        slug VARCHAR(128) UNIQUE NOT NULL,
+        title VARCHAR(255) NOT NULL,
+        subtitle VARCHAR(255),
+        description TEXT,
+        excerpt TEXT,
+        cover_image TEXT,
+        hero_image TEXT,
+        genres TEXT[] DEFAULT '{}',
+        platforms TEXT[] DEFAULT '{}',
+        release_date VARCHAR(64),
+        release_status VARCHAR(64) DEFAULT 'Released',
+        developer VARCHAR(128),
+        publisher VARCHAR(128),
+        rating NUMERIC(3, 1),
+        metacritic_score INT,
+        trending BOOLEAN DEFAULT false,
+        is_featured BOOLEAN DEFAULT false,
+        verdict JSONB,
+        specs JSONB,
+        purchase_links JSONB,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+      );
+
+      CREATE TABLE IF NOT EXISTS hardware_comparisons (
+        id SERIAL PRIMARY KEY,
+        slug VARCHAR(128) UNIQUE NOT NULL,
+        title VARCHAR(255) NOT NULL,
+        device_a JSONB NOT NULL,
+        device_b JSONB NOT NULL,
+        metrics JSONB NOT NULL,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+      );
+
+      CREATE TABLE IF NOT EXISTS polls (
+        id SERIAL PRIMARY KEY,
+        slug VARCHAR(128) UNIQUE NOT NULL,
+        question VARCHAR(255) NOT NULL,
+        options JSONB NOT NULL,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+      );
     `;
-    console.log('[Neon Postgres] Tables initialized successfully');
+    console.log('[Supabase / Postgres] Tables initialized successfully');
     return true;
   } catch (error) {
-    console.error('[Neon Postgres] Table initialization failed:', error);
+    console.error('[Supabase / Postgres] Table initialization failed:', error);
     return false;
   }
 }
+
+// Backward compatibility alias
+export const initializeNeonTables = initializeDatabaseTables;

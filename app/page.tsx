@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { getArticles } from '@/lib/db/articles';
 import { getGames } from '@/lib/db/games';
 import { getPoll } from '@/lib/db/poll';
-import { INITIAL_BENCHMARKS, INITIAL_HARDWARE_COMPARISON } from '@/lib/db/seed-data';
+import { getHardwareBenchmarks, getHardwareComparison } from '@/lib/db/hardware';
 
 import { HeroLeadArticle } from '@/components/HeroLeadArticle';
 import { TrendingGamesRail } from '@/components/TrendingGamesRail';
@@ -35,10 +35,12 @@ import {
 export const metadata = pageMetadata({ "title": "Gaming News, Game Reviews & Hardware", "description": "Gaming news, game reviews, PC system requirements, hardware comparisons and gaming deals for PC, PlayStation, Xbox and Nintendo players.", "path": "/" });
 
 export default async function HomePage() {
-  const [articles, games, poll] = await Promise.all([
+  const [articles, games, poll, benchmarks, comparison] = await Promise.all([
     getArticles(),
     getGames(),
     getPoll(),
+    getHardwareBenchmarks(),
+    getHardwareComparison(),
   ]);
 
   const leadArticle = articles.find((a) => a.isLead) || articles[0];
@@ -54,7 +56,7 @@ export default async function HomePage() {
   const sidebarGames = games.filter(game => !shownGameIds.has(game.id)).slice(0, 4);
 
   // Formatted benchmark items for the chart
-  const benchmarkResults = INITIAL_BENCHMARKS.map((b) => ({
+  const benchmarkResults = benchmarks.map((b) => ({
     hardware: `${b.title} (${b.gpuNote})`,
     score: b.fps4k,
     unit: 'FPS @ 4K Ultra',
@@ -179,7 +181,7 @@ export default async function HomePage() {
                 <Zap className="w-3.5 h-3.5" /> Flagship Showdown
               </span>
               <h3 className="font-heading text-lg font-black text-white mt-1">
-                {INITIAL_HARDWARE_COMPARISON.title}
+                {comparison.title}
               </h3>
             </div>
           </div>
@@ -187,32 +189,32 @@ export default async function HomePage() {
           <div className="grid grid-cols-2 gap-4 text-center">
             <div className="p-4 rounded-xl bg-black/40 border border-brand-border space-y-1">
               <span className="text-[10px] uppercase font-mono text-brand-red font-bold">
-                {INITIAL_HARDWARE_COMPARISON.deviceA.tag}
+                {comparison.deviceA.tag}
               </span>
               <p className="font-heading font-black text-white text-base">
-                {INITIAL_HARDWARE_COMPARISON.deviceA.name}
+                {comparison.deviceA.name}
               </p>
               <p className="text-xs font-mono text-emerald-400 font-bold">
-                {INITIAL_HARDWARE_COMPARISON.deviceA.highlightScore}
+                {comparison.deviceA.highlightScore}
               </p>
             </div>
 
             <div className="p-4 rounded-xl bg-black/40 border border-brand-border space-y-1">
               <span className="text-[10px] uppercase font-mono text-brand-cyan font-bold">
-                {INITIAL_HARDWARE_COMPARISON.deviceB.tag}
+                {comparison.deviceB.tag}
               </span>
               <p className="font-heading font-black text-white text-base">
-                {INITIAL_HARDWARE_COMPARISON.deviceB.name}
+                {comparison.deviceB.name}
               </p>
               <p className="text-xs font-mono text-brand-muted">
-                {INITIAL_HARDWARE_COMPARISON.deviceB.highlightScore}
+                {comparison.deviceB.highlightScore}
               </p>
             </div>
           </div>
 
           {/* Quick Metrics */}
           <div className="space-y-2 text-xs font-mono">
-            {INITIAL_HARDWARE_COMPARISON.metrics.slice(0, 4).map((m, i) => (
+            {comparison.metrics.slice(0, 4).map((m, i) => (
               <div
                 key={i}
                 className="flex items-center justify-between p-2 rounded bg-black/20 border border-brand-border/40"

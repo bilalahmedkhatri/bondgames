@@ -19,7 +19,7 @@ export interface PartnerPageContent {
 }
 
 export interface Game {
-  id: string;
+  id: string | number;
   slug: string;
   title: string;
   subtitle?: string;
@@ -101,7 +101,7 @@ export interface Article {
 }
 
 export interface Comment {
-  id: string;
+  id: string | number;
   targetId: string;              // game id or article id
   targetType: 'game' | 'article';
   authorName: string;
@@ -115,7 +115,8 @@ export interface Comment {
 }
 
 export interface HardwareComparison {
-  id: string;
+  id: string | number;
+  slug?: string;
   title: string;
   deviceA: ComparisonDevice;
   deviceB: ComparisonDevice;
@@ -139,7 +140,7 @@ export interface ComparisonMetric {
 }
 
 export interface GuestPostSubmission {
-  id: string;
+  id: string | number;
   title: string;
   draftUrl: string;
   authorName: string;
@@ -152,7 +153,7 @@ export interface GuestPostSubmission {
 }
 
 export interface AdInquiry {
-  id: string;
+  id: string | number;
   companyName: string;
   contactName: string;
   email: string;
@@ -163,7 +164,7 @@ export interface AdInquiry {
 }
 
 export interface ContactMessage {
-  id: string;
+  id: string | number;
   name: string;
   email: string;
   subject: string;
@@ -181,7 +182,8 @@ export interface PollOption {
 }
 
 export interface Poll {
-  id: string;
+  id: string | number;
+  slug?: string;
   question: string;
   options: PollOption[];
   totalVotes: number;
@@ -198,14 +200,6 @@ export interface BenchmarkGame {
   barColor?: string;
 }
 
-export interface DashboardBookmark {
-  id: string;
-  userId: string;
-  targetId: string;
-  targetType: 'game' | 'article';
-  createdAt: string;
-}
-
 export interface CreatorHardware {
   pcBench: string;
   display: string;
@@ -216,6 +210,8 @@ export interface CreatorHardware {
 export interface CreatorSocials {
   youtube?: string;
   twitter?: string;
+  github?: string;
+  linkedin?: string;
   steam?: string;
   discord?: string;
   twitch?: string;
@@ -231,7 +227,7 @@ export interface CreatorStats {
 }
 
 export interface Creator {
-  id: string;
+  id: string | number;
   slug: string;
   name: string;
   handle: string;
@@ -248,4 +244,35 @@ export interface Creator {
   stats: CreatorStats;
   featuredArticleSlugs?: string[];
   featuredGameSlugs?: string[];
+  updatedAt?: string;
+}
+
+export interface GameReview {
+  id: string | number;
+  creatorId: string | number;
+  gameTitle: string;
+  gameSlug: string;
+  coverImage?: string;
+  heroImage?: string;
+  genres: string[];
+  platforms: string[];
+  releaseDate?: string;
+  score: number;
+  verdictSummary?: string;
+  pros: string[];
+  cons: string[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface HardwareBenchmarkRow {
+  id: number;
+  creatorId: string | number | null;
+  hardwareName: string;
+  gameTitle: string;
+  resolution: string;
+  fpsScore: number;
+  unit: string;
+  createdAt: string;
+  updatedAt: string;
 }

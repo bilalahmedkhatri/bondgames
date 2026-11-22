@@ -133,13 +133,6 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
             >
               Content Creators & Editorial Team
             </Link>
-            <Link
-              href="/dashboard"
-              onClick={() => setMobileMenuOpen(false)}
-              className="bg-brand-border hover:bg-brand-borderLight text-slate-300 text-center py-2 rounded text-xs font-semibold uppercase transition-colors"
-            >
-              My Dashboard & Bookmarks
-            </Link>
           </div>
         </div>
       )}

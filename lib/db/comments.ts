@@ -127,7 +127,7 @@ export async function addComment(
     return {id:r.id,targetId:r.game_id,targetType:'game',authorName:r.author_name,authorAvatar:r.author_avatar||undefined,content:r.content,upvotes:r.upvotes,downvotes:r.downvotes,createdAt:r.created_at,moderationStatus:r.moderation_status as Comment['moderationStatus']};
   }
   const newComment: Comment = {
-    id: 'c-' + Date.now(),
+    id: Date.now(),
     targetId,
     targetType,
     authorName: authorName.trim() || 'Anonymous Gamer',
@@ -138,11 +138,16 @@ export async function addComment(
     downvotes: 0,
   };
 
-  await runNeonQuery(
-    `INSERT INTO comments (id, target_id, target_type, author_name, author_avatar, content, upvotes, downvotes, created_at)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
-    [newComment.id, newComment.targetId, newComment.targetType, newComment.authorName, newComment.authorAvatar, newComment.content, newComment.upvotes, newComment.downvotes, newComment.createdAt]
+  const res = await runNeonQuery<any>(
+    `INSERT INTO comments (target_id, target_type, author_name, author_avatar, content, upvotes, downvotes, created_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+     RETURNING id`,
+    [newComment.targetId, newComment.targetType, newComment.authorName, newComment.authorAvatar, newComment.content, newComment.upvotes, newComment.downvotes, newComment.createdAt]
   );
+
+  if (res && res.length > 0) {
+    newComment.id = res[0].id;
+  }
 
   commentsStore.unshift(newComment);
   return newComment;

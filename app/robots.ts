@@ -3,8 +3,31 @@ import { absoluteUrl, isPreview } from '@/lib/seo';
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    // Dashboard remains crawlable so that its noindex directive can be read.
-    rules: { userAgent: '*', allow: '/', disallow: ['/api/'] },
+    rules: [
+      // General search engine web crawlers (Google, Bing, DuckDuckGo, etc.)
+      {
+        userAgent: '*',
+        allow: '/',
+        disallow: ['/api/'],
+      },
+      // Explicit permissions and scope for AI Search & LLM Crawlers
+      {
+        userAgent: [
+          'GPTBot',
+          'ChatGPT-User',
+          'ClaudeBot',
+          'Claude-Web',
+          'PerplexityBot',
+          'Google-Extended',
+          'Applebot-Extended',
+          'Amazonbot',
+          'cohere-ai',
+          'CCBot',
+        ],
+        allow: '/',
+        disallow: ['/api/'],
+      },
+    ],
     ...(isPreview ? {} : { sitemap: absoluteUrl('/sitemap.xml') }),
   };
 }
