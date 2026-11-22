@@ -8,7 +8,11 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/'],
+        disallow: [
+          '/api/',
+          '/games?*',
+          '/news?*',
+        ],
       },
       // Explicit permissions and scope for AI Search & LLM Crawlers
       {
@@ -25,7 +29,11 @@ export default function robots(): MetadataRoute.Robots {
           'CCBot',
         ],
         allow: '/',
-        disallow: ['/api/'],
+        disallow: [
+          '/api/',
+          '/games?*',
+          '/news?*',
+        ],
       },
     ],
     ...(isPreview ? {} : { sitemap: absoluteUrl('/sitemap.xml') }),

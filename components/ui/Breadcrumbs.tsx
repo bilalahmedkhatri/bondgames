@@ -45,6 +45,7 @@ export function Breadcrumbs({ items, className = '' }: BreadcrumbsProps) {
                 {item.href && !isLast ? (
                   <Link
                     href={item.href}
+                    rel={item.href.includes('?') ? 'nofollow' : undefined}
                     className="hover:text-brand-cyan transition-colors"
                   >
                     {item.label}

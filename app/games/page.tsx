@@ -88,6 +88,7 @@ export default async function GameCataloguePage({ searchParams }: GamesPageProps
               <Link
                 key={g}
                 href={href}
+                rel={href.includes('?') ? 'nofollow' : undefined}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider shrink-0 transition-all border ${isActive
                   ? 'bg-brand-purple text-white border-brand-purple shadow-lg shadow-brand-purple/20'
                   : 'bg-brand-surface text-brand-muted border-brand-border hover:text-white hover:border-slate-700'
@@ -109,6 +110,7 @@ export default async function GameCataloguePage({ searchParams }: GamesPageProps
               <Link
                 key={p}
                 href={href}
+                rel={href.includes('?') ? 'nofollow' : undefined}
                 className={`px-2.5 py-1 rounded text-xs font-mono shrink-0 transition-all border ${isActive
                   ? 'bg-brand-cyan/20 text-brand-cyan border-brand-cyan/60 font-bold'
                   : 'bg-brand-surface text-brand-muted border-brand-border hover:text-white'

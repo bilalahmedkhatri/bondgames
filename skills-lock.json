@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "altorank": {
+      "source": "AltoRank/altorank",
+      "commit": "3030220bda922dd135331492b35d685a962966a9",
+      "sourceType": "github",
+      "skillPath": "skills/altorank/SKILL.md",
+      "computedHash": "7394b78c3c63cd1eadb1915b542668c66413c9f9b1b210df2fe721ef1324ad06"
+    }
+  }
+}

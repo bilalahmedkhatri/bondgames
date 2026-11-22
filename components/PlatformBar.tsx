@@ -27,6 +27,7 @@ export function PlatformBar() {
               <Link
                 key={p.label}
                 href={p.href}
+                rel={p.href.includes('?') ? 'nofollow' : undefined}
                 className="hover:text-white transition-colors flex items-center gap-1.5 whitespace-nowrap text-[11px]"
               >
                 <Icon className={`w-3.5 h-3.5 ${p.color}`} />

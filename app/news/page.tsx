@@ -71,6 +71,7 @@ export default async function NewsHubPage({ searchParams }: NewsPageProps) {
               <Link
                 key={cat.slug}
                 href={href}
+                rel={cat.slug !== 'all' ? 'nofollow' : undefined}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider transition-all border ${isActive
                   ? 'bg-brand-red text-white border-brand-red shadow-lg shadow-brand-red/20'
                   : 'bg-brand-surface text-brand-muted border-brand-border hover:text-white hover:border-slate-700'
@@ -121,9 +122,9 @@ export default async function NewsHubPage({ searchParams }: NewsPageProps) {
             </div>
           )}
           <nav aria-label="News pagination" className="flex justify-between text-brand-cyan text-sm">
-            {result.page > 1 ? <Link href={`/news?page=${result.page - 1}&category=${encodeURIComponent(currentCategory)}`}>Previous</Link> : <span />}
+            {result.page > 1 ? <Link href={`/news?page=${result.page - 1}&category=${encodeURIComponent(currentCategory)}`} rel="nofollow">Previous</Link> : <span />}
             <span className="text-brand-muted">Page {result.page}</span>
-            {result.hasNext && <Link href={`/news?page=${result.page + 1}&category=${encodeURIComponent(currentCategory)}`}>Next</Link>}
+            {result.hasNext && <Link href={`/news?page=${result.page + 1}&category=${encodeURIComponent(currentCategory)}`} rel="nofollow">Next</Link>}
           </nav>
         </div>
 

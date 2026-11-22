@@ -62,7 +62,7 @@ export function Footer() {
             <ul className="space-y-2 text-brand-muted">
               <li><Link href="/" className="hover:text-white transition-colors">Top Stories</Link></li>
               <li><Link href="/games" className="hover:text-white transition-colors">Game Catalogue</Link></li>
-              <li><Link href="/games?sort=rating" className="hover:text-white transition-colors">Game Reviews</Link></li>
+              <li><Link href="/games?sort=rating" rel="nofollow" className="hover:text-white transition-colors">Game Reviews</Link></li>
               <li><Link href="/hardware" className="hover:text-white transition-colors">Hardware Benchmarks</Link></li>
               <li><Link href="/news" className="hover:text-white transition-colors">Live News Wire</Link></li>
             </ul>

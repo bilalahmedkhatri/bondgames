@@ -40,6 +40,7 @@ export function TrendingGamesRail({
         </div>
         <Link
           href="/games?filter=trending"
+          rel="nofollow"
           className="hidden sm:inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-brand-cyan hover:text-white transition-colors"
         >
           View Ranking <ChevronRight className="w-3.5 h-3.5" />
