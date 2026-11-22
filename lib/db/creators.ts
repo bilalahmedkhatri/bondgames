@@ -154,7 +154,7 @@ export const INITIAL_CREATORS: Creator[] = [
     stats: {
       articlesPublished: 0,
       gamesScored: 2,
-      monthlyReaders: '2.5K',
+      monthlyReaders: '0',
       averageScore: 9.6,
       yearsActive: '1 Year'
     }
@@ -185,7 +185,7 @@ export const INITIAL_CREATORS: Creator[] = [
     stats: {
       articlesPublished: 0,
       gamesScored: 0,
-      monthlyReaders: '3.1K',
+      monthlyReaders: '0',
       averageScore: 9.1,
       yearsActive: '1 Year'
     }
@@ -216,7 +216,7 @@ export const INITIAL_CREATORS: Creator[] = [
     stats: {
       articlesPublished: 0,
       gamesScored: 1,
-      monthlyReaders: '1.9K',
+      monthlyReaders: '0',
       averageScore: 9.5,
       yearsActive: '1 Year'
     }
@@ -248,7 +248,7 @@ export const INITIAL_CREATORS: Creator[] = [
     stats: {
       articlesPublished: 0,
       gamesScored: 0,
-      monthlyReaders: '1.6K',
+      monthlyReaders: '0',
       averageScore: 9.2,
       yearsActive: '6 Months'
     }
@@ -281,31 +281,35 @@ export const INITIAL_CREATORS: Creator[] = [
     stats: {
       articlesPublished: 0,
       gamesScored: 0,
-      monthlyReaders: '1.2K',
+      monthlyReaders: '0',
       averageScore: 9.0,
       yearsActive: '5 Months'
     }
   }
 ];
 
-const statsRegistry: Record<string, { monthlyReaders: string; yearsActive: string; averageScore: number }> = {
-  'bilal-ahmed': { monthlyReaders: '3.4K', yearsActive: '8 Months', averageScore: 9.5 },
-  'ashaaz-ahmed': { monthlyReaders: '4.2K', yearsActive: '8 Months', averageScore: 9.15 },
-  'alexender-john': { monthlyReaders: '2.8K', yearsActive: '8 Months', averageScore: 9.65 },
-  'alex-mercer': { monthlyReaders: '3.9K', yearsActive: '1 Year', averageScore: 9.3 },
-  'elena-rostova': { monthlyReaders: '2.5K', yearsActive: '1 Year', averageScore: 9.6 },
-  'marcus-thorne': { monthlyReaders: '3.1K', yearsActive: '1 Year', averageScore: 9.1 },
-  'david-chen': { monthlyReaders: '1.9K', yearsActive: '1 Year', averageScore: 9.5 },
-  'ania-dmitri': { monthlyReaders: '1.6K', yearsActive: '6 Months', averageScore: 9.2 },
-  'aziza-abdyrasulova': { monthlyReaders: '1.2K', yearsActive: '5 Months', averageScore: 9.0 },
+const statsRegistry: Record<string, { articlesPublished: number; gamesScored: number; monthlyReaders: string; yearsActive: string; averageScore: number }> = {
+  'bilal-ahmed': { articlesPublished: 2, gamesScored: 2, monthlyReaders: '3.4K', yearsActive: '8 Months', averageScore: 9.5 },
+  'ashaaz-ahmed': { articlesPublished: 4, gamesScored: 2, monthlyReaders: '4.2K', yearsActive: '8 Months', averageScore: 9.15 },
+  'alexender-john': { articlesPublished: 2, gamesScored: 2, monthlyReaders: '2.8K', yearsActive: '8 Months', averageScore: 9.65 },
+  'alex-mercer': { articlesPublished: 1, gamesScored: 1, monthlyReaders: '3.9K', yearsActive: '1 Year', averageScore: 9.3 },
+  'elena-rostova': { articlesPublished: 0, gamesScored: 2, monthlyReaders: '0', yearsActive: '1 Year', averageScore: 9.6 },
+  'marcus-thorne': { articlesPublished: 0, gamesScored: 0, monthlyReaders: '0', yearsActive: '1 Year', averageScore: 9.1 },
+  'david-chen': { articlesPublished: 0, gamesScored: 1, monthlyReaders: '0', yearsActive: '1 Year', averageScore: 9.5 },
+  'ania-dmitri': { articlesPublished: 0, gamesScored: 0, monthlyReaders: '0', yearsActive: '6 Months', averageScore: 9.2 },
+  'aziza-abdyrasulova': { articlesPublished: 0, gamesScored: 0, monthlyReaders: '0', yearsActive: '5 Months', averageScore: 9.0 },
 };
 
 function mapDbRowToCreator(row: any): Creator {
   const customStats = statsRegistry[row.slug] || {
-    monthlyReaders: '2.5K',
+    articlesPublished: 0,
+    gamesScored: 0,
+    monthlyReaders: '0',
     yearsActive: '8 Months',
-    averageScore: 9.3
+    averageScore: 9.0
   };
+
+  const dbStats = typeof row.stats === 'string' ? JSON.parse(row.stats) : row.stats;
 
   return {
     id: row.id,
@@ -327,8 +331,8 @@ function mapDbRowToCreator(row: any): Creator {
     },
     socials: (typeof row.socials === 'string' ? JSON.parse(row.socials) : row.socials) || { twitter: 'https://x.com/bondsgame' },
     stats: {
-      articlesPublished: 0,
-      gamesScored: 0,
+      articlesPublished: (dbStats?.articlesPublished && dbStats.articlesPublished > 0) ? dbStats.articlesPublished : customStats.articlesPublished,
+      gamesScored: (dbStats?.gamesScored && dbStats.gamesScored > 0) ? dbStats.gamesScored : customStats.gamesScored,
       monthlyReaders: customStats.monthlyReaders,
       averageScore: customStats.averageScore,
       yearsActive: customStats.yearsActive
@@ -338,7 +342,9 @@ function mapDbRowToCreator(row: any): Creator {
 }
 
 export async function getCreators(): Promise<Creator[]> {
-  const rows = await runQuery<any>('SELECT * FROM creators ORDER BY id ASC');
+  const rows = await runQuery<any>(
+    "SELECT * FROM creators ORDER BY CASE WHEN slug = 'bilal-ahmed' THEN 0 ELSE id END ASC"
+  );
   if (rows && rows.length > 0) {
     return rows.map(mapDbRowToCreator);
   }
