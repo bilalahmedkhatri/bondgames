@@ -82,7 +82,7 @@ export function CreatorProfileView({
   }));
 
   // Calculate dynamic metrics strictly for this creator
-  const totalArticles = displayArticles.length;
+  const totalArticles = displayArticles.length > 0 ? displayArticles.length : (creator.stats?.articlesPublished || 0);
   const totalGamesScored = displayGames.length > 0 ? displayGames.length : (creator.stats?.gamesScored || 0);
   const averageRating = displayGames.length > 0 
     ? (displayGames.reduce((acc, g) => acc + (g.rating || 0), 0) / displayGames.length).toFixed(1)
@@ -139,7 +139,8 @@ export function CreatorProfileView({
                   {creator.handle}
                 </span>
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-mono font-bold uppercase bg-brand-red/15 text-brand-red border border-brand-red/40">
-                  <Award className="w-3 h-3" /> Official Editorial Staff
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  {creator.slug === 'bilal-ahmed' ? 'Founder & Platform Architect' : (creator.department || 'Official Editorial Staff')}
                 </span>
               </div>
 
@@ -346,7 +347,7 @@ export function CreatorProfileView({
         <SectionHeader
           title={`Dispatches & Guides by ${creator.name}`}
           subtitle={`Exclusive articles and guides authored by ${creator.name}.`}
-          href="/news"
+          href={displayArticles.length > 0 ? '/news' : undefined}
           viewAllLabel="All News Hub"
           accent="red"
         />
@@ -372,7 +373,7 @@ export function CreatorProfileView({
         <SectionHeader
           title={`Games Scored & Tested by ${creator.name}`}
           subtitle={`Editorial reviews and verified scorecards evaluated by ${creator.name}.`}
-          href="/games"
+          href={displayGames.length > 0 ? '/games' : undefined}
           viewAllLabel="All Games"
           accent="purple"
         />
@@ -398,7 +399,7 @@ export function CreatorProfileView({
         <SectionHeader
           title={`Hardware Lab Benchmarks — ${creator.name}`}
           subtitle={`In-game real-world FPS performance measured on ${creator.name}'s test bench.`}
-          href="/hardware"
+          href={chartResults.length > 0 ? '/hardware' : undefined}
           viewAllLabel="Hardware Hub"
           accent="cyan"
         />

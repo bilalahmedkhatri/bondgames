@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getGameBySlug, getSimilarGames } from '@/lib/db/games';
 import { getCommentsByTarget } from '@/lib/db/comments';
+import { getArticles } from '@/lib/db/articles';
 import { formatGameReleaseDate, formatGameStatus } from '@/lib/game-format';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { RatingBadge } from '@/components/ui/RatingBadge';
@@ -24,6 +25,8 @@ import {
   Layers,
   ChevronRight,
   TrendingUp,
+  Cpu,
+  Newspaper,
 } from 'lucide-react';
 
 interface GamePageProps {
@@ -47,10 +50,23 @@ export default async function GameDetailPage({ params }: GamePageProps) {
     notFound();
   }
 
-  const [comments, relatedGames] = await Promise.all([
+  const [comments, relatedGames, allArticles] = await Promise.all([
     getCommentsByTarget(game.slug, 'game'),
     getSimilarGames(game.slug, 4),
+    getArticles({ limit: 48 }),
   ]);
+
+  const gameKeywords = [
+    game.slug.replace(/-/g, ' '),
+    ...game.title.toLowerCase().split(/\s+/).filter(w => w.length > 3)
+  ];
+
+  const matchedArticles = allArticles.filter(art => {
+    const text = `${art.title} ${art.excerpt} ${(art.tags || []).join(' ')}`.toLowerCase();
+    return gameKeywords.some(kw => text.includes(kw));
+  }).slice(0, 3);
+
+  const relatedArticles = matchedArticles.length > 0 ? matchedArticles : allArticles.slice(0, 2);
 
   const mappedComments = comments.map((c) => ({
     id: c.id,
@@ -176,13 +192,34 @@ export default async function GameDetailPage({ params }: GamePageProps) {
           {/* System Requirements Table */}
           {game.specs && (
             <section className="space-y-4">
-              <div className="flex items-center gap-2">
-                <Monitor className="w-5 h-5 text-brand-cyan" />
-                <h2 className="font-heading text-2xl font-bold text-white">
-                  System Requirements (PC)
-                </h2>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Monitor className="w-5 h-5 text-brand-cyan" />
+                  <h2 className="font-heading text-2xl font-bold text-white">
+                    System Requirements (PC)
+                  </h2>
+                </div>
+                <Link
+                  href="/hardware"
+                  className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono text-brand-cyan hover:text-white bg-brand-cyan/10 hover:bg-brand-cyan/20 border border-brand-cyan/30 px-3 py-1.5 rounded-lg transition-colors"
+                >
+                  <Cpu className="w-3.5 h-3.5" /> Hardware Lab Benchmarks →
+                </Link>
               </div>
               <SpecsTable specs={game.specs} />
+
+              {/* Contextual Hardware Lab Bridge Banner */}
+              <div className="p-4 rounded-xl bg-gradient-to-r from-brand-surface via-brand-surface to-brand-bg border border-brand-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-lg">
+                <div className="text-xs font-mono text-slate-300">
+                  <span className="text-brand-cyan font-bold">Wondering how your rig will perform?</span> Compare RTX 4090, 4080 Super, and next-gen 4K Ultra FPS benchmarks measured in our lab.
+                </div>
+                <Link
+                  href="/hardware"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-brand-cyan hover:text-white bg-brand-cyan/15 hover:bg-brand-cyan/25 border border-brand-cyan/40 px-3.5 py-1.5 rounded-lg transition-colors shrink-0"
+                >
+                  <Cpu className="w-3.5 h-3.5" /> View GPU Benchmarks
+                </Link>
+              </div>
             </section>
           )}
 
@@ -201,7 +238,7 @@ export default async function GameDetailPage({ params }: GamePageProps) {
           </section>
         </div>
 
-        {/* Right Column (4 cols): Quick Info Box + Related Games */}
+        {/* Right Column (4 cols): Quick Info Box + Related Games + Related News */}
         <div className="lg:col-span-4 space-y-8">
           {/* Quick Specifications Card */}
           <div className="bg-brand-surface border border-brand-border rounded-2xl p-6 space-y-4 shadow-xl">
@@ -235,6 +272,38 @@ export default async function GameDetailPage({ params }: GamePageProps) {
               </div>}
             </div>
           </div>
+
+          {/* Contextual News & Editorial Dispatches Bridge */}
+          {relatedArticles.length > 0 && (
+            <div className="bg-brand-surface border border-brand-border rounded-2xl p-6 space-y-4 shadow-xl">
+              <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-white border-b border-brand-border pb-3 flex items-center justify-between">
+                <span className="flex items-center gap-1.5">
+                  <Newspaper className="w-4 h-4 text-brand-red" />
+                  Related News &amp; Coverage
+                </span>
+                <Link href="/news" className="text-xs text-brand-cyan font-mono hover:underline">
+                  All News →
+                </Link>
+              </h3>
+              <div className="space-y-3">
+                {relatedArticles.map((art) => (
+                  <Link
+                    key={art.id}
+                    href={`/news/${art.slug}`}
+                    className="group block p-3 rounded-xl bg-black/30 border border-brand-border/60 hover:border-brand-red/50 hover:bg-brand-surfaceHover transition-all"
+                  >
+                    <div className="flex items-center justify-between text-[10px] font-mono text-brand-cyan mb-1">
+                      <span className="font-bold uppercase">{art.category}</span>
+                      <span className="text-brand-muted">{art.readTime} min read</span>
+                    </div>
+                    <h4 className="font-heading text-xs font-bold text-slate-200 group-hover:text-white transition-colors line-clamp-2 leading-snug">
+                      {art.title}
+                    </h4>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Related Games in Same Genre */}
           {relatedGames.length > 0 && (

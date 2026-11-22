@@ -19,16 +19,33 @@ export default async function HardwarePage() {
     getHardwareComparison(),
   ]);
 
+  const benchmarkGameSlugs: Record<string, string> = {
+    'Black Myth': 'black-myth-wukong',
+    'Cyberpunk': 'cyberpunk-2077-phantom-liberty',
+    'Space Marine': 'warhammer-40k-space-marine-2',
+    'Helldivers': 'helldivers-2',
+    'S.T.A.L.K.E.R.': 'stalker-2-heart-of-chornobyl',
+  };
+
+  const getSlugForBenchmark = (title: string) => {
+    for (const [key, slug] of Object.entries(benchmarkGameSlugs)) {
+      if (title.toLowerCase().includes(key.toLowerCase())) return slug;
+    }
+    return undefined;
+  };
+
   const benchmark4K = benchmarks.map((b) => ({
     hardware: `${b.title} (${b.gpuNote})`,
     score: b.fps4k,
     unit: 'FPS @ 4K Ultra',
+    gameSlug: getSlugForBenchmark(b.title),
   }));
 
   const benchmark1440p = benchmarks.map((b) => ({
     hardware: `${b.title} (${b.gpuNote})`,
     score: b.fps1440p,
     unit: 'FPS @ 1440p High',
+    gameSlug: getSlugForBenchmark(b.title),
   }));
 
   return (
@@ -166,6 +183,9 @@ export default async function HardwarePage() {
             unit="FPS"
           />
         </div>
+        <p className="text-xs font-mono text-brand-muted">
+          💡 <span className="text-white font-semibold">Pro Tip:</span> Click any benchmarked title above to jump directly to its complete game review, score, and verified PC system requirements.
+        </p>
       </section>
 
       {/* Latest Hardware Coverage */}

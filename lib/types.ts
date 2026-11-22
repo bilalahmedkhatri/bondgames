@@ -72,6 +72,8 @@ export interface BenchmarkResult {
   score: number;
   unit?: string;
   resolution?: string;
+  gameSlug?: string;
+  href?: string;
 }
 
 export interface Article {
@@ -86,6 +88,7 @@ export interface Article {
   category: string;
   platform?: string;
   author: string;                // author display name
+  authorSlug?: string;           // creator slug for internal link
   authorAvatar?: string;
   authorRole?: string;
   authorDescription?: string;

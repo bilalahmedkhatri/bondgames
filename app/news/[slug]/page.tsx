@@ -1,6 +1,7 @@
 import React from 'react';
 import { JsonLd } from '@/components/JsonLd';
 import Image from 'next/image';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getPost, listPosts } from '@/lib/blog/queries';
 import { postArticle } from '@/lib/blog/adapter';
@@ -16,7 +17,7 @@ import { CommentSection } from '@/components/CommentSection';
 import { Sidebar } from '@/components/Sidebar';
 import { ArticleCard } from '@/components/ArticleCard';
 import { ArticleCover } from '@/components/ArticleCover';
-import { Tag, CheckCircle2 } from 'lucide-react';
+import { Tag, CheckCircle2, Cpu } from 'lucide-react';
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
@@ -104,6 +105,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-brand-border">
               <AuthorByline
                 author={article.author}
+                authorSlug={article.authorSlug}
                 authorAvatar={article.authorAvatar}
                 authorRole={article.authorRole}
                 publishedAt={article.publishedAt}
@@ -146,23 +148,53 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
             </div>
           )}
 
-          {/* Author Box */}
+          {/* Author Box with Relational Creator Profile Link */}
           <div className="p-6 rounded-2xl bg-brand-surface border border-brand-border flex flex-col sm:flex-row items-center sm:items-start gap-5 shadow-lg">
-            <div className="relative w-16 h-16 rounded-full overflow-hidden border-2 border-brand-red shrink-0 shadow-lg">
-              <Image
-                src={article.authorAvatar || '/social-image'}
-                alt={article.author}
-                fill
-                className="object-cover"
-                sizes="64px"
-              />
-            </div>
-            <div className="space-y-1.5 text-center sm:text-left">
+            {article.authorSlug ? (
+              <Link href={`/creators/${article.authorSlug}`} className="group relative w-16 h-16 rounded-full overflow-hidden border-2 border-brand-red shrink-0 shadow-lg hover:ring-2 hover:ring-brand-red transition-all">
+                <Image
+                  src={article.authorAvatar || '/social-image'}
+                  alt={article.author}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform"
+                  sizes="64px"
+                />
+              </Link>
+            ) : (
+              <div className="relative w-16 h-16 rounded-full overflow-hidden border-2 border-brand-red shrink-0 shadow-lg">
+                <Image
+                  src={article.authorAvatar || '/social-image'}
+                  alt={article.author}
+                  fill
+                  className="object-cover"
+                  sizes="64px"
+                />
+              </div>
+            )}
+            <div className="space-y-1.5 text-center sm:text-left flex-1 min-w-0">
               <div className="flex items-center justify-center sm:justify-start gap-2">
-                <h4 className="font-heading text-lg font-bold text-white">
-                  {article.author}
-                </h4>
+                {article.authorSlug ? (
+                  <Link
+                    href={`/creators/${article.authorSlug}`}
+                    className="font-heading text-lg font-bold text-white hover:text-brand-red transition-colors flex items-center gap-1"
+                    title={`View ${article.author}'s complete editorial portfolio`}
+                  >
+                    <span>{article.author}</span>
+                  </Link>
+                ) : (
+                  <h4 className="font-heading text-lg font-bold text-white">
+                    {article.author}
+                  </h4>
+                )}
                 <CheckCircle2 className="w-4 h-4 text-brand-cyan" />
+                {article.authorSlug && (
+                  <Link
+                    href={`/creators/${article.authorSlug}`}
+                    className="ml-auto hidden sm:inline-flex text-[11px] font-mono text-brand-cyan hover:underline"
+                  >
+                    View Portfolio →
+                  </Link>
+                )}
               </div>
               <p className="text-xs font-mono text-brand-cyan uppercase">
                 {article.authorRole || 'Editorial Staff'}
@@ -210,6 +242,25 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
                   <ArticleCard key={rel.id} article={rel} variant="mini" />
                 ))}
               </div>
+            </div>
+          )}
+
+          {/* Contextual Hardware Lab Callout Bridge */}
+          {(article.category === 'Hardware' || article.platform === 'PC' || article.tags?.some(t => /gpu|rtx|hardware|ps5|benchmark/i.test(t))) && (
+            <div className="bg-brand-surface border border-brand-cyan/30 rounded-xl p-5 space-y-3 shadow-lg">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold text-brand-cyan uppercase">
+                <Cpu className="w-4 h-4 text-brand-cyan" /> Hardware Lab Benchmark Station
+              </div>
+              <p className="text-xs text-slate-300 leading-relaxed font-mono">
+                Explore real-world 4K Ultra and 1440p High FPS benchmarks, GPU teardowns, and RTX 5090 vs RTX 4090 architecture comparisons.
+              </p>
+              <Link
+                href="/hardware"
+                className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-white bg-brand-cyan/20 hover:bg-brand-cyan/30 border border-brand-cyan/40 px-3 py-1.5 rounded-lg transition-colors"
+              >
+                <span>View Hardware Lab</span>
+                <span>→</span>
+              </Link>
             </div>
           )}
         </div>

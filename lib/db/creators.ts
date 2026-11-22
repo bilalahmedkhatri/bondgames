@@ -3,7 +3,7 @@ import { runQuery } from './neon';
 
 export const INITIAL_CREATORS: Creator[] = [
   {
-    id: 'creator-bilal-ahmed',
+    id: 7,
     slug: 'bilal-ahmed',
     name: 'Bilal Ahmed',
     handle: '@bilalahmed_dev',
@@ -35,7 +35,7 @@ export const INITIAL_CREATORS: Creator[] = [
     }
   },
   {
-    id: 'creator-ashaaz-ahmed',
+    id: 1,
     slug: 'ashaaz-ahmed',
     name: 'Ashaaz Ahmed',
     handle: '@ashaaz_insights',
@@ -67,7 +67,7 @@ export const INITIAL_CREATORS: Creator[] = [
     }
   },
   {
-    id: 'creator-alexender-john',
+    id: 2,
     slug: 'alexender-john',
     name: 'Alexender John',
     handle: '@alexender_john',
@@ -98,7 +98,7 @@ export const INITIAL_CREATORS: Creator[] = [
     }
   },
   {
-    id: 'creator-1',
+    id: 3,
     slug: 'alex-mercer',
     name: 'Alex Mercer',
     handle: '@alexmercer_tech',
@@ -129,7 +129,7 @@ export const INITIAL_CREATORS: Creator[] = [
     }
   },
   {
-    id: 'creator-2',
+    id: 4,
     slug: 'elena-rostova',
     name: 'Elena Rostova',
     handle: '@elena_rpgs',
@@ -160,7 +160,7 @@ export const INITIAL_CREATORS: Creator[] = [
     }
   },
   {
-    id: 'creator-3',
+    id: 5,
     slug: 'marcus-thorne',
     name: 'Marcus Thorne',
     handle: '@mthorne_hw',
@@ -191,7 +191,7 @@ export const INITIAL_CREATORS: Creator[] = [
     }
   },
   {
-    id: 'creator-4',
+    id: 6,
     slug: 'david-chen',
     name: 'David Chen',
     handle: '@dchen_games',
@@ -222,7 +222,7 @@ export const INITIAL_CREATORS: Creator[] = [
     }
   },
   {
-    id: 'creator-ania-dmitri',
+    id: 8,
     slug: 'ania-dmitri',
     name: 'Ania Dmitri',
     handle: '@ania_dmitri_dev',
@@ -254,7 +254,7 @@ export const INITIAL_CREATORS: Creator[] = [
     }
   },
   {
-    id: 'creator-aziza-abdyrasulova',
+    id: 9,
     slug: 'aziza-abdyrasulova',
     name: 'Aziza Abdyrasulova',
     handle: '@aziza_backend',
@@ -292,7 +292,7 @@ const statsRegistry: Record<string, { articlesPublished: number; gamesScored: nu
   'bilal-ahmed': { articlesPublished: 2, gamesScored: 2, monthlyReaders: '3.4K', yearsActive: '8 Months', averageScore: 9.5 },
   'ashaaz-ahmed': { articlesPublished: 4, gamesScored: 2, monthlyReaders: '4.2K', yearsActive: '8 Months', averageScore: 9.15 },
   'alexender-john': { articlesPublished: 2, gamesScored: 2, monthlyReaders: '2.8K', yearsActive: '8 Months', averageScore: 9.65 },
-  'alex-mercer': { articlesPublished: 1, gamesScored: 1, monthlyReaders: '3.9K', yearsActive: '1 Year', averageScore: 9.3 },
+  'alex-mercer': { articlesPublished: 0, gamesScored: 1, monthlyReaders: '3.9K', yearsActive: '1 Year', averageScore: 9.3 },
   'elena-rostova': { articlesPublished: 0, gamesScored: 2, monthlyReaders: '0', yearsActive: '1 Year', averageScore: 9.6 },
   'marcus-thorne': { articlesPublished: 0, gamesScored: 0, monthlyReaders: '0', yearsActive: '1 Year', averageScore: 9.1 },
   'david-chen': { articlesPublished: 0, gamesScored: 1, monthlyReaders: '0', yearsActive: '1 Year', averageScore: 9.5 },

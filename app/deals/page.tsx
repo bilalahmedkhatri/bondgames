@@ -22,6 +22,7 @@ interface DealItem {
   url: string;
   expiry: string;
   genre: string;
+  gameSlug?: string;
 }
 
 const DEALS_LIST: DealItem[] = [
@@ -36,6 +37,7 @@ const DEALS_LIST: DealItem[] = [
     url: 'https://store.steampowered.com/app/1091500/Cyberpunk_2077/',
     expiry: 'Ends Sunday',
     genre: 'Action RPG',
+    gameSlug: 'cyberpunk-2077-phantom-liberty',
   },
   {
     id: 'd-2',
@@ -186,14 +188,25 @@ export default async function DealsPage() {
                 <span className="text-brand-muted flex items-center gap-1">
                   <Clock className="w-3 h-3 text-brand-amber" /> {deal.expiry}
                 </span>
-                <a
-                  href={deal.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500 hover:text-black font-bold transition-all"
-                >
-                  Get Deal <ExternalLink className="w-3 h-3" />
-                </a>
+                <div className="flex items-center gap-2">
+                  {deal.gameSlug && (
+                    <Link
+                      href={`/games/${deal.gameSlug}`}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-brand-surface border border-brand-border text-xs text-slate-300 hover:text-brand-cyan hover:border-brand-cyan/40 transition-colors"
+                      title="Read our full editorial review"
+                    >
+                      Read Review
+                    </Link>
+                  )}
+                  <a
+                    href={deal.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500 hover:text-black font-bold transition-all"
+                  >
+                    Get Deal <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
               </div>
             </div>
           ))}

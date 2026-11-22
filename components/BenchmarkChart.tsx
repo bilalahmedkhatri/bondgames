@@ -4,7 +4,9 @@
  * Pure CSS bars — no chart library dependency.
  */
 import React from 'react';
+import Link from 'next/link';
 import type { BenchmarkResult } from '@/lib/types';
+import { ExternalLink } from 'lucide-react';
 
 interface BenchmarkChartProps {
   results: BenchmarkResult[];
@@ -37,7 +39,18 @@ export function BenchmarkChart({ results, unit = 'FPS', title, maxValue, classNa
           return (
             <div key={r.hardware}>
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-xs text-slate-300 font-medium truncate pr-2">{r.hardware}</span>
+                {(r.gameSlug || r.href) ? (
+                  <Link
+                    href={r.href || `/games/${r.gameSlug}`}
+                    className="text-xs text-slate-200 font-medium truncate pr-2 hover:text-brand-cyan hover:underline transition-colors flex items-center gap-1 group/benchlink"
+                    title="View game review, metascore, and PC requirements"
+                  >
+                    <span className="truncate">{r.hardware}</span>
+                    <span className="text-[10px] text-brand-cyan opacity-70 group-hover/benchlink:opacity-100 shrink-0">↗</span>
+                  </Link>
+                ) : (
+                  <span className="text-xs text-slate-300 font-medium truncate pr-2">{r.hardware}</span>
+                )}
                 <span className="text-xs font-bold text-white whitespace-nowrap">
                   {r.score.toLocaleString()} <span className="text-muted-text font-normal">{unit}</span>
                 </span>

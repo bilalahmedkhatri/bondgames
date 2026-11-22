@@ -18,11 +18,15 @@ export function postArticle(post: PostRow, document: DocNode | null = null): Art
     return [];
   };
   const authorDescription = post.author_description || (typeof metadata.author_description === 'string' ? metadata.author_description : '');
+  const authorSlug = (typeof metadata.author_slug === 'string' && metadata.author_slug)
+    ? metadata.author_slug
+    : (post.author_name ? post.author_name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') : undefined);
+
   return {
     id: `blog-${post.id}`, slug: post.slug, title: post.title, subtitle: post.excerpt,
     excerpt: post.excerpt, content: '', category: post.category_name || 'News',
     thumbnail: cover || '/social-image', coverImage: cover || '/social-image',
-    author: post.author_name, authorRole: post.author_designation || '', authorDescription,
+    author: post.author_name, authorSlug, authorRole: post.author_designation || '', authorDescription,
     platform: typeof metadata.platform === 'string' ? metadata.platform : undefined,
     isBreaking: metadata.is_breaking === true || metadata.isBreaking === true,
     authorAvatar: mediaUrl(post.author_avatar_url),
