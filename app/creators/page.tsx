@@ -28,13 +28,13 @@ export const metadata: Metadata = {
 
 // Map department → color accent & icon label
 const DEPT_STYLES: Record<string, { accent: string; border: string; pill: string }> = {
-  'Engineering & Core Platform':   { accent: 'text-brand-cyan',   border: 'border-brand-cyan/40',   pill: 'bg-brand-cyan/10 text-brand-cyan border-brand-cyan/30' },
-  'Gaming Economy & M&A':          { accent: 'text-brand-purple', border: 'border-brand-purple/40', pill: 'bg-brand-purple/10 text-brand-purple border-brand-purple/30' },
-  'Guides & Strategy Lab':         { accent: 'text-emerald-400',  border: 'border-emerald-400/40',  pill: 'bg-emerald-400/10 text-emerald-400 border-emerald-400/30' },
-  'Hardware Lab & Engine Tech':    { accent: 'text-brand-amber',  border: 'border-brand-amber/40',  pill: 'bg-brand-amber/10 text-brand-amber border-brand-amber/30' },
-  'Editorial Reviews & Narrative': { accent: 'text-pink-400',     border: 'border-pink-400/40',     pill: 'bg-pink-400/10 text-pink-400 border-pink-400/30' },
-  'Hardware Benchmarks':           { accent: 'text-brand-amber',  border: 'border-brand-amber/40',  pill: 'bg-brand-amber/10 text-brand-amber border-brand-amber/30' },
-  'Action, Fighting & Shooters':   { accent: 'text-brand-red',    border: 'border-brand-red/40',    pill: 'bg-brand-red/10 text-brand-red border-brand-red/30' },
+  'Engineering & Core Platform': { accent: 'text-brand-cyan', border: 'border-brand-cyan/40', pill: 'bg-brand-cyan/10 text-brand-cyan border-brand-cyan/30' },
+  'Gaming Economy & M&A': { accent: 'text-brand-purple', border: 'border-brand-purple/40', pill: 'bg-brand-purple/10 text-brand-purple border-brand-purple/30' },
+  'Guides & Strategy Lab': { accent: 'text-emerald-400', border: 'border-emerald-400/40', pill: 'bg-emerald-400/10 text-emerald-400 border-emerald-400/30' },
+  'Hardware Lab & Engine Tech': { accent: 'text-brand-amber', border: 'border-brand-amber/40', pill: 'bg-brand-amber/10 text-brand-amber border-brand-amber/30' },
+  'Editorial Reviews & Narrative': { accent: 'text-pink-400', border: 'border-pink-400/40', pill: 'bg-pink-400/10 text-pink-400 border-pink-400/30' },
+  'Hardware Benchmarks': { accent: 'text-brand-amber', border: 'border-brand-amber/40', pill: 'bg-brand-amber/10 text-brand-amber border-brand-amber/30' },
+  'Action, Fighting & Shooters': { accent: 'text-brand-red', border: 'border-brand-red/40', pill: 'bg-brand-red/10 text-brand-red border-brand-red/30' },
 };
 
 function deptStyle(dept: string) {
@@ -134,7 +134,7 @@ export default async function CreatorsHubPage() {
 
   // Aggregate stats
   const totalArticles = allCreators.reduce((s, c) => s + (c.stats?.articlesPublished ?? 0), 0);
-  const totalReviews  = allCreators.reduce((s, c) => s + (c.stats?.gamesScored ?? 0), 0);
+  const totalReviews = allCreators.reduce((s, c) => s + (c.stats?.gamesScored ?? 0), 0);
 
   return (
     <div className="max-w-7xl mx-auto lg:px-0 md:px-4 px-3 py-6 space-y-14">
@@ -160,9 +160,9 @@ export default async function CreatorsHubPage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
             { label: 'Editorial Specialists', value: `${allCreators.length}`, color: 'text-white' },
-            { label: 'Articles Published',    value: `${totalArticles}+`,    color: 'text-brand-cyan' },
-            { label: 'Games Reviewed',        value: `${totalReviews}+`,     color: 'text-brand-red' },
-            { label: 'Lab Independence',      value: '100%',                 color: 'text-emerald-400' },
+            { label: 'Articles Published', value: `${totalArticles}+`, color: 'text-brand-cyan' },
+            { label: 'Games Reviewed', value: `${totalReviews}+`, color: 'text-brand-red' },
+            { label: 'Lab Independence', value: '100%', color: 'text-emerald-400' },
           ].map(m => (
             <div key={m.label} className="bg-brand-surface border border-brand-border rounded-xl p-4 text-center">
               <div className={`font-heading text-2xl font-black ${m.color}`}>{m.value}</div>
