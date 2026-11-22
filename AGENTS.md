@@ -25,7 +25,8 @@ Welcome to **BondsGame**, a high-performance, dynamic gaming news, review, and h
   * Body & UI: `Inter` (Clean, legible sans-serif)
   * Numbers & Metrics: Standard Monospace
 * **Database & Persistence**:
-  * Neon Serverless Postgres (`@neondatabase/serverless`)
+  * PostgreSQL (Supabase / Neon Serverless Postgres via `postgres`)
+  * **Strict ID Standard**: All database tables use `id SERIAL PRIMARY KEY (INT)` with relational integer foreign keys (e.g., `creator_id INT REFERENCES creators(id)`). String/UUID IDs are strictly deprecated.
   * Dynamic fallback to in-memory seed data stores if `DATABASE_URL` is unconfigured
 
 ---
@@ -60,12 +61,17 @@ d:/bondgame/
 │   ├── layout.tsx              # Root HTML shell with font configuration & ClientShell
 │   ├── globals.css             # Tailwind v4 theme definitions and utilities
 │   ├── page.tsx                # Homepage (Hero, Trending, Reviews, Benchmarks)
+│   ├── robots.ts               # Robots.txt with crawl control & AI bot policies
+│   ├── sitemap.ts              # Dynamic sitemap with static pages, creators, games, news
 │   ├── news/
 │   │   ├── page.tsx            # News Hub with category filter tabs
 │   │   └── [slug]/page.tsx     # Single article view with markdown body & comments
 │   ├── games/
 │   │   ├── page.tsx            # Game catalogue with search & multi-facet filtering
 │   │   └── [slug]/page.tsx     # Game review detail with VerdictCard & SpecsTable
+│   ├── creators/
+│   │   ├── page.tsx            # Editorial creators roster & lead profile
+│   │   └── [slug]/page.tsx     # Dedicated individual creator profile & portfolio
 │   ├── hardware/
 │   │   └── page.tsx            # Hardware lab, GPU showdown & FPS benchmark charts
 │   ├── deals/
@@ -112,6 +118,7 @@ d:/bondgame/
 │   ├── ClientShell.tsx         # Client layout wrapper (Ticker, Navbar, PlatformBar)
 │   ├── CommentSection.tsx      # Interactive comment thread with voting & submission
 │   ├── CommunityPoll.tsx       # Real-time animated voting poll widget
+│   ├── CreatorProfileView.tsx  # Relational creator profile (benchmarks, reviews, posts)
 │   ├── FilterBar.tsx           # Genre, platform, and sort dropdown bar
 │   ├── Footer.tsx              # Comprehensive footer with newsletter & legal links
 │   ├── GameCard.tsx            # Game cards (variants: default, horizontal, hero)
@@ -125,16 +132,22 @@ d:/bondgame/
 │   ├── TopTicker.tsx           # Animated breaking news ticker with live date
 │   ├── TrendingGamesRail.tsx   # Ranked (#1, #2, #3) horizontal game shelf
 │   ├── ContributorGuidelines.tsx  # Pricing cards (Bulk $120/5 articles, Standard $30, Featured $50) + FAQ + contact
-   └── VerdictCard.tsx         # Editorial review verdict box with quote & buy links
+│   └── VerdictCard.tsx         # Editorial review verdict box with quote & buy links
+│
+├── public/
+│   └── llms.txt                # AI search & LLM context guide (Princeton GEO & Markdown)
 │
 └── lib/
     ├── types.ts                # Canonical TypeScript models and interfaces
     ├── contributor-guidelines.ts # Contributor FAQ, section copy, and CONTRIBUTOR_EMAIL constant
     └── db/                     # Data access & database abstraction
-        ├── neon.ts             # Neon Serverless Postgres client connection
-        ├── schema.sql          # Postgres SQL tables and relational constraints
+        ├── neon.ts             # PostgreSQL client connection (Supabase / Neon)
+        ├── schema.sql          # Postgres SQL tables and relational constraints (INT IDs)
         ├── seed-data.ts        # Market-trending games & news with human touch
+        ├── creators.ts         # Creators database operations & relational fetches
         ├── games.ts            # Game queries, filtering, and slug lookups
+        ├── hardware.ts         # Hardware benchmarks & GPU showdown comparisons
+        ├── poll.ts             # Community poll retrieval & vote recording
         ├── articles.ts         # Article queries, categories, and view increments
         ├── comments.ts         # Comment retrieval, insertion, and upvoting
         └── submissions.ts      # Guest post pitches, ad inquiries, and contact
@@ -225,3 +238,85 @@ All copy and FAQ content lives in `lib/contributor-guidelines.ts`. Edit that fil
 
 ### `/advertise` page stats
 Stats are hardcoded in `app/advertise/page.tsx` (`const stats = [...]`). Update the `value` fields there when real analytics are available. Current placeholder values: **240K+ pageviews**, **98K+ unique readers**, **4m 32s avg session**, **74% enthusiast ratio**.
+
+---
+
+## 8. Database Architecture & Relational Standards
+
+### Strict Primary Key Policy: `id SERIAL PRIMARY KEY (INT)`
+* **Rule**: All database tables must use integer auto-incrementing IDs (`id SERIAL PRIMARY KEY` in PostgreSQL / `id: number` in TypeScript).
+* **Foreign Key Integrity**: All relational links must use integer foreign keys (e.g., `creator_id INT REFERENCES creators(id) ON DELETE CASCADE`).
+* **Deprecation Notice**: String-based IDs, UUID strings, or mixed types are strictly disallowed across new migrations and queries.
+
+### Relational Table Map
+| Table | Primary Key | Key Foreign Keys | Purpose |
+| :--- | :--- | :--- | :--- |
+| `creators` | `id SERIAL` | None | Staff writers, benchmark architects & reviewers |
+| `games` | `id SERIAL` | `creator_id INT -> creators(id)` | Master game catalogue, metascores & specs |
+| `hardware_benchmarks` | `id SERIAL` | `creator_id INT -> creators(id)` | 4K & 1440p real-world FPS benchmark metrics |
+| `hardware_comparisons`| `id SERIAL` | `creator_id INT -> creators(id)` | GPU head-to-head showdown (e.g., RTX 5090 vs 4090) |
+| `polls` | `id SERIAL` | `creator_id INT -> creators(id)` | Interactive community voting widgets |
+| `poll_options` | `id SERIAL` | `poll_id INT -> polls(id)` | Multiple-choice options per poll with live votes |
+| `comments` | `id SERIAL` | None (`target_id INT`, `target_type`) | User discussions on articles and games |
+| `submissions` | `id SERIAL` | None | Guest posts, advertising requests, contact inquiries |
+
+---
+
+## 9. SEO, Crawl Control & GSC Optimization (Current Applied State)
+
+To resolve Google Search Console (GSC) indexation issues where 54 parameterized URLs were marked *"Excluded by ‘noindex’ tag"*, the following dual-layer architecture is active:
+
+### 1. `robots.txt` Disallow Protocol ([app/robots.ts](file:///d:/bondgame/app/robots.ts))
+* `/games?*` and `/news?*` are explicitly disallowed for both universal crawlers (`userAgent: '*'`) and AI search engines (`GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, etc.).
+* **Effect**: Prevents Googlebot and LLM bots from wasting crawl budget on dynamic faceted permutations, preventing new "Excluded by noindex" records.
+
+### 2. Internal Faceted Link Crawl Protection (`rel="nofollow"`)
+All internal navigation chips that generate URL query parameters have `rel="nofollow"` applied:
+* **[app/games/page.tsx](file:///d:/bondgame/app/games/page.tsx)**: Genre filter pills and Platform filter pills carry `rel={href.includes('?') ? 'nofollow' : undefined}`.
+* **[app/news/page.tsx](file:///d:/bondgame/app/news/page.tsx)**: Category filter tabs carry `rel={cat.slug !== 'all' ? 'nofollow' : undefined}`, pagination buttons carry `rel="nofollow"`.
+* **[components/PlatformBar.tsx](file:///d:/bondgame/components/PlatformBar.tsx)**: Header platform links carry dynamic `nofollow`.
+* **[components/Footer.tsx](file:///d:/bondgame/components/Footer.tsx)**: `/games?sort=rating` carries `rel="nofollow"`.
+* **[components/TrendingGamesRail.tsx](file:///d:/bondgame/components/TrendingGamesRail.tsx)**: `/games?filter=trending` carries `rel="nofollow"`.
+* **[components/ui/Breadcrumbs.tsx](file:///d:/bondgame/components/ui/Breadcrumbs.tsx)**: Parameterized breadcrumbs carry dynamic `nofollow`.
+
+### 3. Sitemap & AI Search Protocol
+* **[app/sitemap.ts](file:///d:/bondgame/app/sitemap.ts)**: Indexes only high-value canonical pages (homepage 1.0, `/news` & `/games` 0.9, `/creators` 0.85, `/creators/[slug]` 0.8, reviews, and news dispatches).
+* **[public/llms.txt](file:///d:/bondgame/public/llms.txt)**: Princeton GEO-compliant AI crawler context guide with brand summary, editorial philosophy, and clean navigation endpoints.
+
+---
+
+## 10. Future Roadmap: Option 2 (SEO Category & Genre Landing Pages)
+
+### Objective
+Transition high-traffic faceted categories and genres (e.g. `/news?category=hardware`, `/games?genre=RPG`, `/games?platform=PS5`) from hidden faceted parameters into fully indexable, rankable search landing pages.
+
+### Implementation Blueprint for Future Release
+
+1. **Selective De-Indexing in Metadata (`app/games/page.tsx` & `app/news/page.tsx`)**:
+   * Replace blanket `noIndex: filtered` with facet inspection.
+   * **Allowed & Indexable**: Single known facets (e.g. valid category `hardware`, valid genre `RPG`, valid platform `PS5`).
+   * **Disallowed & Noindexed**: Compound combinations (e.g. `genre=RPG&platform=PC`), search keyword queries (`q=...`), sorting filters (`sort=...`), and pagination (`page > 1`).
+2. **Dynamic SEO Titles & Descriptions**:
+   * Dynamically generate optimized titles and meta descriptions for single facets:
+     * *Example Title*: `"Top RPG Games for PC & PlayStation | BondsGame Reviews"`
+     * *Example Meta*: `"Browse curated RPG rankings, metascores, and PC system specs on BondsGame."`
+   * Set self-referencing canonical URLs for indexed single facets.
+3. **Robots.txt & Link Attribute Updates**:
+   * In `app/robots.ts`, replace broad `/games?*` and `/news?*` disallows with targeted disallows:
+     ```ts
+     disallow: [
+       '/api/',
+       '/games?*&*',       // Disallow multi-parameter combinations
+       '/games?*sort=*',   // Disallow sort permutations
+       '/games?*q=*',      // Disallow search queries
+       '/news?*page=*',    // Disallow pagination
+     ]
+     ```
+   * Remove `rel="nofollow"` from single-category and single-genre navigation chips while maintaining it on sorting, search, and pagination.
+4. **Sitemap Inclusion**:
+   * Add primary category and genre URLs to `app/sitemap.ts` with `changeFrequency: 'daily'` and `priority: 0.8`.
+5. **Alternative Architectural Route (Clean REST Paths)**:
+   * Evaluate migrating query filters to dedicated Next.js App Router subroutes for superior URL authority:
+     * `/news/category/[slug]/page.tsx`
+     * `/games/genre/[genre]/page.tsx`
+     * `/games/platform/[platform]/page.tsx`

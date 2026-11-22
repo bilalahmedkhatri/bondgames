@@ -24,6 +24,8 @@ Website: https://www.bondsgame.click
 - [Elena Rostova](https://www.bondsgame.click/creators/elena-rostova): Senior Games Critic & Narrative Specialist. Focus: JRPGs, narrative architecture, psychological horror.
 - [Marcus Thorne](https://www.bondsgame.click/creators/marcus-thorne): Hardware Lab Director & Silicon Analyst. Focus: Frame-time latency, GPU thermals, silicon engineering.
 - [David Chen](https://www.bondsgame.click/creators/david-chen): Competitive & Action Combat Specialist. Focus: Frame data, fighting games, emergent co-op shooters.
+- [Ania Dmitri](https://www.bondsgame.click/creators/ania-dmitri): Frontend Engineer & UI Systems Developer. Focus: React architecture, Tailwind design tokens, Next.js performance.
+- [Aziza Abdyrasulova](https://www.bondsgame.click/creators/aziza-abdyrasulova): Backend Engineer & Database Architect. Focus: PostgreSQL schema design, Supabase data modeling, serverless API latency.
 
 ## Featured Games & Reviews
 

@@ -102,7 +102,7 @@ export const INITIAL_CREATORS: Creator[] = [
     slug: 'alex-mercer',
     name: 'Alex Mercer',
     handle: '@alexmercer_tech',
-    avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=400&q=80',
+    avatar: '/teams/alex-mercer.png',
     coverImage: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=80',
     role: 'Lead Content Creator & Senior Tech Editor',
     department: 'Hardware Lab & Engine Tech',
@@ -133,7 +133,7 @@ export const INITIAL_CREATORS: Creator[] = [
     slug: 'elena-rostova',
     name: 'Elena Rostova',
     handle: '@elena_rpgs',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
+    avatar: '/teams/alena-rostova.png',
     coverImage: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=80',
     role: 'Senior Games Critic & Narrative Specialist',
     department: 'Editorial Reviews & Narrative',
@@ -164,7 +164,7 @@ export const INITIAL_CREATORS: Creator[] = [
     slug: 'marcus-thorne',
     name: 'Marcus Thorne',
     handle: '@mthorne_hw',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+    avatar: '/teams/marcus-thorne.png',
     coverImage: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1400&q=80',
     role: 'Hardware Lab Director & Silicon Analyst',
     department: 'Hardware Benchmarks',
@@ -195,7 +195,7 @@ export const INITIAL_CREATORS: Creator[] = [
     slug: 'david-chen',
     name: 'David Chen',
     handle: '@dchen_games',
-    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
+    avatar: '/teams/david-Chen1.png',
     coverImage: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1400&q=80',
     role: 'Competitive & Action Combat Specialist',
     department: 'Action, Fighting & Shooters',
@@ -220,6 +220,71 @@ export const INITIAL_CREATORS: Creator[] = [
       averageScore: 9.5,
       yearsActive: '1 Year'
     }
+  },
+  {
+    id: 'creator-ania-dmitri',
+    slug: 'ania-dmitri',
+    name: 'Ania Dmitri',
+    handle: '@ania_dmitri_dev',
+    avatar: '/teams/ania-dmitri.png',
+    coverImage: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1400&q=80',
+    role: 'Frontend Engineer & UI Systems Developer',
+    department: 'Engineering & Core Platform',
+    location: 'Moscow, Russia',
+    bio: 'Frontend engineer specializing in React component architecture, Tailwind design systems, and Next.js App Router performance. Builds the visual layer that makes BondsGame feel fast and editorial-grade on every device.',
+    verified: true,
+    specialties: ['React Architecture', 'Tailwind CSS v4', 'Next.js App Router', 'UI Performance', 'Design Systems'],
+    hardware: {
+      pcBench: 'MacBook Pro M3 Pro (18GB) + RTX 4070 Super Windows Dev Rig',
+      display: 'LG UltraFine 27" 4K IPS + Dell U2724D 27" 4K IPS',
+      consoles: 'PlayStation 5 Slim + Nintendo Switch 2',
+      peripherals: 'Keychron K2 Pro Wireless, Logitech MX Master 3S, Sony WH-1000XM5'
+    },
+    socials: {
+      twitter: 'https://x.com/bondsgame',
+      github: 'https://github.com',
+      email: 'ania@bondsgame.click'
+    },
+    stats: {
+      articlesPublished: 0,
+      gamesScored: 0,
+      monthlyReaders: '1.6K',
+      averageScore: 9.2,
+      yearsActive: '6 Months'
+    }
+  },
+  {
+    id: 'creator-aziza-abdyrasulova',
+    slug: 'aziza-abdyrasulova',
+    name: 'Aziza Abdyrasulova',
+    handle: '@aziza_backend',
+    avatar: '/teams/aziza-abdyrasulova.png',
+    coverImage: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80',
+    role: 'Backend Engineer & Database Architect',
+    department: 'Engineering & Core Platform',
+    location: 'Bishkek, Kyrgyzstan',
+    bio: 'Backend systems engineer responsible for BondsGame\'s data infrastructure — PostgreSQL schema design, Supabase row-level security, serverless API routes, and high-throughput query optimization. Passionate about clean relational data models and zero-downtime migrations.',
+    verified: true,
+    specialties: ['PostgreSQL', 'Supabase RLS', 'Serverless APIs', 'Data Modeling', 'Query Optimization'],
+    hardware: {
+      pcBench: 'Custom Tower: AMD Ryzen 9 7900X / RTX 4080 / 64GB DDR5-5600 / 4TB NVMe Gen4',
+      display: 'Samsung Odyssey G7 32" 4K 144Hz VA',
+      consoles: 'Xbox Series S + Steam Deck LCD',
+      peripherals: 'GMMK Pro Full-Size Keyboard, Razer DeathAdder V3 Pro, Beyerdynamic DT 770 Pro'
+    },
+    socials: {
+      twitter: 'https://x.com/bondsgame',
+      github: 'https://github.com',
+      linkedin: 'https://linkedin.com',
+      email: 'aziza@bondsgame.click'
+    },
+    stats: {
+      articlesPublished: 0,
+      gamesScored: 0,
+      monthlyReaders: '1.2K',
+      averageScore: 9.0,
+      yearsActive: '5 Months'
+    }
   }
 ];
 
@@ -231,6 +296,8 @@ const statsRegistry: Record<string, { monthlyReaders: string; yearsActive: strin
   'elena-rostova': { monthlyReaders: '2.5K', yearsActive: '1 Year', averageScore: 9.6 },
   'marcus-thorne': { monthlyReaders: '3.1K', yearsActive: '1 Year', averageScore: 9.1 },
   'david-chen': { monthlyReaders: '1.9K', yearsActive: '1 Year', averageScore: 9.5 },
+  'ania-dmitri': { monthlyReaders: '1.6K', yearsActive: '6 Months', averageScore: 9.2 },
+  'aziza-abdyrasulova': { monthlyReaders: '1.2K', yearsActive: '5 Months', averageScore: 9.0 },
 };
 
 function mapDbRowToCreator(row: any): Creator {
