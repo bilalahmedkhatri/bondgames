@@ -3,6 +3,7 @@ import { publishedIndex } from '@/lib/blog/queries';
 import { blogUrl } from '@/lib/blog/config';
 import { getGames } from '@/lib/db/games';
 import { getCreators } from '@/lib/db/creators';
+import { getHardwareDetail, getHardwareDetailSlugs } from '@/lib/db/hardware-details';
 import { absoluteUrl, isPreview } from '@/lib/seo';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -63,5 +64,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly' as const,
       priority: 0.75,
     })),
+
+    // Dynamic hardware comparisons
+    ...getHardwareDetailSlugs().map(slug => {
+      const detail = getHardwareDetail(slug);
+      return {
+        url: absoluteUrl(`/hardware/${slug}`),
+        lastModified: detail ? new Date(detail.updatedAt) : new Date(),
+        changeFrequency: 'weekly' as const,
+        priority: 0.8,
+      };
+    }),
   ];
 }

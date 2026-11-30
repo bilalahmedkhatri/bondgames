@@ -119,6 +119,7 @@ export function CreatorProfileView({
                   src={creator.avatar}
                   alt={creator.name}
                   fill
+                  unoptimized
                   className="object-cover"
                   sizes="(max-width: 640px) 112px, 144px"
                   priority
@@ -464,6 +465,7 @@ export function CreatorProfileView({
                         src={c.avatar}
                         alt={c.name}
                         fill
+                        unoptimized
                         className="object-cover"
                         sizes="48px"
                       />

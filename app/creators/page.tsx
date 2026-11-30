@@ -53,7 +53,7 @@ function CreatorCard({ c }: { c: Creator }) {
         <div className="absolute inset-0 bg-[radial-gradient(#e63946_1px,transparent_1px)] [background-size:20px_20px] opacity-10" />
         <div className="absolute -bottom-8 left-5">
           <div className="relative w-16 h-16 rounded-xl overflow-hidden border-2 border-brand-bg bg-brand-bg shadow-xl ring-2 ring-black/40">
-            <Image src={c.avatar} alt={c.name} fill className="object-cover" sizes="64px" />
+            <Image src={c.avatar} alt={c.name} fill unoptimized className="object-cover" sizes="64px" />
           </div>
           {c.verified && (
             <span className="absolute -bottom-1.5 -right-1.5 bg-brand-red text-white p-1 rounded-full border-2 border-brand-bg shadow" title="Verified Editorial Staff">
@@ -201,7 +201,7 @@ export default async function CreatorsHubPage() {
             {/* Avatar */}
             <div className="relative shrink-0 self-center md:self-start">
               <div className="relative w-24 h-24 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-brand-red bg-brand-bg shadow-2xl ring-4 ring-black/40">
-                <Image src={bilal.avatar} alt={bilal.name} fill className="object-cover" sizes="128px" priority />
+                <Image src={bilal.avatar} alt={bilal.name} fill unoptimized className="object-cover" sizes="128px" priority />
               </div>
               {bilal.verified && (
                 <span className="absolute -bottom-2 -right-2 bg-brand-red text-white p-1.5 rounded-full border-2 border-brand-bg shadow-lg">

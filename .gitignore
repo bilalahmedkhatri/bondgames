@@ -47,3 +47,4 @@ tests/
 output/
 .playwright-cli/
 /gsc
+.text.txt

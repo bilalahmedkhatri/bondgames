@@ -36,6 +36,7 @@ export async function getHardwareComparison(slug = 'rtx-5090-vs-4090'): Promise<
     const metrics = typeof row.metrics === 'string' ? JSON.parse(row.metrics) : row.metrics;
     return {
       id: row.id,
+      slug: row.slug,
       title: row.title,
       deviceA,
       deviceB,
@@ -43,4 +44,31 @@ export async function getHardwareComparison(slug = 'rtx-5090-vs-4090'): Promise<
     };
   }
   return INITIAL_HARDWARE_COMPARISON;
+}
+
+export interface CreatorRigBenchmark {
+  hardware: string;
+  game: string;
+  resolution: string;
+  fps: number;
+  creatorName: string;
+}
+
+export async function getCreatorHardwareBenchmarks(): Promise<CreatorRigBenchmark[]> {
+  const rows = await runQuery<any>(
+    `SELECT b.hardware_name, b.game_title, b.resolution, b.fps_score, c.name as creator_name
+     FROM hardware_benchmarks b
+     JOIN creators c ON b.creator_id = c.id
+     ORDER BY b.fps_score DESC LIMIT 6`
+  );
+  if (rows && rows.length > 0) {
+    return rows.map(r => ({
+      hardware: r.hardware_name,
+      game: r.game_title,
+      resolution: r.resolution,
+      fps: Number(r.fps_score),
+      creatorName: r.creator_name,
+    }));
+  }
+  return [];
 }

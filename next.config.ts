@@ -5,6 +5,13 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  async redirects() {
+    return [
+      { source: '/hardware-2', destination: '/hardware', permanent: true },
+      { source: '/hardware-detail', destination: '/hardware', permanent: true },
+      { source: '/hardware-detail/:slug', destination: '/hardware/:slug', permanent: true },
+    ];
+  },
   images: {
     remotePatterns: [
       {

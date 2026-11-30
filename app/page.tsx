@@ -165,7 +165,7 @@ export default async function HomePage() {
               <span className="text-brand-muted">Intel Core i9-14900K / 64GB DDR5 / PCIe 5.0 NVMe</span>
             </div>
             <Link
-              href="/hardware"
+              href={`/hardware/${comparison.slug ?? 'rtx-5090-vs-4090'}`}
               className="text-brand-cyan hover:underline font-bold"
             >
               Methodology →
@@ -234,7 +234,7 @@ export default async function HomePage() {
           </div>
 
           <Link
-            href="/hardware"
+            href={`/hardware/${comparison.slug ?? 'rtx-5090-vs-4090'}`}
             className="block text-center w-full py-2.5 rounded-xl bg-brand-surfaceHover border border-brand-border text-xs font-mono font-bold uppercase tracking-wider text-white hover:border-brand-cyan hover:text-brand-cyan transition-colors"
           >
             Open Side-by-Side Spec Analyzer →

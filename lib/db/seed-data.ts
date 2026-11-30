@@ -828,6 +828,7 @@ export const INITIAL_BENCHMARKS: BenchmarkGame[] = [
 
 export const INITIAL_HARDWARE_COMPARISON: HardwareComparison = {
   id: 'rtx-5090-vs-4090',
+  slug: 'rtx-5090-vs-4090',
   title: 'NVIDIA GeForce RTX 5090 vs RTX 4090 Flagship Showdown',
   deviceA: {
     name: 'GeForce RTX 5090',

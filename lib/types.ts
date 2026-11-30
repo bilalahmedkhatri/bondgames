@@ -279,3 +279,89 @@ export interface HardwareBenchmarkRow {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface HardwareDetailKpi {
+  value: string;
+  label: string;
+}
+
+export interface HardwareDetailDevice extends ComparisonDevice {
+  shortName: string;
+  badge: string;
+}
+
+export interface HardwareDetailBenchmark {
+  title: string;
+  gpuNote: string;
+  fps4k: number;
+  fps1440p: number;
+  gameSlug?: string;
+}
+
+export interface HardwareDetailRig {
+  hardware: string;
+  game: string;
+  resolution: string;
+  fps: number;
+  creatorName: string;
+}
+
+export interface HardwareDetailSeo {
+  metaTitle: string;
+  metaDescription: string;
+  keywords: string[];
+  canonicalPath: string;
+  ogTitle: string;
+  ogDescription: string;
+  ogImage: string;
+  articleSection: string;
+  /** GEO: neutral, machine-readable summary for generative answer engines. */
+  aiSummary: string;
+  /** AEO: one-sentence direct answer rendered in the verdict box. */
+  tldr: string;
+  keyFacts: string[];
+  entities: string[];
+  targetQueries: string[];
+}
+
+export interface HardwareDetailSections {
+  comparisonBadge: string;
+  benchmarks: {
+    title: string;
+    subtitle: string;
+    chart4kTitle: string;
+    chart1440pTitle: string;
+    note: string;
+  };
+  creatorRigs: { title: string; subtitle: string };
+  faq: { title: string; subtitle: string };
+}
+
+export interface HardwareDetail {
+  slug: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  badges: string[];
+  kpis: HardwareDetailKpi[];
+  verdict: { eyebrow: string; question: string; answer: string };
+  comparison: {
+    title: string;
+    deviceA: HardwareDetailDevice;
+    deviceB: HardwareDetailDevice;
+    metrics: ComparisonMetric[];
+  };
+  benchmarks: HardwareDetailBenchmark[];
+  creatorRigs: HardwareDetailRig[];
+  methodology: {
+    title: string;
+    subtitle: string;
+    cards: Array<{ title: string; body: string }>;
+    quote: { text: string; author: string; role: string };
+  };
+  faqs: Array<{ question: string; answer: string }>;
+  sections: HardwareDetailSections;
+  author: { name: string; role: string; slug: string };
+  seo: HardwareDetailSeo;
+  updatedAt: string;
+}
