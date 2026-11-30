@@ -229,6 +229,8 @@ export interface CreatorStats {
   yearsActive: string;
 }
 
+export type CreatorTeamGroup = 'management' | 'engineer' | 'developer' | 'marketer' | 'analyst' | 'editorial';
+
 export interface Creator {
   id: string | number;
   slug: string;
@@ -238,6 +240,8 @@ export interface Creator {
   coverImage?: string;
   role: string;
   department: string;
+  teamGroup: CreatorTeamGroup;
+  isFounder: boolean;
   location: string;
   bio: string;
   verified: boolean;
@@ -304,6 +308,7 @@ export interface HardwareDetailRig {
   resolution: string;
   fps: number;
   creatorName: string;
+  creatorSlug?: string;
 }
 
 export interface HardwareDetailSeo {

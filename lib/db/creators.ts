@@ -11,6 +11,8 @@ export const INITIAL_CREATORS: Creator[] = [
     coverImage: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1400&q=80',
     role: 'Full Stack Developer & Technical Architect',
     department: 'Engineering & Core Platform',
+    teamGroup: 'developer',
+    isFounder: true,
     location: 'Karachi, Pakistan',
     bio: 'Full stack engineer and core platform architect powering BondsGame. Dedicated to ultra-low latency rendering, headless Next.js performance, and modern web graphics.',
     verified: true,
@@ -43,6 +45,8 @@ export const INITIAL_CREATORS: Creator[] = [
     coverImage: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1400&q=80',
     role: 'Industry & Market Analyst',
     department: 'Gaming Economy & M&A',
+    teamGroup: 'analyst',
+    isFounder: false,
     location: 'Karachi, Pakistan',
     bio: 'Covers gaming industry economics, studio acquisitions, publisher quarterly earnings, and digital distribution trends across Steam, PlayStation, and Xbox.',
     verified: true,
@@ -75,6 +79,8 @@ export const INITIAL_CREATORS: Creator[] = [
     coverImage: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1400&q=80',
     role: 'Game Expert & Lead Walkthrough Guide',
     department: 'Guides & Strategy Lab',
+    teamGroup: 'editorial',
+    isFounder: false,
     location: 'London, United Kingdom',
     bio: 'Veteran games specialist and walkthrough author. Deconstructs complex mission designs, 100% completion guides, and weapon scaling mechanics across major AAA releases.',
     verified: true,
@@ -106,6 +112,8 @@ export const INITIAL_CREATORS: Creator[] = [
     coverImage: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=80',
     role: 'Lead Content Creator & Senior Tech Editor',
     department: 'Hardware Lab & Engine Tech',
+    teamGroup: 'management',
+    isFounder: true,
     location: 'Seattle, United States',
     bio: 'Lead hardware benchmarking specialist and Unreal Engine 5 teardown architect at BondsGame. Obsessed with real-time hardware path tracing, silicon architectures, frame-generation latency, and punishing Souls-like boss choreography.',
     verified: true,
@@ -137,6 +145,8 @@ export const INITIAL_CREATORS: Creator[] = [
     coverImage: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=80',
     role: 'Senior Games Critic & Narrative Specialist',
     department: 'Editorial Reviews & Narrative',
+    teamGroup: 'editorial',
+    isFounder: false,
     location: 'Montreal, Canada',
     bio: 'Story, world design, and complex character systems. Over 1,200 combined hours across FromSoftware, Atlus, and CD Projekt RED universes. Believer in uncompromised single-player craftsmanship.',
     verified: true,
@@ -166,8 +176,10 @@ export const INITIAL_CREATORS: Creator[] = [
     handle: '@mthorne_hw',
     avatar: '/teams/marcus-thorne.png',
     coverImage: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1400&q=80',
-    role: 'Hardware Lab Director & Silicon Analyst',
-    department: 'Hardware Benchmarks',
+    role: 'Hardware Test Lab Specialist & Overclocker',
+    department: 'Hardware Lab',
+    teamGroup: 'editorial',
+    isFounder: false,
     location: 'Austin, United States',
     bio: 'Frame times, 1% lows, thermals, and silicon engineering. If a graphics card or processor claims 4K Ultra at 120 FPS, Marcus has stressed it past the breaking point in the lab.',
     verified: true,
@@ -199,6 +211,8 @@ export const INITIAL_CREATORS: Creator[] = [
     coverImage: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1400&q=80',
     role: 'Competitive & Action Combat Specialist',
     department: 'Action, Fighting & Shooters',
+    teamGroup: 'editorial',
+    isFounder: false,
     location: 'Vancouver, Canada',
     bio: 'Analyzing publisher revenue models, frame data, parry windows, and hitstop dynamics. From Monster Hunter weapon choreography to Helldivers 2 Galactic War supply line coordination.',
     verified: true,
@@ -230,6 +244,8 @@ export const INITIAL_CREATORS: Creator[] = [
     coverImage: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1400&q=80',
     role: 'Frontend Engineer & UI Systems Developer',
     department: 'Engineering & Core Platform',
+    teamGroup: 'engineer',
+    isFounder: false,
     location: 'Moscow, Russia',
     bio: 'Frontend engineer specializing in React component architecture, Tailwind design systems, and Next.js App Router performance. Builds the visual layer that makes BondsGame feel fast and editorial-grade on every device.',
     verified: true,
@@ -262,6 +278,8 @@ export const INITIAL_CREATORS: Creator[] = [
     coverImage: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80',
     role: 'Backend Engineer & Database Architect',
     department: 'Engineering & Core Platform',
+    teamGroup: 'engineer',
+    isFounder: false,
     location: 'Bishkek, Kyrgyzstan',
     bio: 'Backend systems engineer responsible for BondsGame\'s data infrastructure — PostgreSQL schema design, Supabase row-level security, serverless API routes, and high-throughput query optimization. Passionate about clean relational data models and zero-downtime migrations.',
     verified: true,
@@ -288,28 +306,12 @@ export const INITIAL_CREATORS: Creator[] = [
   }
 ];
 
-const statsRegistry: Record<string, { articlesPublished: number; gamesScored: number; monthlyReaders: string; yearsActive: string; averageScore: number }> = {
-  'bilal-ahmed': { articlesPublished: 2, gamesScored: 2, monthlyReaders: '3.4K', yearsActive: '8 Months', averageScore: 9.5 },
-  'ashaaz-ahmed': { articlesPublished: 4, gamesScored: 2, monthlyReaders: '4.2K', yearsActive: '8 Months', averageScore: 9.15 },
-  'alexender-john': { articlesPublished: 2, gamesScored: 2, monthlyReaders: '2.8K', yearsActive: '8 Months', averageScore: 9.65 },
-  'alex-mercer': { articlesPublished: 0, gamesScored: 1, monthlyReaders: '3.9K', yearsActive: '1 Year', averageScore: 9.3 },
-  'elena-rostova': { articlesPublished: 0, gamesScored: 2, monthlyReaders: '0', yearsActive: '1 Year', averageScore: 9.6 },
-  'marcus-thorne': { articlesPublished: 0, gamesScored: 0, monthlyReaders: '0', yearsActive: '1 Year', averageScore: 9.1 },
-  'david-chen': { articlesPublished: 0, gamesScored: 1, monthlyReaders: '0', yearsActive: '1 Year', averageScore: 9.5 },
-  'ania-dmitri': { articlesPublished: 0, gamesScored: 0, monthlyReaders: '0', yearsActive: '6 Months', averageScore: 9.2 },
-  'aziza-abdyrasulova': { articlesPublished: 0, gamesScored: 0, monthlyReaders: '0', yearsActive: '5 Months', averageScore: 9.0 },
-};
+function asJson(value: unknown) {
+  return typeof value === 'string' ? JSON.parse(value) : value;
+}
 
 function mapDbRowToCreator(row: any): Creator {
-  const customStats = statsRegistry[row.slug] || {
-    articlesPublished: 0,
-    gamesScored: 0,
-    monthlyReaders: '0',
-    yearsActive: '8 Months',
-    averageScore: 9.0
-  };
-
-  const dbStats = typeof row.stats === 'string' ? JSON.parse(row.stats) : row.stats;
+  const dbStats = asJson(row.stats) || {};
 
   return {
     id: row.id,
@@ -319,31 +321,37 @@ function mapDbRowToCreator(row: any): Creator {
     avatar: row.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=400&q=80',
     coverImage: row.cover_image || 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=80',
     role: row.role,
-    department: row.department || 'Editorial Lab',
+    department: row.department || 'Editorial',
+    teamGroup: row.team_group || 'editorial',
+    isFounder: Boolean(row.is_founder),
     location: row.location || 'Karachi, Pakistan',
     bio: row.bio || '',
     verified: Boolean(row.verified),
     specialties: Array.isArray(row.specialties) ? row.specialties : ['Gaming Journalism', 'Hardware Analysis'],
-    hardware: (typeof row.hardware_rig === 'string' ? JSON.parse(row.hardware_rig) : row.hardware_rig) || {
+    hardware: asJson(row.hardware_rig) || {
       pcBench: 'NVIDIA GeForce RTX 4090 OC / AMD Ryzen 7 7800X3D / 64GB DDR5',
       display: '32" 4K QD-OLED 240Hz',
       consoles: 'PlayStation 5 Pro + Steam Deck OLED'
     },
-    socials: (typeof row.socials === 'string' ? JSON.parse(row.socials) : row.socials) || { twitter: 'https://x.com/bondsgame' },
+    socials: asJson(row.socials) || { twitter: 'https://x.com/bondsgame' },
     stats: {
-      articlesPublished: (dbStats?.articlesPublished && dbStats.articlesPublished > 0) ? dbStats.articlesPublished : customStats.articlesPublished,
-      gamesScored: (dbStats?.gamesScored && dbStats.gamesScored > 0) ? dbStats.gamesScored : customStats.gamesScored,
-      monthlyReaders: customStats.monthlyReaders,
-      averageScore: customStats.averageScore,
-      yearsActive: customStats.yearsActive
+      articlesPublished: Number(dbStats.articlesPublished) || 0,
+      gamesScored: Number(dbStats.gamesScored) || 0,
+      monthlyReaders: dbStats.monthlyReaders || '0',
+      averageScore: Number(dbStats.averageScore) || 0,
+      yearsActive: dbStats.yearsActive || 'New'
     },
     updatedAt: row.updated_at
   };
 }
 
+const TEAM_GROUP_ORDER = `CASE team_group
+  WHEN 'management' THEN 0 WHEN 'engineer' THEN 1 WHEN 'developer' THEN 2
+  WHEN 'marketer' THEN 3 WHEN 'analyst' THEN 4 ELSE 5 END`;
+
 export async function getCreators(): Promise<Creator[]> {
   const rows = await runQuery<any>(
-    "SELECT * FROM creators ORDER BY CASE WHEN slug = 'bilal-ahmed' THEN 0 ELSE id END ASC"
+    `SELECT * FROM creators ORDER BY is_founder DESC, ${TEAM_GROUP_ORDER}, name ASC`
   );
   if (rows && rows.length > 0) {
     return rows.map(mapDbRowToCreator);
@@ -357,11 +365,6 @@ export async function getCreatorBySlug(slug: string): Promise<Creator | undefine
     return mapDbRowToCreator(rows[0]);
   }
   return INITIAL_CREATORS.find(c => c.slug === slug) || INITIAL_CREATORS[0];
-}
-
-export async function getLeadCreator(): Promise<Creator> {
-  const creators = await getCreators();
-  return creators[0];
 }
 
 /**

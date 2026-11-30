@@ -22,8 +22,8 @@ interface GameCardProps {
 /* ── Vertical Card ─────────────────────────────────────────────── */
 function DefaultCard({ game }: { game: Game }) {
   return (
-    <Link href={`/games/${game.slug}`} className="block group">
-      <div className="bg-brand-card border border-slate-800 rounded-xl overflow-hidden hover:border-brand-purple/60 hover:shadow-xl hover:shadow-brand-purple/10 transition-all duration-300">
+    <Link href={`/games/${game.slug}`} className="block group h-full">
+      <div className="h-full flex flex-col bg-brand-card border border-slate-800 rounded-xl overflow-hidden hover:border-brand-purple/60 hover:shadow-xl hover:shadow-brand-purple/10 transition-all duration-300">
         {/* Cover Image */}
         <div className="relative overflow-hidden h-48">
           <Image
@@ -43,7 +43,7 @@ function DefaultCard({ game }: { game: Game }) {
         </div>
 
         {/* Card Body */}
-        <div className="p-4 space-y-2">
+        <div className="p-4 flex flex-1 flex-col gap-2">
           <h3 className="font-heading text-base font-bold text-white leading-tight line-clamp-2 group-hover:text-brand-cyan transition-colors">
             {game.title}
           </h3>
@@ -52,7 +52,7 @@ function DefaultCard({ game }: { game: Game }) {
               <CategoryBadge key={g} label={g} size="xs" />
             ))}
           </div>
-          <div className="flex items-center justify-between pt-1 text-xs text-muted-text">
+          <div className="mt-auto flex items-center justify-between pt-1 text-xs text-muted-text">
             <span className="flex items-center gap-1">
               <Calendar className="w-3 h-3" />
               {formatGameReleaseDate(game.releaseDate, game.releaseWindow)}

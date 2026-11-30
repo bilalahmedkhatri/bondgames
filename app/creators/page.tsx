@@ -10,7 +10,6 @@ import {
   MapPin,
   Sparkles,
   Mail,
-  ExternalLink,
   Cpu,
   Users,
   FlaskConical,
@@ -21,9 +20,9 @@ import {
 import type { Creator } from '@/lib/types';
 
 export const metadata: Metadata = {
-  title: 'Editorial Staff, Review Critics & Hardware Architects | BondsGame',
+  title: 'Team, Engineers, Critics & Creators | BondsGame',
   description:
-    'Meet the journalists, silicon engineers, and review critics behind BondsGame — your trusted source for gaming benchmarks, dispatches, and verified game ratings.',
+    'Meet the founders, engineers, analysts, and review critics behind BondsGame — your trusted source for gaming benchmarks, dispatches, and verified game ratings.',
 };
 
 // Map department → color accent & icon label
@@ -33,7 +32,7 @@ const DEPT_STYLES: Record<string, { accent: string; border: string; pill: string
   'Guides & Strategy Lab': { accent: 'text-emerald-400', border: 'border-emerald-400/40', pill: 'bg-emerald-400/10 text-emerald-400 border-emerald-400/30' },
   'Hardware Lab & Engine Tech': { accent: 'text-brand-amber', border: 'border-brand-amber/40', pill: 'bg-brand-amber/10 text-brand-amber border-brand-amber/30' },
   'Editorial Reviews & Narrative': { accent: 'text-pink-400', border: 'border-pink-400/40', pill: 'bg-pink-400/10 text-pink-400 border-pink-400/30' },
-  'Hardware Benchmarks': { accent: 'text-brand-amber', border: 'border-brand-amber/40', pill: 'bg-brand-amber/10 text-brand-amber border-brand-amber/30' },
+  'Hardware Lab': { accent: 'text-brand-amber', border: 'border-brand-amber/40', pill: 'bg-brand-amber/10 text-brand-amber border-brand-amber/30' },
   'Action, Fighting & Shooters': { accent: 'text-brand-red', border: 'border-brand-red/40', pill: 'bg-brand-red/10 text-brand-red border-brand-red/30' },
 };
 
@@ -56,7 +55,7 @@ function CreatorCard({ c }: { c: Creator }) {
             <Image src={c.avatar} alt={c.name} fill unoptimized className="object-cover" sizes="64px" />
           </div>
           {c.verified && (
-            <span className="absolute -bottom-1.5 -right-1.5 bg-brand-red text-white p-1 rounded-full border-2 border-brand-bg shadow" title="Verified Editorial Staff">
+            <span className="absolute -bottom-1.5 -right-1.5 bg-brand-red text-white p-1 rounded-full border-2 border-brand-bg shadow" title="Verified BondsGame Creator">
               <ShieldCheck className="w-3 h-3" />
             </span>
           )}
@@ -125,26 +124,86 @@ function CreatorCard({ c }: { c: Creator }) {
   );
 }
 
+function FounderSpotlight({ c }: { c: Creator }) {
+  return (
+    <Link
+      href={`/creators/${c.slug}`}
+      className="group relative flex flex-col sm:flex-row gap-5 bg-brand-surface border border-brand-border hover:border-brand-red rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-brand-red/10 p-5 sm:p-7"
+    >
+      <div className="absolute inset-0 bg-[radial-gradient(#e63946_1px,transparent_1px)] [background-size:20px_20px] opacity-5 pointer-events-none" />
+      <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-br from-brand-red/10 to-transparent rounded-bl-full pointer-events-none" />
+
+      <div className="relative shrink-0 self-center sm:self-start">
+        <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border-2 border-brand-red bg-brand-bg shadow-2xl ring-4 ring-black/40">
+          <Image src={c.avatar} alt={c.name} fill unoptimized className="object-cover" sizes="112px" />
+        </div>
+        {c.verified && (
+          <span className="absolute -bottom-2 -right-2 bg-brand-red text-white p-1.5 rounded-full border-2 border-brand-bg shadow-lg" title="Verified BondsGame Creator">
+            <ShieldCheck className="w-4 h-4" />
+          </span>
+        )}
+      </div>
+
+      <div className="flex-1 space-y-3 relative z-10 min-w-0">
+        <div>
+          <div className="flex flex-wrap items-center gap-2 mb-1">
+            <h3 className="font-heading text-xl sm:text-2xl font-black text-white group-hover:text-brand-red transition-colors">
+              {c.name}
+            </h3>
+            <span className="font-mono text-xs text-brand-cyan">{c.handle}</span>
+            {c.isFounder && (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-brand-red/15 text-brand-red border border-brand-red/40">
+                <ShieldCheck className="w-3 h-3" /> Founder
+              </span>
+            )}
+          </div>
+          <p className="text-xs font-mono text-brand-muted flex flex-wrap items-center gap-1.5">
+            <Sparkles className="w-3 h-3 text-brand-purple" /> {c.role}
+            <span className="mx-1">•</span>
+            <MapPin className="w-3 h-3" /> {c.location}
+          </p>
+        </div>
+
+        <p className="text-sm text-slate-300 leading-relaxed">{c.bio}</p>
+
+        <div className="flex flex-wrap gap-1.5">
+          {c.specialties.map(s => (
+            <span key={s} className="text-[11px] font-mono text-slate-300 bg-black/40 border border-brand-border px-2 py-1 rounded-md">
+              #{s}
+            </span>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-brand-border/50">
+          <div className="flex gap-4 text-xs font-mono">
+            <span><span className="font-bold text-white">{c.stats.articlesPublished}</span> <span className="text-brand-muted">Articles</span></span>
+            <span><span className="font-bold text-brand-red">{c.stats.gamesScored}</span> <span className="text-brand-muted">Reviews</span></span>
+            <span><span className="font-bold text-brand-cyan">{c.stats.monthlyReaders}</span> <span className="text-brand-muted">Readers/mo</span></span>
+          </div>
+          <span className="ml-auto font-mono font-semibold text-xs text-slate-300 group-hover:text-white flex items-center gap-1 transition-colors">
+            View Profile <ChevronRight className="w-4 h-4" />
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
 export default async function CreatorsHubPage() {
   const allCreators = await getCreators();
 
-  // Lead Platform team: Bilal Ahmed, Alex Mercer, Ania Dmitri, Aziza Abdyrasulova
-  const leadSlugs = ['bilal-ahmed', 'alex-mercer', 'ania-dmitri', 'aziza-abdyrasulova'];
-  const bilal = allCreators.find(c => c.slug === 'bilal-ahmed') || allCreators[0];
-  const otherPlatformLeads = ['alex-mercer', 'ania-dmitri', 'aziza-abdyrasulova']
-    .map(slug => allCreators.find(c => c.slug === slug))
-    .filter(Boolean) as Creator[];
+  const founders = allCreators.filter(c => c.isFounder);
+  const engineering = allCreators.filter(c => !c.isFounder && (c.teamGroup === 'engineer' || c.teamGroup === 'developer'));
+  const marketing = allCreators.filter(c => !c.isFounder && c.teamGroup === 'marketer');
+  const analysts = allCreators.filter(c => !c.isFounder && c.teamGroup === 'analyst');
+  const editorial = allCreators.filter(c => c.teamGroup === 'editorial');
 
-  // Editorial Team & Specialist Critics (Ashaaz Ahmed, Alexander John, Elena Rostova, Marcus Thorne, David Chen)
-  const editorialRoster = allCreators.filter(c => !leadSlugs.includes(c.slug));
-
-  // Aggregate stats
   const totalArticles = allCreators.reduce((s, c) => s + (c.stats?.articlesPublished ?? 0), 0);
   const totalReviews = allCreators.reduce((s, c) => s + (c.stats?.gamesScored ?? 0), 0);
 
   return (
     <div className="max-w-7xl mx-auto lg:px-0 md:px-4 px-3 py-6 space-y-14">
-      <Breadcrumbs items={[{ label: 'Editorial Staff & Creators' }]} />
+      <Breadcrumbs items={[{ label: 'Team & Creators' }]} />
 
       {/* ═══════════════════════════════════════════════════════
           SECTION 1 — MASTHEAD HERO
@@ -152,20 +211,20 @@ export default async function CreatorsHubPage() {
       <section className="border-b border-brand-border pb-10 space-y-6">
         <div className="space-y-2">
           <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-brand-red flex items-center gap-1.5">
-            <Users className="w-3.5 h-3.5" /> Official Editorial Masthead
+            <Users className="w-3.5 h-3.5" /> BondsGame Masthead
           </span>
           <h1 className="font-heading text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
-            Editorial Staff,<br className="hidden sm:block" /> Review Critics &amp; Hardware Architects
+            Founders, Engineers,<br className="hidden sm:block" /> Critics &amp; Creators
           </h1>
           <p className="text-sm sm:text-base text-brand-muted max-w-3xl leading-relaxed">
-            The journalists, silicon engineers, and review critics behind BondsGame&apos;s benchmarks, dispatches, and verified game ratings. Every score is earned in-lab — zero paid reviews, zero publisher bias.
+            The engineers, analysts, and critics behind BondsGame&apos;s benchmarks, dispatches, and verified game ratings. Every score is earned in-lab — zero paid reviews, zero publisher bias.
           </p>
         </div>
 
         {/* Top Metrics Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { label: 'Editorial Specialists', value: `${allCreators.length}`, color: 'text-white' },
+            { label: 'Team Members', value: `${allCreators.length}`, color: 'text-white' },
             { label: 'Articles Published', value: `${totalArticles}+`, color: 'text-brand-cyan' },
             { label: 'Games Reviewed', value: `${totalReviews}+`, color: 'text-brand-red' },
             { label: 'Lab Independence', value: '100%', color: 'text-emerald-400' },
@@ -179,102 +238,78 @@ export default async function CreatorsHubPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════
-          SECTION 2 — LEAD PLATFORM & CORE ENGINEERING
+          SECTION 2 — FOUNDERS & LEADERSHIP
           ═══════════════════════════════════════════════════════ */}
       <section className="space-y-6">
         <SectionHeader
-          title="Lead Platform & Technical Architects"
-          subtitle="Platform architects, full-stack infrastructure, and tech journalism leads directing BondsGame."
+          title="Founders & Leadership"
+          subtitle="The people directing BondsGame's platform, editorial standards, and hardware lab."
           accent="red"
         />
-
-        {/* Lead Spotlight: Bilal Ahmed */}
-        {bilal && (
-          <Link
-            href={`/creators/${bilal.slug}`}
-            className="group relative flex flex-col md:flex-row gap-6 bg-brand-surface border border-brand-border hover:border-brand-red rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-brand-red/10 p-6 sm:p-8"
-          >
-            {/* Background pattern */}
-            <div className="absolute inset-0 bg-[radial-gradient(#e63946_1px,transparent_1px)] [background-size:20px_20px] opacity-5 pointer-events-none" />
-            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-brand-red/10 to-transparent rounded-bl-full pointer-events-none" />
-
-            {/* Avatar */}
-            <div className="relative shrink-0 self-center md:self-start">
-              <div className="relative w-24 h-24 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-brand-red bg-brand-bg shadow-2xl ring-4 ring-black/40">
-                <Image src={bilal.avatar} alt={bilal.name} fill unoptimized className="object-cover" sizes="128px" priority />
-              </div>
-              {bilal.verified && (
-                <span className="absolute -bottom-2 -right-2 bg-brand-red text-white p-1.5 rounded-full border-2 border-brand-bg shadow-lg">
-                  <ShieldCheck className="w-4 h-4" />
-                </span>
-              )}
-            </div>
-
-            {/* Info */}
-            <div className="flex-1 space-y-4 relative z-10">
-              <div>
-                <div className="flex flex-wrap items-center gap-2.5 mb-1">
-                  <h2 className="font-heading text-2xl sm:text-3xl font-black text-white group-hover:text-brand-red transition-colors">
-                    {bilal.name}
-                  </h2>
-                  <span className="font-mono text-xs text-brand-cyan">{bilal.handle}</span>
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-brand-red/15 text-brand-red border border-brand-red/40">
-                    <ShieldCheck className="w-3 h-3" /> Founder & Platform Architect
-                  </span>
-                </div>
-                <p className="text-xs font-mono text-brand-muted flex items-center gap-1.5">
-                  <Sparkles className="w-3 h-3 text-brand-purple" /> {bilal.role}
-                  <span className="mx-1">•</span>
-                  <MapPin className="w-3 h-3" /> {bilal.location}
-                </p>
-              </div>
-
-              <p className="text-sm text-slate-300 leading-relaxed max-w-2xl">{bilal.bio}</p>
-
-              {/* Specialties */}
-              <div className="flex flex-wrap gap-1.5">
-                {bilal.specialties.map(s => (
-                  <span key={s} className="text-[11px] font-mono text-slate-300 bg-black/40 border border-brand-border px-2 py-1 rounded-md">
-                    #{s}
-                  </span>
-                ))}
-              </div>
-
-              {/* Stats + CTA */}
-              <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-brand-border/50">
-                <div className="flex gap-5 text-sm font-mono">
-                  <span><span className="font-bold text-white">{bilal.stats.articlesPublished}</span> <span className="text-brand-muted">Articles</span></span>
-                  <span><span className="font-bold text-brand-red">{bilal.stats.gamesScored}</span> <span className="text-brand-muted">Reviews</span></span>
-                  <span><span className="font-bold text-brand-cyan">{bilal.stats.monthlyReaders}</span> <span className="text-brand-muted">Readers/mo</span></span>
-                </div>
-                <span className="ml-auto font-mono font-semibold text-sm text-slate-300 group-hover:text-white flex items-center gap-1 transition-colors">
-                  View Full Profile <ChevronRight className="w-4 h-4" />
-                </span>
-              </div>
-            </div>
-          </Link>
-        )}
-
-        {/* Platform Leadership & Core Engineering Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {otherPlatformLeads.map(creator => (
-            <CreatorCard key={creator.id} c={creator} />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {founders.map(c => (
+            <FounderSpotlight key={c.id} c={c} />
           ))}
         </div>
       </section>
 
+      {engineering.length > 0 && (
+        <section className="space-y-6">
+          <SectionHeader
+            title="Engineering & Product"
+            subtitle="Frontend, backend, and platform engineers building the BondsGame experience."
+            accent="cyan"
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {engineering.map(c => (
+              <CreatorCard key={c.id} c={c} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {marketing.length > 0 && (
+        <section className="space-y-6">
+          <SectionHeader
+            title="Marketing & Partnerships"
+            subtitle="Audience growth, brand partnerships, and community outreach."
+            accent="purple"
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {marketing.map(c => (
+              <CreatorCard key={c.id} c={c} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {analysts.length > 0 && (
+        <section className="space-y-6">
+          <SectionHeader
+            title="Analysis & Market Research"
+            subtitle="Industry economics, studio deals, and publisher earnings coverage."
+            accent="cyan"
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {analysts.map(c => (
+              <CreatorCard key={c.id} c={c} />
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* ═══════════════════════════════════════════════════════
-          SECTION 3 — FULL EDITORIAL TEAM GRID
+          SECTION 3 — EDITORIAL & SPECIALISTS
           ═══════════════════════════════════════════════════════ */}
       <section className="space-y-6">
         <SectionHeader
-          title="Editorial Critics & Specialist Roster"
+          title="Editorial Critics & Specialists"
           subtitle="Select any critic to view their published dispatches, game scorecards, and hardware bench setup."
           accent="cyan"
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {editorialRoster.map(c => (
+          {editorial.map(c => (
             <CreatorCard key={c.id} c={c} />
           ))}
         </div>

@@ -108,6 +108,10 @@ export async function initializeDatabaseTables(): Promise<boolean> {
         handle VARCHAR(64),
         role VARCHAR(128) NOT NULL,
         department VARCHAR(128),
+        team_group VARCHAR(24) NOT NULL DEFAULT 'editorial'
+          CHECK (team_group IN ('management','engineer','developer','marketer','analyst','editorial')),
+        is_founder BOOLEAN NOT NULL DEFAULT FALSE,
+        stats JSONB,
         location VARCHAR(128),
         bio TEXT,
         avatar TEXT,
@@ -119,6 +123,10 @@ export async function initializeDatabaseTables(): Promise<boolean> {
         created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
       );
+
+      ALTER TABLE creators ADD COLUMN IF NOT EXISTS team_group VARCHAR(24) NOT NULL DEFAULT 'editorial';
+      ALTER TABLE creators ADD COLUMN IF NOT EXISTS is_founder BOOLEAN NOT NULL DEFAULT FALSE;
+      ALTER TABLE creators ADD COLUMN IF NOT EXISTS stats JSONB;
 
       ALTER TABLE blog_posts 
         ADD COLUMN IF NOT EXISTS creator_id INT REFERENCES creators(id) ON DELETE SET NULL;

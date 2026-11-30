@@ -94,7 +94,7 @@ export function CreatorProfileView({
       <Breadcrumbs 
         items={[
           { label: 'Home', href: '/' },
-          { label: 'Editorial Creators', href: '/creators' },
+          { label: 'Team & Creators', href: '/creators' },
           { label: creator.name }
         ]} 
       />
@@ -125,7 +125,7 @@ export function CreatorProfileView({
                   priority
                 />
               </div>
-              <span className="absolute -bottom-2 -right-2 bg-brand-red text-white p-1.5 rounded-full shadow-lg border-2 border-brand-bg" title="Official Verified Editorial Staff">
+              <span className="absolute -bottom-2 -right-2 bg-brand-red text-white p-1.5 rounded-full shadow-lg border-2 border-brand-bg" title="Verified BondsGame Creator">
                 <ShieldCheck className="w-5 h-5" />
               </span>
             </div>
@@ -141,7 +141,7 @@ export function CreatorProfileView({
                 </span>
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-mono font-bold uppercase bg-brand-red/15 text-brand-red border border-brand-red/40">
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  {creator.slug === 'bilal-ahmed' ? 'Founder & Platform Architect' : (creator.department || 'Official Editorial Staff')}
+                  {creator.isFounder ? 'Founder' : (creator.department || 'BondsGame Contributor')}
                 </span>
               </div>
 
@@ -440,7 +440,7 @@ export function CreatorProfileView({
           ═══════════════════════════════════════════════════════ */}
       <section className="space-y-6 pt-6 border-t border-brand-border">
         <SectionHeader
-          title="BondsGame Editorial Staff & Creators"
+          title="BondsGame Team & Creators"
           subtitle="Select any content creator or editor to view their published works, hardware benches, and game scores."
           accent="red"
         />

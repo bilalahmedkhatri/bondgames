@@ -1,5 +1,46 @@
 // Add the receiving email here to show a clickable contact link on the guest-post page.
-export const CONTRIBUTOR_EMAIL: string = 'bilal.azeemlab@gmail.com';
+export const CONTRIBUTOR_EMAIL: string = 'merceralexrusskie@gmail.com';
+
+// Canonical pricing data - source of truth for all contribution packages.
+// Keep in sync with GuestPostSubmission.packageType in lib/types.ts.
+export const contributorPackages = [
+  {
+    id: 'bulk',
+    tier: 'Bulk Package',
+    accentColor: 'brand-purple',
+    badge: 'Best Value',
+    price: '$120',
+    per: '/ 5 articles',
+    saving: 'Save $30 vs Standard',
+    description: 'Pre-purchase 5 sponsored articles at a discounted rate. Each post includes a permanent do-follow link and sponsored disclosure.',
+    features: ['5 sponsored articles', 'Permanent do-follow links', 'Priority scheduling', 'Dedicated account manager'],
+    packageType: 'Bulk Package ($120 / 5 articles)' as const,
+  },
+  {
+    id: 'standard',
+    tier: 'Standard',
+    accentColor: 'brand-amber',
+    badge: null,
+    price: '$30',
+    per: null,
+    saving: null,
+    description: 'Sponsored placement with a permanent do-follow link. Must be disclosed as sponsored content.',
+    features: ['Byline & author bio', 'Permanent do-follow link', 'Sponsored label applied'],
+    packageType: 'Standard ($30)' as const,
+  },
+  {
+    id: 'featured',
+    tier: 'Featured Editorial',
+    accentColor: 'brand-red',
+    badge: 'Popular',
+    price: '$50',
+    per: null,
+    saving: null,
+    description: 'Priority placement with do-follow link, homepage feature consideration, and newsletter inclusion.',
+    features: ['Everything in Standard', 'Homepage feature slot', 'Newsletter promotion'],
+    packageType: 'Featured Editorial ($50)' as const,
+  },
+] as const;
 
 export const contributorSections = [
   {

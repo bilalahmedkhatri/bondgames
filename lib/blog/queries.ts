@@ -10,7 +10,9 @@ import type { Asset, PostRow } from './types';
 // Fixed identifiers only; all caller-supplied values are positional parameters.
 const projection = `p.id, p.locale, p.title, p.slug, p.excerpt,
  p.content_schema_version, p.metadata_json, p.author_name,
- p.author_designation, p.author_avatar_url, to_jsonb(p)->>'author_description' AS author_description, p.published_at, p.updated_at,
+ p.author_designation, p.author_avatar_url, to_jsonb(p)->>'author_description' AS author_description,
+ cr.name AS creator_name, cr.role AS creator_role, cr.avatar AS creator_avatar, cr.slug AS creator_slug,
+ p.published_at, p.updated_at,
  c.name AS category_name, c.slug AS category_slug,
  CASE WHEN a.id IS NULL THEN NULL ELSE jsonb_build_object(
  'id', a.id, 'public_url', a.public_url, 'media_type', a.media_type,
@@ -18,7 +20,8 @@ const projection = `p.id, p.locale, p.title, p.slug, p.excerpt,
  'caption', a.caption, 'width', a.width, 'height', a.height) END AS cover`;
 const joins = `FROM public.blog_posts p
  LEFT JOIN public.blog_categories c ON c.id = p.category_id
- LEFT JOIN public.blog_assets a ON a.id = p.cover_asset_id`;
+ LEFT JOIN public.blog_assets a ON a.id = p.cover_asset_id
+ LEFT JOIN public.creators cr ON cr.id = p.creator_id`;
 const supported = (locale: string) => blogConfig.locales.includes(locale);
 
 export async function listPosts(locale: string, page = 1, pageSize = blogConfig.pageSize, category?: string) {

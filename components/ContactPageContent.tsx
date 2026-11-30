@@ -3,12 +3,18 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
-import type { ContactMessage } from '@/lib/types';
+import type { ContactMessage, Creator } from '@/lib/types';
 import { resolveContactDepartment } from '@/lib/contact-departments';
 import { Button } from '@/components/ui/Button';
 import { CheckCircle2, Send } from 'lucide-react';
 
-export function ContactPageContent({ initialDepartment }: { initialDepartment: ContactMessage['department'] }) {
+export function ContactPageContent({
+  initialDepartment,
+  creators,
+}: {
+  initialDepartment: ContactMessage['department'];
+  creators: Creator[];
+}) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
@@ -17,30 +23,6 @@ export function ContactPageContent({ initialDepartment }: { initialDepartment: C
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
-
-  const staff = [
-    {
-      name: 'Alex Mercer',
-      role: 'Editor-in-Chief & Lead Tech Editor',
-      avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=120&q=80',
-    },
-    {
-      name: 'Sarah Jenkins',
-      role: 'Hardware Lab Director & GPU Analyst',
-      avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80',
-    },
-    {
-      name: 'Bilal Ahmed',
-      role: 'Senior Industry Editor & Features',
-      // Option 1: Standard High-Quality Professional Portrait
-      avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=120&q=80',
-    },
-    {
-      name: 'Maya Lin',
-      role: 'Senior Games Critic & Culture Lead',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80',
-    },
-  ];
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -79,31 +61,31 @@ export function ContactPageContent({ initialDepartment }: { initialDepartment: C
   }
 
   return (
-    <div className="max-w-6xl mx-auto lg:px-0 md:px-4 p-3 space-y-12">
-      <Breadcrumbs items={[{ label: 'Contact & Editorial Board' }]} />
+    <div className="max-w-7xl mx-auto sm:px-3 lg:px-0 md:px-4 p-3 space-y-12">
+      <Breadcrumbs items={[{ label: 'Contact & Team' }]} />
 
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
         < span className="text-xs font-mono font-bold uppercase tracking-widest text-brand-red bg-brand-red/10 border border-brand-red/30 px-3 py-1 rounded-full" >
-          Editorial Governance
+          Direct Lines
         </span >
         <h1 className="font-heading text-3xl pt-3 sm:text-5xl font-black text-white tracking-tight">
-          Editorial Board, Press Inquiries & Direct Contact
+          Contact the BondsGame Team
         </h1>
         <p className="text-sm sm:text-base text-brand-muted leading-relaxed">
-          Reach our newsroom, report technical corrections, submit review codes, or speak directly with our editorial leadership.
+          Reach our engineering, product, and editorial teams to report corrections, submit review codes, or discuss a partnership.
         </p>
       </div >
 
-      {/* Editorial Staff Grid */}
+      {/* Core Team Grid */}
       < div className="space-y-4" >
         <h2 className="font-heading text-xl font-bold text-white border-l-4 border-brand-red pl-3">
-          Senior Editorial Roster
+          Core Team &amp; Engineering
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {staff.map((member) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {creators.map((member) => (
             <div
-              key={member.name}
+              key={member.slug}
               className="bg-brand-surface border border-brand-border rounded-2xl p-5 flex items-center gap-4 shadow-xl"
             >
               <div className="relative w-12 h-12 rounded-full overflow-hidden border border-brand-border shrink-0">
@@ -111,6 +93,7 @@ export function ContactPageContent({ initialDepartment }: { initialDepartment: C
                   src={member.avatar}
                   alt={member.name}
                   fill
+                  unoptimized
                   className="object-cover"
                   sizes="48px"
                 />
@@ -119,12 +102,12 @@ export function ContactPageContent({ initialDepartment }: { initialDepartment: C
                 <h3 className="font-heading text-sm font-bold text-white truncate">
                   {member.name}
                 </h3>
-                <p className="text-[10px] text-brand-cyan font-mono truncate uppercase">
+                <p className="text-[10px] text-brand-cyan font-mono uppercase leading-snug">
                   {member.role}
                 </p>
-                {/* <p className="text-[11px] text-brand-muted font-mono truncate mt-0.5">
-                  {member.email}
-                </p> */}
+                <p className="text-[10px] text-brand-muted font-mono truncate mt-0.5">
+                  {member.location}
+                </p>
               </div>
             </div>
           ))}
@@ -140,20 +123,20 @@ export function ContactPageContent({ initialDepartment }: { initialDepartment: C
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <h3 className="font-heading text-2xl font-black text-white">
-                Message Dispatched to Editorial Desk
+                Message Dispatched to the Team
               </h3>
               <p className="text-sm text-brand-muted max-w-md mx-auto">
                 Thank you, <span className="text-white font-semibold">{name}</span>. Your message has been routed to the <span className="text-brand-cyan font-mono">{department}</span> team.
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-3">
               <div className="border-b border-brand-border pb-4">
                 <h2 className="font-heading text-xl font-black text-white">
-                  Dispatch an Editorial Message
+                  Send a Message
                 </h2>
                 <p className="text-xs text-brand-muted mt-1 font-mono">
-                  Direct inquiry line to BondsGame editors.
+                  Direct inquiry line to the BondsGame team.
                 </p>
               </div>
 
@@ -233,7 +216,7 @@ export function ContactPageContent({ initialDepartment }: { initialDepartment: C
                     required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="How can our editorial staff assist you?..."
+                    placeholder="How can our team assist you?..."
                     className="w-full bg-black/40 border border-brand-border rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-brand-red resize-none"
                   />
                 </div>
@@ -251,7 +234,7 @@ export function ContactPageContent({ initialDepartment }: { initialDepartment: C
                 className="w-full py-3.5 text-sm font-black uppercase tracking-wider bg-brand-red hover:bg-brand-redDark text-white rounded-xl shadow-lg shadow-brand-red/20"
                 icon={<Send className="w-4 h-4" />}
               >
-                Send Dispatch
+                Send Message
               </Button>
             </form>
           )

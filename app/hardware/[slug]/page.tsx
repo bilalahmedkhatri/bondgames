@@ -6,6 +6,7 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { BenchmarkChart } from '@/components/BenchmarkChart';
 import { getHardwareDetail, getHardwareDetailSlugs } from '@/lib/db/hardware-details';
+import { getCreators } from '@/lib/db/creators';
 import { absoluteUrl, pageMetadata, serializeJsonLd, SITE_NAME, SITE_URL } from '@/lib/seo';
 import type { BenchmarkResult } from '@/lib/types';
 import {
@@ -71,6 +72,12 @@ export default async function HardwareDetailPage({ params }: PageProps) {
   const detail = getHardwareDetail(slug);
   if (!detail) redirect('/hardware');
 
+  const creators = await getCreators();
+  const creatorBySlug = new Map(creators.map((creator) => [creator.slug, creator]));
+  const author = creatorBySlug.get(detail.author.slug);
+  const authorName = author?.name || detail.author.name;
+  const authorRole = author?.role || detail.author.role;
+
   const { comparison, seo, sections } = detail;
   const pageUrl = `${SITE_URL}${seo.canonicalPath}`;
 
@@ -103,8 +110,8 @@ export default async function HardwareDetailPage({ params }: PageProps) {
         dateModified: detail.updatedAt,
         author: {
           '@type': 'Person',
-          name: detail.author.name,
-          jobTitle: detail.author.role,
+          name: authorName,
+          jobTitle: authorRole,
           url: `${SITE_URL}/creators/${detail.author.slug}`,
         },
         publisher: {
@@ -368,7 +375,7 @@ export default async function HardwareDetailPage({ params }: PageProps) {
                 className="p-5 rounded-2xl bg-brand-surface border border-brand-border hover:border-slate-600 transition-all duration-300 space-y-3"
               >
                 <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="text-brand-purple font-semibold">{rig.creatorName}</span>
+                  <span className="text-brand-purple font-semibold">{creatorBySlug.get(rig.creatorSlug || '')?.name || rig.creatorName}</span>
                   <span className="text-[10px] text-brand-muted bg-black/40 px-2 py-0.5 rounded border border-brand-border">
                     {rig.resolution}
                   </span>
@@ -456,7 +463,7 @@ export default async function HardwareDetailPage({ params }: PageProps) {
           href={`/creators/${detail.author.slug}`}
           className="text-xs font-mono text-brand-muted hover:text-brand-cyan transition-colors"
         >
-          Benchmarked by <span className="text-white font-semibold">{detail.author.name}</span>
+          Benchmarked by <span className="text-white font-semibold">{authorName}</span>
         </Link>
       </div>
     </main>

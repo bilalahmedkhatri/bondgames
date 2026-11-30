@@ -55,12 +55,12 @@
       { "title": "S.T.A.L.K.E.R. 2 (UE5 Lumen + Nanite)", "gpuNote": "RTX 4070 Super / Core i7-13700K", "fps4k": 64, "fps1440p": 96, "gameSlug": "stalker-2-heart-of-chornobyl" }
     ],
     "creatorRigs": [
-      { "hardware": "RTX 4090 OC (Bilal Ahmed Test Rig)", "game": "Resident Evil 4 Remake", "resolution": "4K Native Max", "fps": 165.2, "creatorName": "Bilal Ahmed" },
-      { "hardware": "RTX 4080 Super (Alexender Walkthrough Rig)", "game": "GTA V Enhanced RT", "resolution": "4K Ultra", "fps": 145.0, "creatorName": "Alexender John" },
-      { "hardware": "GeForce RTX 5090 (Blackwell Lab Leak)", "game": "Cyberpunk 2077 Path Tracing", "resolution": "4K Ultra", "fps": 142.0, "creatorName": "Alex Mercer" },
-      { "hardware": "RTX 4070 Ti Super (Ashaaz Finance/Sim Rig)", "game": "Forza Horizon 5", "resolution": "4K Extreme", "fps": 112.0, "creatorName": "Ashaaz Ahmed" },
-      { "hardware": "RTX 4090 OC (Bilal Ahmed Test Rig)", "game": "Cyberpunk 2077 Path Tracing", "resolution": "4K Ultra", "fps": 108.5, "creatorName": "Bilal Ahmed" },
-      { "hardware": "GeForce RTX 4090 OC (Alex Mercer Test Rig)", "game": "Cyberpunk 2077 Path Tracing", "resolution": "4K Ultra", "fps": 104.0, "creatorName": "Alex Mercer" }
+      { "hardware": "RTX 4090 OC (Bilal Ahmed Test Rig)", "game": "Resident Evil 4 Remake", "resolution": "4K Native Max", "fps": 165.2, "creatorName": "Bilal Ahmed", "creatorSlug": "bilal-ahmed" },
+      { "hardware": "RTX 4080 Super (Alexender Walkthrough Rig)", "game": "GTA V Enhanced RT", "resolution": "4K Ultra", "fps": 145.0, "creatorName": "Alexender John", "creatorSlug": "alexender-john" },
+      { "hardware": "GeForce RTX 5090 (Blackwell Lab Leak)", "game": "Cyberpunk 2077 Path Tracing", "resolution": "4K Ultra", "fps": 142.0, "creatorName": "Alex Mercer", "creatorSlug": "alex-mercer" },
+      { "hardware": "RTX 4070 Ti Super (Ashaaz Finance/Sim Rig)", "game": "Forza Horizon 5", "resolution": "4K Extreme", "fps": 112.0, "creatorName": "Ashaaz Ahmed", "creatorSlug": "ashaaz-ahmed" },
+      { "hardware": "RTX 4090 OC (Bilal Ahmed Test Rig)", "game": "Cyberpunk 2077 Path Tracing", "resolution": "4K Ultra", "fps": 108.5, "creatorName": "Bilal Ahmed", "creatorSlug": "bilal-ahmed" },
+      { "hardware": "GeForce RTX 4090 OC (Alex Mercer Test Rig)", "game": "Cyberpunk 2077 Path Tracing", "resolution": "4K Ultra", "fps": 104.0, "creatorName": "Alex Mercer", "creatorSlug": "alex-mercer" }
     ],
     "methodology": {
       "title": "Hardware Testing Methodology & Laboratory Calibrations",

@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `${creator.name} - ${creator.role} | BondsGame`,
     description: creator.bio,
     openGraph: {
-      title: `${creator.name} | BondsGame Editorial Staff`,
+      title: `${creator.name} | BondsGame Team`,
       description: creator.bio,
       images: [{ url: creator.avatar }],
     },

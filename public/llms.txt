@@ -12,17 +12,17 @@ Website: https://www.bondsgame.click
 - [Game Reviews & Scorecards](https://www.bondsgame.click/games): Rigorous editorial reviews, specs requirements, pros/cons, and verified scores (0-10) for AAA and indie releases.
 - [Hardware Testing Lab & Benchmarks](https://www.bondsgame.click/hardware): Real-world in-game FPS measurements across 4K Ultra and 1440p High, architectural deep dives, and flagship GPU showdowns.
 - [Curated Gaming Deals](https://www.bondsgame.click/deals): Verified discounts and bargain vaults across Steam, Epic Games Store, and PlayStation Network.
-- [Editorial Creators & Critics](https://www.bondsgame.click/creators): Official verified editorial staff, hardware test benches, specialized genres, and published dispatches.
+- [Team, Creators & Staff](https://www.bondsgame.click/creators): Official verified team members, hardware test benches, specialized genres, and published dispatches.
 - [Community Hub & Polls](https://www.bondsgame.click/community): Community voting on Game of the Year, active discussions, and gaming debates.
 
-## Editorial Creators & Staff
+## Team, Creators & Staff
 
-- [Bilal Ahmed](https://www.bondsgame.click/creators/bilal-ahmed): Full Stack Developer & Technical Architect. Focus: Core web performance, low-latency architecture, serverless infrastructure.
+- [Bilal Ahmed](https://www.bondsgame.click/creators/bilal-ahmed): Full Stack Developer & Technical Architect (Founder). Focus: Core web performance, low-latency architecture, serverless infrastructure.
 - [Ashaaz Ahmed](https://www.bondsgame.click/creators/ashaaz-ahmed): Industry & Market Analyst. Focus: Gaming economy, studio M&A, digital storefronts.
 - [Alexender John](https://www.bondsgame.click/creators/alexender-john): Game Expert & Lead Walkthrough Guide. Focus: 100% completion guides, open-world mission mechanics.
-- [Alex Mercer](https://www.bondsgame.click/creators/alex-mercer): Lead Content Creator & Senior Tech Editor. Focus: Unreal Engine 5, ray tracing, DLSS, Souls-like RPGs.
+- [Alex Mercer](https://www.bondsgame.click/creators/alex-mercer): Lead Content Creator & Senior Tech Editor (Founder). Focus: Unreal Engine 5, ray tracing, DLSS, Souls-like RPGs.
 - [Elena Rostova](https://www.bondsgame.click/creators/elena-rostova): Senior Games Critic & Narrative Specialist. Focus: JRPGs, narrative architecture, psychological horror.
-- [Marcus Thorne](https://www.bondsgame.click/creators/marcus-thorne): Hardware Lab Director & Silicon Analyst. Focus: Frame-time latency, GPU thermals, silicon engineering.
+- [Marcus Thorne](https://www.bondsgame.click/creators/marcus-thorne): Hardware Test Lab Specialist & Overclocker. Focus: Frame-time latency, GPU thermals, silicon engineering.
 - [David Chen](https://www.bondsgame.click/creators/david-chen): Competitive & Action Combat Specialist. Focus: Frame data, fighting games, emergent co-op shooters.
 - [Ania Dmitri](https://www.bondsgame.click/creators/ania-dmitri): Frontend Engineer & UI Systems Developer. Focus: React architecture, Tailwind design tokens, Next.js performance.
 - [Aziza Abdyrasulova](https://www.bondsgame.click/creators/aziza-abdyrasulova): Backend Engineer & Database Architect. Focus: PostgreSQL schema design, Supabase data modeling, serverless API latency.
