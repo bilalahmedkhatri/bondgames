@@ -35,7 +35,9 @@ function DefaultCard({ game }: { game: Game }) {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
           {/* Rating pinned bottom-right */}
-          {game.rating != null && <div className="absolute bottom-3 right-3"><RatingBadge rating={game.rating} variant="circle" size="sm" /></div>}
+          {game.rating != null && <div className="absolute bottom-3 right-3">
+            <RatingBadge rating={game.rating} variant="circle" size="sm" />
+          </div>}
           {/* Platform list top-left */}
           <div className="absolute top-3 left-3">
             <PlatformList platforms={game.platforms} max={2} />

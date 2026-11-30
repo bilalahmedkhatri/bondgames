@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "images:game": "node scripts/game-images.mjs",
     "test:seo": "node --test scripts/seo.test.mjs",
     "check:seo": "node scripts/check-seo.mjs"
   },
