@@ -2,13 +2,28 @@ import React from 'react';
 import { pageMetadata } from '@/lib/seo';
 
 import Link from 'next/link';
-import { getGames } from '@/lib/db/games';
+import { getGames, getGameFacets } from '@/lib/db/games';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { GameCard } from '@/components/GameCard';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { SectionHeader } from '@/components/ui/SectionHeader';
-import { FilterBar } from '@/components/FilterBar';
-import { Flame, SlidersHorizontal, Gamepad2 } from 'lucide-react';
+import { SlidersHorizontal, Gamepad2 } from 'lucide-react';
+
+type GamesParam = 'q' | 'genre' | 'platform' | 'status' | 'sort';
+
+function gamesHref(
+  current: Record<GamesParam, string>,
+  overrides: Partial<Record<GamesParam, string>> = {},
+): string {
+  const merged = { ...current, ...overrides };
+  const params = new URLSearchParams();
+  if (merged.q) params.set('q', merged.q);
+  if (merged.genre && merged.genre !== 'all') params.set('genre', merged.genre);
+  if (merged.platform && merged.platform !== 'all') params.set('platform', merged.platform);
+  if (merged.status && merged.status !== 'all') params.set('status', merged.status);
+  if (merged.sort && merged.sort !== 'popular') params.set('sort', merged.sort);
+  const query = params.toString();
+  return query ? `/games?${query}` : '/games';
+}
 
 export async function generateMetadata({ searchParams }: GamesPageProps) {
   const params = await searchParams;
@@ -36,16 +51,20 @@ export default async function GameCataloguePage({ searchParams }: GamesPageProps
   const sort = params.sort || 'popular';
   const query = params.q || '';
 
-  const games = await getGames({
-    genre: genre !== 'all' ? genre : undefined,
-    platform: platform !== 'all' ? platform : undefined,
-    status: status !== 'all' ? status : undefined,
-    sort,
-    query: query.trim() || undefined,
-  });
+  const [games, facets] = await Promise.all([
+    getGames({
+      genre: genre !== 'all' ? genre : undefined,
+      platform: platform !== 'all' ? platform : undefined,
+      status: status !== 'all' ? status : undefined,
+      sort,
+      query: query.trim() || undefined,
+    }),
+    getGameFacets(),
+  ]);
 
-  const genres = ['all', 'Action', 'RPG', 'Souls-like', 'Platformer', 'Shooter', 'Horror', 'Adventure'];
-  const platforms = ['all', 'PC', 'PS5', 'Xbox Series X'];
+  const currentParams = { q: query, genre, platform, status, sort };
+  const genres = ['all', ...facets.genres];
+  const platforms = ['all', ...facets.platforms];
 
   return (
     <div className="max-w-7xl mx-auto lg:px-0 md:px-4 p-3 space-y-8">
@@ -83,12 +102,13 @@ export default async function GameCataloguePage({ searchParams }: GamesPageProps
           </span>
           {genres.map((g) => {
             const isActive = genre.toLowerCase() === g.toLowerCase();
-            const href = `/games?genre=${g}${platform !== 'all' ? `&platform=${platform}` : ''}${sort !== 'popular' ? `&sort=${sort}` : ''}`;
+            const href = gamesHref(currentParams, { genre: g });
             return (
               <Link
                 key={g}
                 href={href}
                 rel={href.includes('?') ? 'nofollow' : undefined}
+                aria-current={isActive ? 'page' : undefined}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider shrink-0 transition-all border ${isActive
                   ? 'bg-brand-purple text-white border-brand-purple shadow-lg shadow-brand-purple/20'
                   : 'bg-brand-surface text-brand-muted border-brand-border hover:text-white hover:border-slate-700'
@@ -105,15 +125,16 @@ export default async function GameCataloguePage({ searchParams }: GamesPageProps
           <span className="text-xs font-mono text-brand-muted shrink-0 mr-1">Platform:</span>
           {platforms.map((p) => {
             const isActive = platform.toLowerCase() === p.toLowerCase();
-            const href = `/games?${genre !== 'all' ? `genre=${genre}&` : ''}platform=${p}${sort !== 'popular' ? `&sort=${sort}` : ''}`;
+            const href = gamesHref(currentParams, { platform: p });
             return (
               <Link
                 key={p}
                 href={href}
                 rel={href.includes('?') ? 'nofollow' : undefined}
-                className={`px-2.5 py-1 rounded text-xs font-mono shrink-0 transition-all border ${isActive
-                  ? 'bg-brand-cyan/20 text-brand-cyan border-brand-cyan/60 font-bold'
-                  : 'bg-brand-surface text-brand-muted border-brand-border hover:text-white'
+                aria-current={isActive ? 'page' : undefined}
+                className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider shrink-0 transition-all border ${isActive
+                  ? 'bg-brand-cyan/20 text-brand-cyan border-brand-cyan/60 shadow-lg shadow-brand-cyan/20'
+                  : 'bg-brand-surface text-brand-muted border-brand-border hover:text-white hover:border-slate-700'
                   }`}
               >
                 {p === 'all' ? 'All Systems' : p}
@@ -122,7 +143,7 @@ export default async function GameCataloguePage({ searchParams }: GamesPageProps
           })}
 
           {/* Reset Filters Link if active */}
-          {(genre !== 'all' || platform !== 'all' || query) && (
+          {(genre !== 'all' || platform !== 'all' || status !== 'all' || sort !== 'popular' || query) && (
             <Link
               href="/games"
               className="text-xs font-mono text-brand-red hover:underline ml-auto shrink-0"
@@ -136,8 +157,8 @@ export default async function GameCataloguePage({ searchParams }: GamesPageProps
       {/* Main Grid */}
       {games.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {games.map((game) => (
-            <GameCard key={game.id} game={game} variant="default" />
+          {games.map((game, index) => (
+            <GameCard key={game.id} game={game} variant="default" priority={index === 0} />
           ))}
         </div>
       ) : (

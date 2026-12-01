@@ -24,6 +24,7 @@ type ApiGame = {
   verdict: Game["verdict"] | null;
   specs: Game["specs"] | null;
   purchase_links: Game["purchaseLinks"] | null;
+  seo: Game["seo"] | null;
   trending: boolean;
   is_featured: boolean;
 };
@@ -49,14 +50,17 @@ const fromApi = (r: ApiGame): Game => ({
   verdict: r.verdict || undefined,
   specs: r.specs || undefined,
   purchaseLinks: r.purchase_links || undefined,
+  seo: r.seo || undefined,
   trending: r.trending,
   isFeatured: r.is_featured
 });
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function mapDbRowToGame(r: any): Game {
   const verdict = typeof r.verdict === 'string' ? JSON.parse(r.verdict) : r.verdict;
   const specs = typeof r.specs === 'string' ? JSON.parse(r.specs) : r.specs;
   const purchaseLinks = typeof r.purchase_links === 'string' ? JSON.parse(r.purchase_links) : r.purchase_links;
+  const seo = typeof r.seo === 'string' ? JSON.parse(r.seo) : r.seo;
 
   return {
     id: r.id,
@@ -80,6 +84,28 @@ function mapDbRowToGame(r: any): Game {
     verdict: verdict || undefined,
     specs: specs || undefined,
     purchaseLinks: purchaseLinks || undefined,
+    seo: seo || undefined,
+  };
+}
+
+export interface GameFacets {
+  genres: string[];
+  platforms: string[];
+}
+
+function byFrequency(values: string[]): string[] {
+  const counts = new Map<string, number>();
+  for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([value]) => value);
+}
+
+export async function getGameFacets(): Promise<GameFacets> {
+  const games = await getGames();
+  return {
+    genres: byFrequency(games.flatMap((game) => game.genres)),
+    platforms: byFrequency(games.flatMap((game) => game.platforms)),
   };
 }
 
@@ -114,6 +140,7 @@ export async function getGames(options: GameFilterOptions = {}): Promise<Game[]>
   }
 
   // Fetch dynamically from Supabase database
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const dbRows = await runQuery<any>('SELECT * FROM games ORDER BY rating DESC NULLS LAST');
   let list: Game[] = dbRows && dbRows.length > 0 ? dbRows.map(mapDbRowToGame) : [...INITIAL_GAMES];
 
@@ -155,6 +182,7 @@ export async function getGameBySlug(slug: string): Promise<Game | null> {
   }
 
   // Fetch dynamically from Supabase
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const dbRows = await runQuery<any>('SELECT * FROM games WHERE slug = $1 LIMIT 1', [slug]);
   if (dbRows && dbRows.length > 0) {
     return mapDbRowToGame(dbRows[0]);

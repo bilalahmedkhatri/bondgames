@@ -18,6 +18,24 @@ export interface PartnerPageContent {
   contact: { title: string; description: string; label: string; href: string };
 }
 
+export interface GameSeoFaq {
+  question: string;
+  answer: string;
+}
+
+export interface GameSeo {
+  meta_title: string;
+  meta_description: string;
+  primary_keyword?: string;
+  keywords?: string[];
+  ai_summary: string;
+  tldr: string;
+  key_facts?: string[];
+  entities?: string[];
+  target_queries?: string[];
+  faqs?: GameSeoFaq[];
+}
+
 export interface Game {
   id: string | number;
   slug: string;
@@ -56,6 +74,7 @@ export interface Game {
     xbox?: string;
     epic?: string;
   };
+  seo?: GameSeo;
   benchmarks?: BenchmarkResult[];
 }
 

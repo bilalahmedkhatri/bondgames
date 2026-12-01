@@ -167,9 +167,12 @@ CREATE TABLE IF NOT EXISTS games (
   verdict JSONB,
   specs JSONB,
   purchase_links JSONB,
+  seo JSONB,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
+
+ALTER TABLE games ADD COLUMN IF NOT EXISTS seo JSONB;
 
 -- 12. Hardware Comparisons (Flagship Showdowns)
 CREATE TABLE IF NOT EXISTS hardware_comparisons (

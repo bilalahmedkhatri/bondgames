@@ -21,8 +21,6 @@ import {
   Calendar,
   Building,
   Monitor,
-  Award,
-  Layers,
   ChevronRight,
   TrendingUp,
   Cpu,
@@ -39,7 +37,12 @@ export async function generateMetadata({ params }: GamePageProps) {
   const { slug } = await params;
   const game = await getGame(slug);
   if (!game) notFound();
-  return pageMetadata({ title: `${game.title} — Game Details & PC Requirements`, description: game.excerpt, path: `/games/${game.slug}`, image: game.heroImage || game.coverImage });
+  return pageMetadata({
+    title: game.seo?.meta_title || `${game.title} — Game Details & PC Requirements`,
+    description: game.seo?.meta_description || game.excerpt,
+    path: `/games/${game.slug}`,
+    image: game.heroImage || game.coverImage,
+  });
 }
 
 export default async function GameDetailPage({ params }: GamePageProps) {
@@ -82,11 +85,21 @@ export default async function GameDetailPage({ params }: GamePageProps) {
     <div className="max-w-7xl mx-auto lg:px-0 md:px-4 p-3 space-y-10">
       <JsonLd data={{
         '@context': 'https://schema.org', '@type': 'VideoGame',
-        name: game.title, description: game.excerpt, image: game.heroImage || game.coverImage,
+        name: game.title, description: game.seo?.ai_summary || game.excerpt, image: game.heroImage || game.coverImage,
         url: absoluteUrl(`/games/${game.slug}`), genre: game.genres, gamePlatform: game.platforms,
         author: { '@type': 'Organization', name: game.developer },
         publisher: { '@type': 'Organization', name: game.publisher },
+        ...(game.releaseDate ? { datePublished: game.releaseDate } : {}),
       }} />
+      {game.seo?.faqs && game.seo.faqs.length > 0 && (
+        <JsonLd data={{
+          '@context': 'https://schema.org', '@type': 'FAQPage',
+          mainEntity: game.seo.faqs.map((faq) => ({
+            '@type': 'Question', name: faq.question,
+            acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+          })),
+        }} />
+      )}
       {/* Breadcrumbs */}
       <Breadcrumbs
         items={[
@@ -184,6 +197,26 @@ export default async function GameDetailPage({ params }: GamePageProps) {
             </p>
           </section>
 
+          {/* AEO quick answer + GEO key facts */}
+          {game.seo?.tldr && (
+            <section className="rounded-2xl border border-brand-cyan/30 bg-brand-cyan/5 p-5 space-y-3">
+              <h2 className="font-heading text-sm font-bold uppercase tracking-wider text-brand-cyan">
+                Quick Answer
+              </h2>
+              <p className="text-base text-slate-200 leading-relaxed">{game.seo.tldr}</p>
+              {game.seo.key_facts && game.seo.key_facts.length > 0 && (
+                <ul className="grid sm:grid-cols-2 gap-2 text-xs font-mono text-slate-300">
+                  {game.seo.key_facts.map((fact) => (
+                    <li key={fact} className="flex items-start gap-2">
+                      <span className="text-brand-cyan mt-0.5">▸</span>
+                      <span>{fact}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          )}
+
           {/* Editorial Verdict Card */}
           <section className="space-y-4">
             <VerdictCard game={game} />
@@ -219,6 +252,26 @@ export default async function GameDetailPage({ params }: GamePageProps) {
                 >
                   <Cpu className="w-3.5 h-3.5" /> View GPU Benchmarks
                 </Link>
+              </div>
+            </section>
+          )}
+
+          {/* FAQ — AEO long-tail coverage */}
+          {game.seo?.faqs && game.seo.faqs.length > 0 && (
+            <section className="space-y-3">
+              <h2 className="font-heading text-2xl font-bold text-white border-l-4 border-brand-cyan pl-3">
+                Frequently Asked Questions
+              </h2>
+              <div className="divide-y divide-brand-border rounded-2xl border border-brand-border bg-brand-surface overflow-hidden">
+                {game.seo.faqs.map((faq) => (
+                  <details key={faq.question} className="group p-4">
+                    <summary className="cursor-pointer list-none flex items-center justify-between gap-4 text-sm font-semibold text-slate-200 hover:text-white">
+                      {faq.question}
+                      <ChevronRight className="w-4 h-4 shrink-0 text-brand-cyan transition-transform group-open:rotate-90" />
+                    </summary>
+                    <p className="mt-3 text-sm text-brand-muted leading-relaxed">{faq.answer}</p>
+                  </details>
+                ))}
               </div>
             </section>
           )}
