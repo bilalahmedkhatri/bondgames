@@ -2,11 +2,14 @@ import React from 'react';
 import { pageMetadata } from '@/lib/seo';
 
 import Link from 'next/link';
-import { getGames, getGameFacets } from '@/lib/db/games';
+import { getGamesPage, getGameFacets } from '@/lib/db/games';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { GameCard } from '@/components/GameCard';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { GamesPagination } from '@/components/GamesPagination';
 import { SlidersHorizontal, Gamepad2 } from 'lucide-react';
+
+const PAGE_SIZE = 12;
 
 type GamesParam = 'q' | 'genre' | 'platform' | 'status' | 'sort';
 
@@ -27,7 +30,8 @@ function gamesHref(
 
 export async function generateMetadata({ searchParams }: GamesPageProps) {
   const params = await searchParams;
-  const filtered = Boolean(params.q?.trim() || [params.genre, params.platform, params.status].some(value => value && value.toLowerCase() !== 'all'));
+  const page = Number.parseInt(params.page || '1', 10) || 1;
+  const filtered = Boolean(params.q?.trim() || [params.genre, params.platform, params.status].some(value => value && value.toLowerCase() !== 'all') || page > 1);
   const metadata = pageMetadata({ "title": "Game Reviews, Platforms & PC Requirements", "description": "Explore game details, ratings, supported platforms and PC system requirements in the BondsGame catalogue.", "path": "/games", noIndex: filtered });
   if (filtered) delete metadata.alternates;
   return metadata;
@@ -40,6 +44,7 @@ interface GamesPageProps {
     status?: string;
     sort?: string;
     q?: string;
+    page?: string;
   }>;
 }
 
@@ -50,18 +55,22 @@ export default async function GameCataloguePage({ searchParams }: GamesPageProps
   const status = params.status || 'all';
   const sort = params.sort || 'popular';
   const query = params.q || '';
+  const requestedPage = Math.max(1, Number.parseInt(params.page || '1', 10) || 1);
 
-  const [games, facets] = await Promise.all([
-    getGames({
+  const [result, facets] = await Promise.all([
+    getGamesPage({
       genre: genre !== 'all' ? genre : undefined,
       platform: platform !== 'all' ? platform : undefined,
       status: status !== 'all' ? status : undefined,
       sort,
       query: query.trim() || undefined,
+      page: requestedPage,
+      pageSize: PAGE_SIZE,
     }),
     getGameFacets(),
   ]);
 
+  const { games, total, page, totalPages } = result;
   const currentParams = { q: query, genre, platform, status, sort };
   const genres = ['all', ...facets.genres];
   const platforms = ['all', ...facets.platforms];
@@ -88,7 +97,7 @@ export default async function GameCataloguePage({ searchParams }: GamesPageProps
         {/* Quick Filter Counters */}
         <div className="text-right">
           <span className="text-xs font-mono text-brand-cyan bg-brand-cyan/10 border border-brand-cyan/30 px-3 py-1.5 rounded-lg font-bold">
-            {games.length} {games.length === 1 ? 'Game' : 'Games'} Found
+            {total} {total === 1 ? 'Game' : 'Games'} Found
           </span>
         </div>
       </div>
@@ -169,6 +178,8 @@ export default async function GameCataloguePage({ searchParams }: GamesPageProps
           actionHref="/games"
         />
       )}
+
+      <GamesPagination page={page} totalPages={totalPages} params={currentParams} />
     </div>
   );
 }

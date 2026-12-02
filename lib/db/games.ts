@@ -171,6 +171,88 @@ export async function getGames(options: GameFilterOptions = {}): Promise<Game[]>
   return list;
 }
 
+export interface GamePageOptions extends GameFilterOptions {
+  page?: number;
+  pageSize?: number;
+}
+
+export interface GamePageResult {
+  games: Game[];
+  total: number;
+  page: number;
+  totalPages: number;
+}
+
+const DEFAULT_GAME_PAGE_SIZE = 12;
+const MAX_GAME_PAGE_SIZE = 48;
+
+function gameWhere(options: GameFilterOptions): { clause: string; params: (string | number)[] } {
+  const conditions: string[] = [];
+  const params: (string | number)[] = [];
+
+  if (options.genre && options.genre !== "all") {
+    params.push(options.genre.toLowerCase());
+    conditions.push(`EXISTS (SELECT 1 FROM unnest(genres) AS genre WHERE position($${params.length} in lower(genre)) > 0)`);
+  }
+  if (options.platform && options.platform !== "all") {
+    params.push(options.platform.toLowerCase());
+    conditions.push(`EXISTS (SELECT 1 FROM unnest(platforms) AS platform WHERE position($${params.length} in lower(platform)) > 0)`);
+  }
+  if (options.status && options.status !== "all") {
+    params.push(options.status);
+    conditions.push(`lower(release_status) = lower($${params.length})`);
+  }
+  if (options.minRating !== undefined) {
+    params.push(options.minRating);
+    conditions.push(`rating >= $${params.length}`);
+  }
+  if (options.query) {
+    params.push(options.query.toLowerCase());
+    conditions.push(`(position($${params.length} in lower(title)) > 0 OR position($${params.length} in lower(coalesce(excerpt, ''))) > 0)`);
+  }
+
+  return { clause: conditions.length ? `WHERE ${conditions.join(" AND ")}` : "", params };
+}
+
+function gameOrderBy(sort?: string): string {
+  if (sort === "rating") return "rating DESC NULLS LAST, id ASC";
+  if (sort === "newest") return "release_date DESC NULLS LAST, id ASC";
+  return "metacritic_score DESC NULLS LAST, id ASC";
+}
+
+export async function getGamesPage(options: GamePageOptions = {}): Promise<GamePageResult> {
+  const pageSize = Math.min(MAX_GAME_PAGE_SIZE, Math.max(1, options.pageSize ?? DEFAULT_GAME_PAGE_SIZE));
+  const requestedPage = Math.max(1, options.page ?? 1);
+
+  if (!gamesBackendConfigured()) {
+    const where = gameWhere(options);
+    const countRows = await runQuery<{ total: number }>(
+      `SELECT COUNT(*)::int AS total FROM games ${where.clause}`,
+      where.params
+    );
+
+    if (countRows !== null) {
+      const total = Number(countRows[0]?.total ?? 0);
+      const totalPages = Math.max(1, Math.ceil(total / pageSize));
+      const page = Math.min(requestedPage, totalPages);
+      const offset = (page - 1) * pageSize;
+      const rows = await runQuery<Record<string, unknown>>(
+        `SELECT * FROM games ${where.clause} ORDER BY ${gameOrderBy(options.sort)} LIMIT $${where.params.length + 1} OFFSET $${where.params.length + 2}`,
+        [...where.params, pageSize, offset]
+      );
+
+      if (rows !== null) return { games: rows.map(mapDbRowToGame), total, page, totalPages };
+    }
+  }
+
+  const all = await getGames(options);
+  const total = all.length;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const page = Math.min(requestedPage, totalPages);
+  const offset = (page - 1) * pageSize;
+  return { games: all.slice(offset, offset + pageSize), total, page, totalPages };
+}
+
 export async function getGameBySlug(slug: string): Promise<Game | null> {
   if (gamesBackendConfigured()) {
     try {

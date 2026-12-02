@@ -25,6 +25,8 @@ export function Pagination({ page, totalPages, onPageChange, className = '' }: P
   return (
     <div className={`flex items-center justify-center gap-1 ${className}`}>
       <button
+        type="button"
+        aria-label="Previous page"
         onClick={() => onPageChange(page - 1)}
         disabled={page === 1}
         className="p-2 rounded-lg border border-slate-700 text-slate-400 hover:border-brand-cyan hover:text-brand-cyan disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
@@ -34,10 +36,13 @@ export function Pagination({ page, totalPages, onPageChange, className = '' }: P
 
       {pages.map((p, idx) =>
         p < 0 ? (
-          <span key={`ellipsis-${idx}`} className="px-2 text-muted-text">…</span>
+          <span key={`ellipsis-${idx}`} className="px-2 text-brand-muted">…</span>
         ) : (
           <button
             key={p}
+            type="button"
+            aria-label={`Page ${p}`}
+            aria-current={p === page ? 'page' : undefined}
             onClick={() => onPageChange(p)}
             className={`w-9 h-9 rounded-lg text-sm font-semibold border transition-colors ${
               p === page
@@ -51,6 +56,8 @@ export function Pagination({ page, totalPages, onPageChange, className = '' }: P
       )}
 
       <button
+        type="button"
+        aria-label="Next page"
         onClick={() => onPageChange(page + 1)}
         disabled={page === totalPages}
         className="p-2 rounded-lg border border-slate-700 text-slate-400 hover:border-brand-cyan hover:text-brand-cyan disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
