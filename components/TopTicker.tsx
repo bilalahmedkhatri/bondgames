@@ -24,12 +24,12 @@ export function TopTicker() {
           </span>
           <div className="overflow-hidden relative w-[280px] sm:w-[480px] md:w-[650px] lg:w-full text-brand-muted text-xs">
             <div className="animate-ticker space-x-8">
-              <Link href="/news/gta-vi-leaks-ps5-pro-60fps" className="hover:text-white transition-colors">
+              <Link href="/games/gta-vi" className="hover:text-white transition-colors">
                 GTA VI Leaks: Rockstar Reportedly Targeting 60FPS Mode on PS5 Pro
               </Link>
               <span>•</span>
-              <Link href="/news/nvidia-rtx-5090-specs-benchmark-leak" className="hover:text-white transition-colors">
-                NVIDIA RTX 5090 Specs Allegedly Revealed: 32GB GDDR7 & 512-bit Bus
+              <Link href="/hardware/rtx-5090-vs-4090" className="hover:text-white transition-colors">
+                NVIDIA RTX 5090 Specs & Benchmarks: 32GB GDDR7 & 512-bit Bus
               </Link>
               <span>•</span>
               <Link href="/games/monster-hunter-wilds" className="hover:text-white transition-colors">

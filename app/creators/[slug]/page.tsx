@@ -1,6 +1,7 @@
 import React, { cache } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { absoluteUrl, isPreview } from '@/lib/seo';
 import { 
   getCreators, 
   getCreatorBySlug, 
@@ -8,6 +9,7 @@ import {
   getCreatorGameReviews, 
   getCreatorBlogPosts 
 } from '@/lib/db/creators';
+import { getGames } from '@/lib/db/games';
 import { CreatorProfileView } from '@/components/CreatorProfileView';
 
 interface PageProps {
@@ -28,11 +30,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${creator.name} - ${creator.role} | BondsGame`,
+    title: `${creator.name} - ${creator.role}`,
     description: creator.bio,
+    alternates: {
+      canonical: absoluteUrl(`/creators/${creator.slug}`),
+    },
+    robots: { index: !isPreview, follow: true },
     openGraph: {
       title: `${creator.name} | BondsGame Team`,
       description: creator.bio,
+      url: absoluteUrl(`/creators/${creator.slug}`),
       images: [{ url: creator.avatar }],
     },
   };
@@ -51,10 +58,9 @@ export default async function CreatorIndividualPage({ params }: PageProps) {
     notFound();
   }
 
-  const allCreators = await getCreators();
-
-  // Fetch relational data strictly for this creator from Supabase
-  const [benchmarks, reviews, blogPosts] = await Promise.all([
+  const [allCreators, allGames, benchmarks, reviews, blogPosts] = await Promise.all([
+    getCreators(),
+    getGames(),
     getCreatorBenchmarks(creator.id),
     getCreatorGameReviews(creator.id),
     getCreatorBlogPosts(creator.id),
@@ -64,6 +70,7 @@ export default async function CreatorIndividualPage({ params }: PageProps) {
     <CreatorProfileView
       creator={creator}
       allCreators={allCreators}
+      validGameSlugs={allGames.map((g) => g.slug)}
       benchmarks={benchmarks}
       reviews={reviews}
       blogPosts={blogPosts}

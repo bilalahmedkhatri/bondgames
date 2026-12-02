@@ -7,6 +7,12 @@ export function GET() {
       <div style={{ fontSize: 38, marginTop: 30 }}>Gaming news. Reviews. Hardware.</div>
       <div style={{ fontSize: 26, marginTop: 58, color: '#8b95a5' }}>www.bondsgame.click</div>
     </div>,
-    { width: 1200, height: 630 },
+    {
+      width: 1200,
+      height: 630,
+      headers: {
+        'X-Robots-Tag': 'noindex, nofollow',
+      },
+    },
   );
 }

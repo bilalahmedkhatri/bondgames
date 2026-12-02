@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { pageMetadata } from '@/lib/seo';
 import { getCreators } from '@/lib/db/creators';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { SectionHeader } from '@/components/ui/SectionHeader';
@@ -19,11 +20,12 @@ import {
 } from 'lucide-react';
 import type { Creator } from '@/lib/types';
 
-export const metadata: Metadata = {
-  title: 'Team, Engineers, Critics & Creators | BondsGame',
+export const metadata: Metadata = pageMetadata({
+  title: 'Team, Engineers, Critics & Creators',
   description:
-    'Meet the founders, engineers, analysts, and review critics behind BondsGame — your trusted source for gaming benchmarks, dispatches, and verified game ratings.',
-};
+    'Meet the founders, engineers, analysts, and review critics behind BondsGame - your trusted source for gaming benchmarks, dispatches, and verified game ratings.',
+  path: '/creators',
+});
 
 // Map department → color accent & icon label
 const DEPT_STYLES: Record<string, { accent: string; border: string; pill: string }> = {

@@ -18,12 +18,12 @@ interface GameCardProps {
   variant?: 'default' | 'horizontal' | 'hero';
   className?: string;
   priority?: boolean;
+  disableLink?: boolean;
 }
 
 /* ── Vertical Card ─────────────────────────────────────────────── */
-function DefaultCard({ game, priority = false }: { game: Game; priority?: boolean }) {
-  return (
-    <Link href={`/games/${game.slug}`} className="block group h-full">
+function DefaultCard({ game, priority = false, disableLink = false }: { game: Game; priority?: boolean; disableLink?: boolean }) {
+  const card = (
       <div className="h-full flex flex-col bg-brand-card border border-slate-800 rounded-xl overflow-hidden hover:border-brand-purple/60 hover:shadow-xl hover:shadow-brand-purple/10 transition-all duration-300">
         {/* Cover Image */}
         <div className="relative overflow-hidden h-48">
@@ -69,7 +69,11 @@ function DefaultCard({ game, priority = false }: { game: Game; priority?: boolea
           </div>
         </div>
       </div>
-    </Link>
+  );
+  return disableLink ? (
+    <div className="block group h-full">{card}</div>
+  ) : (
+    <Link href={`/games/${game.slug}`} className="block group h-full">{card}</Link>
   );
 }
 
@@ -120,10 +124,10 @@ function HeroCard({ game }: { game: Game }) {
   );
 }
 
-export function GameCard({ game, variant = 'default', className = '', priority = false }: GameCardProps) {
+export function GameCard({ game, variant = 'default', className = '', priority = false, disableLink = false }: GameCardProps) {
   return (
     <div className={className}>
-      {variant === 'default' && <DefaultCard game={game} priority={priority} />}
+      {variant === 'default' && <DefaultCard game={game} priority={priority} disableLink={disableLink} />}
       {variant === 'horizontal' && <HorizontalCard game={game} />}
       {variant === 'hero' && <HeroCard game={game} />}
     </div>

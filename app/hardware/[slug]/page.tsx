@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { BenchmarkChart } from '@/components/BenchmarkChart';
@@ -39,7 +39,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const detail = getHardwareDetail(slug);
-  if (!detail) return { title: 'Hardware Breakdowns | BondsGame' };
+  if (!detail) notFound();
 
   const { seo } = detail;
   const metadata = pageMetadata({
@@ -67,10 +67,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function HardwareDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  if (!slug || !/^[a-z0-9-]+$/.test(slug)) redirect('/hardware');
+  if (!slug || !/^[a-z0-9-]+$/.test(slug)) notFound();
 
   const detail = getHardwareDetail(slug);
-  if (!detail) redirect('/hardware');
+  if (!detail) notFound();
 
   const creators = await getCreators();
   const creatorBySlug = new Map(creators.map((creator) => [creator.slug, creator]));

@@ -24,6 +24,7 @@ import {
 interface CreatorProfileViewProps {
   creator: Creator;
   allCreators: Creator[];
+  validGameSlugs?: string[];
   benchmarks?: HardwareBenchmarkRow[];
   reviews?: GameReview[];
   blogPosts?: any[];
@@ -32,10 +33,12 @@ interface CreatorProfileViewProps {
 export function CreatorProfileView({
   creator,
   allCreators,
+  validGameSlugs,
   benchmarks = [],
   reviews = [],
   blogPosts = [],
 }: CreatorProfileViewProps) {
+  const validGameSlugSet = validGameSlugs ? new Set(validGameSlugs) : null;
   // Format benchmark results strictly for this creator's rig
   const chartResults = benchmarks.map(b => ({
     hardware: b.hardwareName,
@@ -382,7 +385,12 @@ export function CreatorProfileView({
         {displayGames.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {displayGames.map((game: any) => (
-              <GameCard key={game.id} game={game} variant="default" />
+              <GameCard
+                key={game.id}
+                game={game}
+                variant="default"
+                disableLink={validGameSlugSet ? !validGameSlugSet.has(game.slug) : false}
+              />
             ))}
           </div>
         ) : (

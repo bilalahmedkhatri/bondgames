@@ -45,8 +45,8 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
   const popularTags = [
     { label: '#GTA6', query: 'GTA VI', href: '/games/gta-vi' },
-    { label: '#RTX5090', query: 'RTX 5090', href: '/news/nvidia-rtx-5090-specs-benchmark-leak' },
-    { label: '#PS5Pro', query: 'PS5 Pro', href: '/news/gta-vi-leaks-ps5-pro-60fps' },
+    { label: '#RTX5090', query: 'RTX 5090', href: '/hardware/rtx-5090-vs-4090' },
+    { label: '#PS5Pro', query: 'PS5 Pro', href: '/games/astro-bot' },
     { label: '#EldenRing', query: 'Elden Ring', href: '/games/elden-ring-shadow-of-the-erdtree' },
     { label: '#MonsterHunter', query: 'Monster Hunter', href: '/games/monster-hunter-wilds' },
     { label: '#Benchmarks', query: 'Benchmarks', href: '/hardware' }
