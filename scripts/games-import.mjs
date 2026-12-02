@@ -222,6 +222,11 @@ function normalizeGame(raw, index) {
     fail(`${slug}: release_date must be YYYY-MM-DD`);
   }
 
+  const created_at = str(raw.created_at, 'created_at', slug);
+  if (created_at && Number.isNaN(Date.parse(created_at))) {
+    fail(`${slug}: created_at must be an ISO date/time`);
+  }
+
   const genres = strArray(raw.genres, 'genres', slug);
   if (genres.length === 0) fail(`${slug}: genres must have at least one item`);
   const platforms = strArray(raw.platforms, 'platforms', slug);
@@ -245,6 +250,7 @@ function normalizeGame(raw, index) {
     platforms,
     release_date,
     release_status,
+    created_at,
     developer: str(raw.developer, 'developer', slug),
     publisher: str(raw.publisher, 'publisher', slug),
     rating,
@@ -344,6 +350,9 @@ const sql = postgres(databaseUrl, { prepare: false, ssl: 'require', max: 1, conn
 try {
   await sql`SET client_min_messages = warning`;
   await sql`ALTER TABLE games ADD COLUMN IF NOT EXISTS seo JSONB`;
+  await sql`ALTER TABLE games ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ`;
+  await sql`UPDATE games SET created_at = COALESCE(updated_at, now()) WHERE created_at IS NULL`;
+  await sql`ALTER TABLE games ALTER COLUMN created_at SET DEFAULT now()`;
 
   const existing = await sql`
     SELECT slug, cover_image, hero_image FROM games WHERE slug = ANY(${games.map((g) => g.slug)})
@@ -366,13 +375,13 @@ try {
     const rows = await sql`
       INSERT INTO games (
         slug, title, subtitle, description, excerpt, cover_image, hero_image,
-        genres, platforms, release_date, release_status, developer, publisher,
+        genres, platforms, release_date, release_status, created_at, developer, publisher,
         rating, metacritic_score, trending, is_featured,
         verdict, specs, purchase_links, seo, updated_at
       ) VALUES (
         ${game.slug}, ${game.title}, ${game.subtitle}, ${game.description}, ${game.excerpt},
         ${cover_image}, ${hero_image}, ${game.genres}, ${game.platforms},
-        ${game.release_date}, ${game.release_status}, ${game.developer}, ${game.publisher},
+        ${game.release_date}, ${game.release_status}, COALESCE(${game.created_at}::timestamptz, now()), ${game.developer}, ${game.publisher},
         ${game.rating}, ${game.metacritic_score}, ${game.trending}, ${game.is_featured},
         ${game.verdict ? sql.json(game.verdict) : null},
         ${game.specs ? sql.json(game.specs) : null},
@@ -390,6 +399,7 @@ try {
         platforms = EXCLUDED.platforms,
         release_date = EXCLUDED.release_date,
         release_status = EXCLUDED.release_status,
+        created_at = COALESCE(${game.created_at}::timestamptz, games.created_at),
         developer = EXCLUDED.developer,
         publisher = EXCLUDED.publisher,
         rating = EXCLUDED.rating,

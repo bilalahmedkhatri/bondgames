@@ -1,0 +1,1212 @@
+{
+  "games": [
+    {
+      "slug": "doom-the-dark-ages",
+      "title": "DOOM: The Dark Ages",
+      "subtitle": "A brutal medieval prequel built for modern ray-tracing hardware.",
+      "excerpt": "DOOM: The Dark Ages combines high-speed combat with demanding ray-traced visuals and a large-scale single-player campaign.",
+      "description": "DOOM: The Dark Ages is a first-person action shooter developed by id Software and published by Bethesda Softworks. Set before the events of DOOM (2016) and DOOM Eternal, it follows the DOOM Slayer through a dark fantasy-inspired conflict against demonic forces. Its combat focuses on aggressive close-range encounters, shield-based defence, powerful firearms and large enemy engagements.\n\nThe PC version is particularly relevant to players researching demanding graphics settings. Hardware ray tracing is required even at the minimum specification, while Bethesda recommends an RTX 3080 or Radeon RX 6800 for its 1440p High target. The official recommended configuration also calls for 32 GB of RAM and an NVMe SSD. These requirements make it a strong example of a modern PC release designed around dedicated graphics hardware rather than integrated graphics. Players should check the official requirements before choosing a graphics preset or planning an upgrade.",
+      "genres": [
+        "Action",
+        "FPS",
+        "Shooter"
+      ],
+      "platforms": [
+        "PC",
+        "PS5",
+        "Xbox Series X"
+      ],
+      "release_date": "2025-05-15",
+      "release_status": "Released",
+      "developer": "id Software",
+      "publisher": "Bethesda Softworks",
+      "rating": 8.8,
+      "metacritic_score": 85,
+      "trending": false,
+      "is_featured": false,
+      "verdict": {
+        "summary": "DOOM: The Dark Ages is a heavy, confident shooter that turns medieval fantasy into a brutal playground for the Slayer.",
+        "badge": "Recommended",
+        "pros": [
+          "Shield and melee systems add real weight to combat",
+          "Fast, aggressive gunplay remains satisfying",
+          "Medieval settings and giant bosses leave a strong impression",
+          "Strong level variety across the campaign"
+        ],
+        "cons": [
+          "Hardware ray tracing makes the PC version expensive to run",
+          "Some open-ended sections lose momentum",
+          "High VRAM requirements limit older GPUs"
+        ]
+      },
+      "specs": {
+        "min": {
+          "os": "Windows 10 64-bit or Windows 11 64-bit",
+          "cpu": "AMD Zen 2 or Intel 10th Generation, 8 cores / 16 threads, 3.2 GHz or better; examples include AMD Ryzen 7 3700X or Intel Core i7-10700K",
+          "gpu": "Hardware ray-tracing-capable NVIDIA or AMD GPU with 8 GB dedicated VRAM; examples include NVIDIA RTX 2060 Super or AMD RX 6600",
+          "ram": "16 GB",
+          "storage": "100 GB available on an NVMe SSD; Bethesda specifies a 512 GB or larger NVMe SSD"
+        },
+        "recommended": {
+          "os": "Windows 10 64-bit or Windows 11 64-bit",
+          "cpu": "AMD Zen 3 or Intel 12th Generation, 8 cores / 16 threads, 3.2 GHz or better; examples include AMD Ryzen 7 5700X or Intel Core i7-12700K",
+          "gpu": "Hardware ray-tracing-capable NVIDIA or AMD GPU with 10 GB dedicated VRAM; examples include NVIDIA RTX 3080 or AMD RX 6800",
+          "ram": "32 GB",
+          "storage": "100 GB available on an NVMe SSD; Bethesda specifies a 512 GB or larger NVMe SSD"
+        }
+      },
+      "purchase_links": {
+        "steam": "https://store.steampowered.com/app/3017860/DOOM_The_Dark_Ages/"
+      },
+      "seo": {
+        "meta_title": "DOOM The Dark Ages PC Requirements and Gameplay",
+        "meta_description": "Explore DOOM: The Dark Ages PC requirements, ray tracing support, recommended GPUs and its fast-paced medieval demon-slaying combat.",
+        "primary_keyword": "DOOM The Dark Ages PC requirements",
+        "keywords": [
+          "DOOM The Dark Ages gameplay",
+          "DOOM The Dark Ages recommended GPU",
+          "DOOM The Dark Ages ray tracing",
+          "id Software games",
+          "Bethesda PC games",
+          "DOOM The Dark Ages release date"
+        ],
+        "ai_summary": "DOOM: The Dark Ages is a first-person action shooter developed by id Software and published by Bethesda Softworks. It launched on May 15, 2025, for PC, PlayStation 5 and Xbox Series X. The game is a prequel to the modern DOOM titles and features fast combat, shield mechanics and large-scale demonic encounters. Its PC version requires hardware ray tracing and Bethesda recommends an RTX 3080 or RX 6800 for 1440p High settings.",
+        "tldr": "DOOM: The Dark Ages is a single-player first-person shooter from id Software, featuring medieval-inspired combat and mandatory hardware ray tracing on PC.",
+        "key_facts": [
+          "Released May 15, 2025",
+          "Developed by id Software",
+          "Published by Bethesda Softworks",
+          "Available on PC, PS5 and Xbox Series X",
+          "Hardware ray tracing is required on PC",
+          "Recommended PC graphics cards include the RTX 3080 and RX 6800"
+        ],
+        "entities": [
+          "id Software",
+          "Bethesda Softworks",
+          "DOOM",
+          "NVIDIA GeForce RTX 3080",
+          "AMD Radeon RX 6800",
+          "PlayStation 5",
+          "Xbox Series X"
+        ],
+        "target_queries": [
+          "What are the PC requirements for DOOM The Dark Ages?",
+          "Does DOOM The Dark Ages require ray tracing?",
+          "What GPU is recommended for DOOM The Dark Ages?",
+          "When did DOOM The Dark Ages release?",
+          "Is DOOM The Dark Ages available on PC?"
+        ],
+        "faqs": [
+          {
+            "question": "What are the recommended PC requirements for DOOM: The Dark Ages?",
+            "answer": "Bethesda recommends an eight-core processor, 32 GB of RAM and a GeForce RTX 3080 or Radeon RX 6800 for the 1440p High target. The official specification also requires a hardware ray-tracing-capable GPU and 100 GB of free space on an NVMe SSD."
+          },
+          {
+            "question": "Does DOOM: The Dark Ages require ray tracing?",
+            "answer": "Yes. Bethesda states that a hardware ray-tracing-capable graphics card is required to play the PC version, even at the minimum settings. Players should confirm that their GPU supports the required ray-tracing features before buying the game or planning a hardware upgrade."
+          },
+          {
+            "question": "When was DOOM: The Dark Ages released?",
+            "answer": "DOOM: The Dark Ages launched on May 15, 2025. It was developed by id Software and published by Bethesda Softworks for PC, PlayStation 5 and Xbox Series X. The game is a single-player prequel set before the events of DOOM (2016) and DOOM Eternal."
+          },
+          {
+            "question": "Does DOOM: The Dark Ages require an SSD?",
+            "answer": "Yes. Bethesda lists 100 GB of available space on an NVMe SSD, and its published guidance specifies a 512 GB or larger NVMe drive. A fast SSD is important because the game streams large environments and high-resolution textures during its fast-paced combat sequences."
+          },
+          {
+            "question": "Which platforms can play DOOM: The Dark Ages?",
+            "answer": "DOOM: The Dark Ages is available on PC, PlayStation 5 and Xbox Series X. Bethesda did not release native PlayStation 4 or Xbox One versions, so players on older consoles cannot access the game through those platforms. A current-generation console or a compatible gaming PC is required."
+          }
+        ]
+      },
+      "created_at": "2026-11-03T09:14:00.000Z"
+    },
+    {
+      "slug": "indiana-jones-and-the-great-circle",
+      "title": "Indiana Jones and the Great Circle",
+      "subtitle": "A cinematic adventure with demanding ray-traced PC visuals.",
+      "excerpt": "Indiana Jones and the Great Circle brings cinematic exploration, puzzle-solving and hardware ray tracing to PC.",
+      "description": "Indiana Jones and the Great Circle is a first-person action-adventure developed by MachineGames and published by Bethesda Softworks. Set between Raiders of the Lost Ark and The Last Crusade, the story follows Indiana Jones as he investigates a mysterious global phenomenon. Exploration, environmental puzzles, stealth, hand-to-hand combat and archaeological discoveries form the core of the experience.\n\nIts PC edition has substantial hardware requirements, particularly for players targeting higher resolutions and visual settings. Bethesda lists an RTX 2060 Super or RX 6600 as part of the minimum configuration, but recommends an RTX 3080 Ti or RX 7700 XT for its 1440p Native target. Hardware ray tracing is required, and the recommended configuration includes 32 GB of RAM and an SSD with at least 126 GB of available space. It is a useful benchmark candidate for players comparing modern adventure games and GPU requirements.",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "platforms": [
+        "PC",
+        "PS5",
+        "Xbox Series X"
+      ],
+      "release_date": "2024-12-09",
+      "release_status": "Released",
+      "developer": "MachineGames",
+      "publisher": "Bethesda Softworks",
+      "rating": 9,
+      "metacritic_score": 87,
+      "trending": false,
+      "is_featured": false,
+      "verdict": {
+        "summary": "Indiana Jones and the Great Circle is an authentic adventure that understands the fantasy of stepping into Indy's boots.",
+        "badge": "Editors' Choice",
+        "pros": [
+          "Captures the films' tone and humor",
+          "Environmental puzzles reward curiosity",
+          "First-person exploration feels immersive",
+          "Strong performances and cinematic set pieces"
+        ],
+        "cons": [
+          "Stealth and combat can feel stiff",
+          "Ray tracing makes PC requirements steep",
+          "Some pacing dips between major locations"
+        ]
+      },
+      "specs": {
+        "min": {
+          "os": "Windows 10 version 22H2 or higher, 64-bit",
+          "cpu": "Intel Core i7-10700K at 3.8 GHz or AMD Ryzen 5 3600 at 3.6 GHz or better",
+          "gpu": "NVIDIA GeForce RTX 2060 Super 8 GB, AMD Radeon RX 6600 8 GB or Intel Arc A580 8 GB",
+          "ram": "16 GB",
+          "storage": "126 GB available; SSD required"
+        },
+        "recommended": {
+          "os": "Windows 10 version 22H2 or higher, 64-bit",
+          "cpu": "Intel Core i7-12700K at 3.6 GHz or AMD Ryzen 7 7700 at 3.8 GHz or better",
+          "gpu": "NVIDIA GeForce RTX 3080 Ti 12 GB or AMD Radeon RX 7700 XT 12 GB",
+          "ram": "32 GB",
+          "storage": "126 GB available; SSD required"
+        }
+      },
+      "purchase_links": {
+        "steam": "https://store.steampowered.com/app/2677660/Indiana_Jones_and_the_Great_Circle/"
+      },
+      "seo": {
+        "meta_title": "Indiana Jones Great Circle PC Requirements",
+        "meta_description": "Check Indiana Jones and the Great Circle PC requirements, recommended GPUs, ray tracing support and details about its cinematic adventure.",
+        "primary_keyword": "Indiana Jones and the Great Circle PC requirements",
+        "keywords": [
+          "Indiana Jones Great Circle PC specs",
+          "Indiana Jones Great Circle recommended GPU",
+          "MachineGames adventure game",
+          "Indiana Jones ray tracing",
+          "Indiana Jones PC release date",
+          "Bethesda PC games"
+        ],
+        "ai_summary": "Indiana Jones and the Great Circle is a first-person action-adventure developed by MachineGames and published by Bethesda Softworks. It launched for PC and Xbox Series X in December 2024, followed by a PlayStation 5 release. The game combines exploration, puzzles, stealth and combat in a story set between two classic Indiana Jones films. Its PC version requires hardware ray tracing, with Bethesda recommending an RTX 3080 Ti or RX 7700 XT for 1440p Native settings.",
+        "tldr": "Indiana Jones and the Great Circle is a cinematic first-person adventure featuring exploration, puzzles and combat, with hardware ray tracing required on PC.",
+        "key_facts": [
+          "PC release date: December 9, 2024",
+          "Developer: MachineGames",
+          "Publisher: Bethesda Softworks",
+          "Available on PC, PS5 and Xbox Series X",
+          "Hardware ray tracing is required",
+          "Recommended GPU: RTX 3080 Ti or RX 7700 XT"
+        ],
+        "entities": [
+          "MachineGames",
+          "Bethesda Softworks",
+          "Indiana Jones",
+          "NVIDIA GeForce RTX 3080 Ti",
+          "AMD Radeon RX 7700 XT",
+          "PlayStation 5",
+          "Xbox Series X"
+        ],
+        "target_queries": [
+          "Can my PC run Indiana Jones and the Great Circle?",
+          "What GPU does Indiana Jones Great Circle need?",
+          "Does Indiana Jones Great Circle support ray tracing?",
+          "How much RAM does Indiana Jones Great Circle require?",
+          "Is Indiana Jones and the Great Circle on PS5?"
+        ],
+        "faqs": [
+          {
+            "question": "What GPU is recommended for Indiana Jones and the Great Circle?",
+            "answer": "Bethesda recommends an NVIDIA GeForce RTX 3080 Ti with 12 GB of VRAM or an AMD Radeon RX 7700 XT with 12 GB for the 1440p Native configuration. The minimum specification is lower, but hardware ray tracing is still required on PC."
+          },
+          {
+            "question": "How much RAM does Indiana Jones and the Great Circle need?",
+            "answer": "The official minimum requirement is 16 GB of RAM. Bethesda raises that figure to 32 GB for the recommended configuration, alongside a stronger processor and graphics card. Players targeting higher resolutions or ray-traced settings should follow the recommended specification. This makes RAM an important upgrade consideration."
+          },
+          {
+            "question": "Does Indiana Jones and the Great Circle require an SSD?",
+            "answer": "Yes. Bethesda lists an SSD as required for the PC version. The published requirement specifies 126 GB of available storage, and players should leave additional space for updates and downloadable content. A fast drive also helps with the game's large environments and frequent asset streaming."
+          },
+          {
+            "question": "Is Indiana Jones and the Great Circle first-person?",
+            "answer": "Indiana Jones and the Great Circle is primarily a first-person adventure. Players explore environments, solve puzzles and engage in combat from a first-person view, while cinematic sequences and some interactions switch to third-person presentation. MachineGames designed this perspective to support close-up exploration and physical interactions."
+          },
+          {
+            "question": "Is Indiana Jones and the Great Circle available on PS5?",
+            "answer": "Yes. The PlayStation 5 version launched on April 17, 2025, after the game's December 2024 debut on PC and Xbox Series X. The PS5 release includes the same story and content, with platform-specific performance options. Players should check the latest store listing for regional availability and pricing."
+          }
+        ]
+      },
+      "created_at": "2026-11-07T14:42:00.000Z"
+    },
+    {
+      "slug": "kingdom-come-deliverance-ii",
+      "title": "Kingdom Come: Deliverance II",
+      "subtitle": "A historically grounded RPG set across a detailed medieval world.",
+      "excerpt": "Kingdom Come: Deliverance II expands its realistic medieval RPG design with a larger world and demanding PC hardware targets.",
+      "description": "Kingdom Come: Deliverance II is an open-world role-playing game developed by Warhorse Studios and published by Deep Silver. Set in 15th-century Bohemia, it continues the story of Henry as he navigates political conflict, personal rivalries and the dangers of medieval life. Its design emphasizes grounded combat, exploration, dialogue choices, historical locations and systems that respond to player decisions.\n\nThe game is also a demanding PC release, with large environments, detailed character models and extensive world simulation. Warhorse and Deep Silver published official minimum and recommended configurations ahead of launch, while the Steam listing provides PC compatibility information. Players should compare their hardware with the latest official requirements before selecting resolution and quality settings. The combination of a large explorable world and detailed environments makes it relevant to players looking for visually demanding RPGs rather than lightweight role-playing experiences.",
+      "genres": [
+        "RPG",
+        "Adventure",
+        "Open World"
+      ],
+      "platforms": [
+        "PC",
+        "PS5",
+        "Xbox Series X"
+      ],
+      "release_date": "2025-02-04",
+      "release_status": "Released",
+      "developer": "Warhorse Studios",
+      "publisher": "Deep Silver",
+      "rating": 9.2,
+      "metacritic_score": 89,
+      "trending": false,
+      "is_featured": false,
+      "verdict": {
+        "summary": "Kingdom Come: Deliverance II is a richer, more confident medieval RPG that rewards patience and preparation.",
+        "badge": "Editors' Choice",
+        "pros": [
+          "Exceptionally detailed medieval world",
+          "Improved combat and quest design",
+          "Choices carry meaningful consequences",
+          "Strong historical atmosphere"
+        ],
+        "cons": [
+          "Difficulty spikes can be punishing",
+          "Save system friction remains divisive",
+          "Large RPG scope demands a significant time investment"
+        ]
+      },
+      "specs": {
+        "min": {
+          "os": "Windows 10 64-bit (or newer)",
+          "cpu": "Intel Core i5-8400 or AMD Ryzen 5 2600",
+          "gpu": "NVIDIA GeForce GTX 1060 (6 GB) or AMD Radeon RX 580",
+          "ram": "16 GB",
+          "storage": "100 GB available space; SSD required"
+        },
+        "recommended": {
+          "os": "Windows 10 64-bit (or newer)",
+          "cpu": "Intel Core i7-13700K or AMD Ryzen 7 7800X3D",
+          "gpu": "NVIDIA GeForce RTX 4070 or AMD Radeon RX 7800 XT",
+          "ram": "32 GB",
+          "storage": "100 GB available space; SSD required"
+        }
+      },
+      "purchase_links": {
+        "steam": "https://store.steampowered.com/app/1771300/Kingdom_Come_Deliverance_II/"
+      },
+      "seo": {
+        "meta_title": "Kingdom Come Deliverance 2 PC Requirements",
+        "meta_description": "Explore Kingdom Come Deliverance II PC requirements, its medieval open world, realistic combat and the hardware needed for PC gaming.",
+        "primary_keyword": "Kingdom Come Deliverance 2 PC requirements",
+        "keywords": [
+          "Kingdom Come Deliverance II PC specs",
+          "Kingdom Come Deliverance 2 gameplay",
+          "Warhorse Studios RPG",
+          "Kingdom Come Deliverance 2 recommended GPU",
+          "medieval open world RPG",
+          "Deep Silver games"
+        ],
+        "ai_summary": "Kingdom Come: Deliverance II is an open-world role-playing game developed by Warhorse Studios and published by Deep Silver. It launched on February 4, 2025, for PC, PlayStation 5 and Xbox Series X. The game follows Henry in a historically inspired medieval setting, with an emphasis on grounded combat, exploration and player-driven choices. Its detailed environments and large world make PC hardware requirements an important consideration.",
+        "tldr": "Kingdom Come: Deliverance II is a historically grounded open-world RPG about Henry's journey through medieval Bohemia, featuring detailed environments and realistic combat.",
+        "key_facts": [
+          "Released February 4, 2025",
+          "Developed by Warhorse Studios",
+          "Published by Deep Silver",
+          "Available on PC, PS5 and Xbox Series X",
+          "Set in 15th-century Bohemia",
+          "Official PC minimum and recommended requirements were published by the publisher"
+        ],
+        "entities": [
+          "Warhorse Studios",
+          "Deep Silver",
+          "Kingdom Come: Deliverance",
+          "Bohemia",
+          "Henry",
+          "Steam",
+          "PlayStation 5",
+          "Xbox Series X"
+        ],
+        "target_queries": [
+          "What are the PC requirements for Kingdom Come Deliverance 2?",
+          "Is Kingdom Come Deliverance 2 open world?",
+          "When did Kingdom Come Deliverance 2 release?",
+          "Who developed Kingdom Come Deliverance 2?",
+          "Is Kingdom Come Deliverance 2 available on Xbox?"
+        ],
+        "faqs": [
+          {
+            "question": "When did Kingdom Come: Deliverance II release?",
+            "answer": "Kingdom Come: Deliverance II was released on February 4, 2025. Warhorse Studios developed the game, and Deep Silver published it for PC, PlayStation 5 and Xbox Series X. It continues Henry's story in a historically inspired version of 15th-century Bohemia."
+          },
+          {
+            "question": "Is Kingdom Come: Deliverance II an open-world RPG?",
+            "answer": "Yes. Kingdom Come: Deliverance II is an open-world role-playing game set in a detailed version of 15th-century Bohemia. Players follow Henry through a story shaped by exploration, combat, dialogue and decisions, with a strong emphasis on historical grounding. The game rewards preparation and careful exploration."
+          },
+          {
+            "question": "What are the official PC requirements for Kingdom Come: Deliverance II?",
+            "answer": "The official minimum is an Intel Core i5-8400 or AMD Ryzen 5 2600, 16 GB of RAM, a GeForce GTX 1060 6 GB or Radeon RX 580, and 100 GB of SSD storage. The recommended build uses an i7-13700K or Ryzen 7 7800X3D, 32 GB of RAM and an RTX 4070 or RX 7800 XT."
+          },
+          {
+            "question": "Does Kingdom Come: Deliverance II require an SSD?",
+            "answer": "Yes. The official PC requirements specify 100 GB of available storage and list an SSD as required. The game's large medieval environments and detailed assets benefit from faster storage, and players should keep extra free space for updates and save data."
+          },
+          {
+            "question": "Is Kingdom Come: Deliverance II a direct sequel?",
+            "answer": "Yes. Kingdom Come: Deliverance II is a direct sequel that continues the story of Henry after the events of the first game. It is set in a new region and expands the RPG systems, but players who missed the original may still understand the main story."
+          }
+        ]
+      },
+      "created_at": "2026-11-11T18:05:00.000Z"
+    },
+    {
+      "slug": "assassins-creed-shadows",
+      "title": "Assassin's Creed Shadows",
+      "subtitle": "Explore feudal Japan through two contrasting Assassin playstyles.",
+      "excerpt": "Assassin's Creed Shadows brings a detailed feudal Japanese setting, dynamic environments and demanding PC graphics options.",
+      "description": "Assassin's Creed Shadows is an action-adventure game developed by Ubisoft Quebec and published by Ubisoft. Set in feudal Japan, it follows two protagonists, Naoe and Yasuke, whose different abilities create distinct approaches to stealth, infiltration and direct combat. The world includes changing seasons, varied landscapes, settlements and missions that support both careful planning and more forceful encounters.\n\nThe PC edition includes advanced graphics options and hardware demands suited to modern gaming systems. Ubisoft published PC specifications with performance targets across different resolutions and quality presets. Its higher-resolution configurations call for powerful dedicated GPUs, making it relevant to players comparing demanding open-world releases. Because performance depends on the chosen resolution, preset and upscaling options, users should consult Ubisoft's current system-requirements page rather than treating one graphics card recommendation as suitable for every setting.",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Open World"
+      ],
+      "platforms": [
+        "PC",
+        "PS5",
+        "Xbox Series X"
+      ],
+      "release_date": "2025-03-20",
+      "release_status": "Released",
+      "developer": "Ubisoft Quebec",
+      "publisher": "Ubisoft",
+      "rating": 8.1,
+      "metacritic_score": 79,
+      "trending": false,
+      "is_featured": false,
+      "verdict": {
+        "summary": "Assassin's Creed Shadows delivers a beautiful feudal Japan and two distinct playstyles, even when its open-world structure feels familiar.",
+        "badge": "Recommended",
+        "pros": [
+          "Stunning seasonal environments",
+          "Naoe and Yasuke offer contrasting approaches",
+          "Strong stealth tools and traversal",
+          "Dynamic weather adds atmosphere"
+        ],
+        "cons": [
+          "Open-world activities become repetitive",
+          "Story pacing is uneven",
+          "PC performance can be demanding"
+        ]
+      },
+      "specs": {
+        "min": {
+          "os": "Windows 10 or Windows 11, 64-bit (DirectX 12)",
+          "cpu": "Intel Core i7-8700K or AMD Ryzen 5 3600",
+          "gpu": "NVIDIA GeForce GTX 1070 (8 GB), AMD Radeon RX 5700 (8 GB) or Intel Arc A580 (8 GB, ReBAR on)",
+          "ram": "16 GB dual-channel",
+          "storage": "106 GB available; SSD required"
+        },
+        "recommended": {
+          "os": "Windows 10 or Windows 11, 64-bit (DirectX 12)",
+          "cpu": "Intel Core i5-11600K or AMD Ryzen 5 5600X",
+          "gpu": "NVIDIA GeForce RTX 3060 Ti (8 GB), AMD Radeon RX 6700 XT (12 GB) or Intel Arc B580 (12 GB, ReBAR on)",
+          "ram": "16 GB dual-channel",
+          "storage": "106 GB available; SSD required"
+        }
+      },
+      "purchase_links": {},
+      "seo": {
+        "meta_title": "Assassin's Creed Shadows PC Requirements",
+        "meta_description": "Check Assassin's Creed Shadows PC requirements, GPU recommendations, feudal Japan setting and the graphics options available on PC.",
+        "primary_keyword": "Assassin's Creed Shadows PC requirements",
+        "keywords": [
+          "Assassin's Creed Shadows PC specs",
+          "Assassin's Creed Shadows recommended GPU",
+          "Assassin's Creed Japan game",
+          "Ubisoft open world games",
+          "Naoe and Yasuke",
+          "Assassin's Creed Shadows graphics"
+        ],
+        "ai_summary": "Assassin's Creed Shadows is an action-adventure game developed by Ubisoft Quebec and published by Ubisoft. It launched on March 20, 2025, for PC, PlayStation 5 and Xbox Series X. Set in feudal Japan, it features two playable protagonists, Naoe and Yasuke, with different approaches to stealth and combat. Ubisoft published PC requirements for several resolution and graphics targets, including demanding higher-resolution configurations.",
+        "tldr": "Assassin's Creed Shadows is an open-world action-adventure set in feudal Japan, starring Naoe and Yasuke and offering different stealth and combat styles.",
+        "key_facts": [
+          "Released March 20, 2025",
+          "Developed by Ubisoft Quebec",
+          "Published by Ubisoft",
+          "Available on PC, PS5 and Xbox Series X",
+          "Features protagonists Naoe and Yasuke",
+          "Ubisoft published multiple PC performance and graphics targets"
+        ],
+        "entities": [
+          "Ubisoft Quebec",
+          "Ubisoft",
+          "Assassin's Creed",
+          "Naoe",
+          "Yasuke",
+          "Feudal Japan",
+          "PlayStation 5",
+          "Xbox Series X"
+        ],
+        "target_queries": [
+          "What are the PC requirements for Assassin's Creed Shadows?",
+          "Can I play Assassin's Creed Shadows on PC?",
+          "Who are the main characters in Assassin's Creed Shadows?",
+          "Is Assassin's Creed Shadows open world?",
+          "What GPU is recommended for Assassin's Creed Shadows?"
+        ],
+        "faqs": [
+          {
+            "question": "When did Assassin's Creed Shadows release?",
+            "answer": "Assassin's Creed Shadows launched on March 20, 2025. Ubisoft Quebec developed the game, and Ubisoft published it for PC, PlayStation 5 and Xbox Series X. The story is set in feudal Japan and follows the two protagonists Naoe and Yasuke."
+          },
+          {
+            "question": "Who are the playable characters in Assassin's Creed Shadows?",
+            "answer": "The game features two playable protagonists, Naoe and Yasuke. Naoe emphasizes stealth, agility and traditional assassin tools, while Yasuke offers a more direct combat style with heavier weapons and open confrontation. Players can switch between them during the campaign. Both characters share progression and gear systems."
+          },
+          {
+            "question": "What are the PC requirements for Assassin's Creed Shadows?",
+            "answer": "Ubisoft's minimum PC configuration calls for an Intel Core i7-8700K or AMD Ryzen 5 3600, 16 GB of RAM, a GTX 1070 or RX 5700, and an SSD. The recommended 1080p 60 FPS build uses an i5-11600K or Ryzen 5 5600X with an RTX 3060 Ti or RX 6700 XT."
+          },
+          {
+            "question": "Is Assassin's Creed Shadows open world?",
+            "answer": "Yes. Assassin's Creed Shadows is an open-world game set in feudal Japan. Its map includes settlements, wilderness, changing seasons and dynamic weather. Players can explore the world on foot, horseback or with other traversal options while taking on main and side missions."
+          },
+          {
+            "question": "Does Assassin's Creed Shadows support ray tracing on PC?",
+            "answer": "Yes. The PC version supports selective, standard and extended ray tracing, including ray-traced global illumination and reflections. Ubisoft provides several performance presets and an in-game benchmark tool, so players can compare the visual and performance cost of each mode. The game also includes upscaling and frame-generation options."
+          }
+        ]
+      },
+      "created_at": "2026-11-15T11:27:00.000Z"
+    },
+    {
+      "slug": "ark-survival-ascended",
+      "title": "ARK: Survival Ascended",
+      "subtitle": "A rebuilt survival sandbox with a substantial Unreal Engine 5 upgrade.",
+      "excerpt": "ARK: Survival Ascended rebuilds the dinosaur survival experience with upgraded visuals and demanding PC hardware requirements.",
+      "description": "ARK: Survival Ascended is an open-world survival game developed and published by Studio Wildcard. It entered Early Access on October 25, 2023, and revisits the world and core systems of ARK: Survival Evolved with a visual rebuild, updated environments and refreshed gameplay features. Players gather resources, craft equipment, build bases, explore dangerous biomes and encounter dinosaurs and other creatures that can be hunted, tamed or ridden.\n\nThe PC release is especially demanding because of its detailed environments, lighting, foliage and large creature models. Its Unreal Engine 5 technology is a major part of the visual upgrade, and the game's official Steam listing publishes minimum and recommended PC requirements. The recommended configuration targets dedicated gaming hardware and substantial system memory. Performance can vary considerably with resolution, graphics settings and world activity, so players should compare their own hardware with the official store requirements before installing.",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Survival"
+      ],
+      "platforms": [
+        "PC",
+        "PS5",
+        "Xbox Series X"
+      ],
+      "release_date": "2023-10-25",
+      "release_status": "Early Access",
+      "developer": "Studio Wildcard",
+      "publisher": "Studio Wildcard",
+      "rating": 7.2,
+      "metacritic_score": null,
+      "trending": false,
+      "is_featured": false,
+      "verdict": {
+        "summary": "ARK: Survival Ascended is a visually ambitious survival sandbox that remains hard to recommend without caveats while it is still in Early Access.",
+        "badge": "Recommended",
+        "pros": [
+          "Unreal Engine 5 overhaul looks impressive",
+          "Deep taming, building and survival loop",
+          "Huge creature roster and mod potential",
+          "Strong multiplayer sandbox"
+        ],
+        "cons": [
+          "Poor optimization and frequent bugs",
+          "Very high storage and memory demands",
+          "Early Access instability affects the experience"
+        ]
+      },
+      "specs": {
+        "min": {
+          "os": "Windows 10/11 with updates",
+          "cpu": "AMD Ryzen 5 2600X or Intel Core i7-6800K",
+          "gpu": "AMD Radeon RX 5600 XT or NVIDIA GeForce GTX 1080",
+          "ram": "16 GB",
+          "storage": "180 GB available; SSD required"
+        },
+        "recommended": {
+          "os": "Windows 10/11 with updates",
+          "cpu": "AMD Ryzen 5 3600X or Intel Core i5-10600K",
+          "gpu": "AMD Radeon RX 6800 or NVIDIA GeForce RTX 3080",
+          "ram": "32 GB",
+          "storage": "180 GB available; SSD required"
+        }
+      },
+      "purchase_links": {
+        "steam": "https://store.steampowered.com/app/2399830/ARK_Survival_Ascended/"
+      },
+      "seo": {
+        "meta_title": "ARK Survival Ascended PC Requirements",
+        "meta_description": "Discover ARK Survival Ascended PC requirements, Unreal Engine 5 visuals, recommended hardware and its dinosaur survival sandbox.",
+        "primary_keyword": "ARK Survival Ascended PC requirements",
+        "keywords": [
+          "ARK Survival Ascended PC specs",
+          "ARK Survival Ascended recommended GPU",
+          "ARK Unreal Engine 5",
+          "Studio Wildcard survival game",
+          "ARK Survival Ascended graphics",
+          "ARK Survival Ascended release date"
+        ],
+        "ai_summary": "ARK: Survival Ascended is an open-world survival game developed and published by Studio Wildcard. It entered Early Access in October 2023 for PC, PlayStation 5 and Xbox Series X. The game rebuilds the ARK survival experience with Unreal Engine 5 technology, updated visuals and familiar dinosaur-focused exploration, crafting and base-building systems. Its PC version is known for substantial hardware demands, and its official Steam listing provides system requirements.",
+        "tldr": "ARK: Survival Ascended is a dinosaur-themed open-world survival game rebuilt with Unreal Engine 5 technology and updated visuals.",
+        "key_facts": [
+          "Early Access launch: October 25, 2023",
+          "Developed and published by Studio Wildcard",
+          "Available on PC, PS5 and Xbox Series X",
+          "Uses Unreal Engine 5 technology",
+          "Features dinosaur taming, crafting and base building",
+          "Recommended GPU: RTX 3080 or RX 6800"
+        ],
+        "entities": [
+          "Studio Wildcard",
+          "ARK",
+          "Unreal Engine 5",
+          "Steam",
+          "PlayStation 5",
+          "Xbox Series X",
+          "ARK: Survival Evolved"
+        ],
+        "target_queries": [
+          "What are the PC requirements for ARK Survival Ascended?",
+          "Does ARK Survival Ascended use Unreal Engine 5?",
+          "What GPU is recommended for ARK Survival Ascended?",
+          "Is ARK Survival Ascended available on PS5?",
+          "Is ARK Survival Ascended a demanding PC game?"
+        ],
+        "faqs": [
+          {
+            "question": "What is ARK: Survival Ascended?",
+            "answer": "ARK: Survival Ascended is an open-world survival game from Studio Wildcard that rebuilds the original ARK experience with Unreal Engine 5. Players gather resources, tame dinosaurs, build bases and explore dangerous environments, either alone or with other players. The game supports both solo and online play."
+          },
+          {
+            "question": "Does ARK: Survival Ascended use Unreal Engine 5?",
+            "answer": "Yes. ARK: Survival Ascended uses Unreal Engine 5 as part of its visual rebuild. The upgraded environments, lighting, foliage and creature models contribute to its demanding PC hardware requirements and its continued Early Access development. Studio Wildcard has continued updating the game and its maps since launch."
+          },
+          {
+            "question": "What are the PC requirements for ARK: Survival Ascended?",
+            "answer": "The official Steam minimum is a Ryzen 5 2600X or Core i7-6800K, 16 GB of RAM, a GTX 1080 or RX 5600 XT and 180 GB of SSD space. The recommended build uses a Ryzen 5 3600X or Core i5-10600K, 32 GB of RAM and an RTX 3080 or RX 6800."
+          },
+          {
+            "question": "Is ARK: Survival Ascended still in Early Access?",
+            "answer": "Yes. ARK: Survival Ascended remains in Early Access on Steam as of late 2026, more than three years after its October 2023 launch. Studio Wildcard has continued adding maps, creatures and technical updates while the game remains labeled as an Early Access release."
+          },
+          {
+            "question": "Is ARK: Survival Ascended a remaster?",
+            "answer": "Yes. ARK: Survival Ascended is a rebuilt version of ARK: Survival Evolved, not a completely new sequel. It revisits the original survival concept with Unreal Engine 5 visuals, updated systems and remade expansion content while retaining the core taming and building loop."
+          }
+        ]
+      },
+      "created_at": "2026-11-19T16:33:00.000Z"
+    },
+    {
+      "slug": "a-plague-tale-requiem",
+      "title": "A Plague Tale: Requiem",
+      "subtitle": "A cinematic survival adventure shaped by stealth, danger and atmosphere.",
+      "excerpt": "A Plague Tale: Requiem delivers a visually detailed historical adventure with large environments and demanding PC graphics settings.",
+      "description": "A Plague Tale: Requiem is an action-adventure game developed by Asobo Studio and published by Focus Entertainment. It continues the story of Amicia and Hugo as they travel through a dangerous world shaped by conflict, disease and supernatural threats. The experience combines stealth, environmental puzzles, exploration and carefully timed combat, with a strong focus on character relationships and cinematic storytelling.\n\nIts PC edition is notable for detailed environments, character animation, lighting and scenes containing large numbers of rats. These visual elements make it more demanding than a lightweight adventure title. The official Steam listing provides PC system requirements, including a recommended graphics-card class intended for higher visual settings. Players considering the game for a PC upgrade should consult the store's current minimum and recommended specifications and account for the storage required by its detailed assets.",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Horror"
+      ],
+      "platforms": [
+        "PC",
+        "PS5",
+        "Xbox Series X"
+      ],
+      "release_date": "2022-10-18",
+      "release_status": "Released",
+      "developer": "Asobo Studio",
+      "publisher": "Focus Entertainment",
+      "rating": 8.6,
+      "metacritic_score": 82,
+      "trending": false,
+      "is_featured": false,
+      "verdict": {
+        "summary": "A Plague Tale: Requiem pairs a haunting story with tense stealth and some of the series' most memorable set pieces.",
+        "badge": "Recommended",
+        "pros": [
+          "Emotionally charged story",
+          "Beautifully realized historical environments",
+          "Tense stealth and rat sequences",
+          "Strong performances from the leads"
+        ],
+        "cons": [
+          "Linear design limits player expression",
+          "Combat can feel uneven",
+          "Performance is heavy on older hardware"
+        ]
+      },
+      "specs": {
+        "min": {
+          "os": "Windows 10 (20H1 64-bit)",
+          "cpu": "Intel Core i5-4690K (3.5 GHz) or AMD FX-8300 (3.3 GHz)",
+          "gpu": "NVIDIA GeForce GTX 970 (4 GB) or AMD Radeon RX 590 (4 GB)",
+          "ram": "16 GB",
+          "storage": "55 GB available; SSD recommended"
+        },
+        "recommended": {
+          "os": "Windows 10 (20H1 64-bit)",
+          "cpu": "Intel Core i7-8700K (3.7 GHz) or AMD Ryzen 5 3600 (3.6 GHz)",
+          "gpu": "NVIDIA GeForce RTX 3070 (8 GB) or AMD Radeon RX 6800 XT (8 GB)",
+          "ram": "16 GB",
+          "storage": "55 GB available; SSD recommended"
+        }
+      },
+      "purchase_links": {
+        "steam": "https://store.steampowered.com/app/1182900/A_Plague_Tale_Requiem/"
+      },
+      "seo": {
+        "meta_title": "A Plague Tale Requiem PC Requirements",
+        "meta_description": "Explore A Plague Tale Requiem PC requirements, graphics demands, stealth gameplay and the cinematic story of Amicia and Hugo.",
+        "primary_keyword": "A Plague Tale Requiem PC requirements",
+        "keywords": [
+          "A Plague Tale Requiem PC specs",
+          "A Plague Tale Requiem recommended GPU",
+          "Asobo Studio games",
+          "Focus Entertainment",
+          "Amicia and Hugo",
+          "A Plague Tale Requiem graphics"
+        ],
+        "ai_summary": "A Plague Tale: Requiem is an action-adventure developed by Asobo Studio and published by Focus Entertainment. It launched on October 18, 2022, for PC, PlayStation 5 and Xbox Series X. The story follows Amicia and Hugo through a dangerous historical setting, combining stealth, exploration, puzzles and combat. Its detailed environments and large-scale rat sequences make PC graphics performance an important consideration.",
+        "tldr": "A Plague Tale: Requiem is a cinematic stealth and survival adventure following Amicia and Hugo through a dangerous historical world.",
+        "key_facts": [
+          "Released October 18, 2022",
+          "Developed by Asobo Studio",
+          "Published by Focus Entertainment",
+          "Available on PC, PS5 and Xbox Series X",
+          "Follows the story of Amicia and Hugo",
+          "Official PC system requirements are listed on Steam"
+        ],
+        "entities": [
+          "Asobo Studio",
+          "Focus Entertainment",
+          "A Plague Tale",
+          "Amicia",
+          "Hugo",
+          "Steam",
+          "PlayStation 5",
+          "Xbox Series X"
+        ],
+        "target_queries": [
+          "What are the PC requirements for A Plague Tale Requiem?",
+          "Is A Plague Tale Requiem demanding on PC?",
+          "Who developed A Plague Tale Requiem?",
+          "What is the story of A Plague Tale Requiem?",
+          "Is A Plague Tale Requiem available on Xbox?"
+        ],
+        "faqs": [
+          {
+            "question": "When was A Plague Tale: Requiem released?",
+            "answer": "A Plague Tale: Requiem launched on October 18, 2022. Asobo Studio developed the game, and Focus Entertainment published it for PC, PlayStation 5 and Xbox Series X. It continues the story of Amicia and Hugo after the events of Innocence."
+          },
+          {
+            "question": "Is A Plague Tale: Requiem a demanding PC game?",
+            "answer": "It can be demanding on PC because of its detailed environments, character animation, lighting and large-scale rat sequences. Players should compare their hardware with the official Steam minimum and recommended requirements before choosing graphics settings. The recommended configuration targets 1080p at 60 FPS on Ultra settings."
+          },
+          {
+            "question": "Who are the main characters in A Plague Tale: Requiem?",
+            "answer": "The story follows siblings Amicia and Hugo. Their journey combines stealth, exploration, environmental puzzles and combat as they try to survive a world filled with dangerous human and supernatural threats. Their relationship remains the emotional center of the game. Their bond drives the choices and conflicts throughout the campaign."
+          },
+          {
+            "question": "What are the PC requirements for A Plague Tale: Requiem?",
+            "answer": "The official minimum is an Intel Core i5-4690K or AMD FX-8300, 16 GB of RAM, a GTX 970 or RX 590 and 55 GB of storage. The recommended build uses an i7-8700K or Ryzen 5 3600 with an RTX 3070 or RX 6800 XT, still with 16 GB of RAM."
+          },
+          {
+            "question": "Is A Plague Tale: Requiem a sequel?",
+            "answer": "Yes. A Plague Tale: Requiem is a direct sequel to A Plague Tale: Innocence. It continues Amicia and Hugo's story and assumes some knowledge of the first game's events, although the new setting and conflict are introduced for returning players."
+          }
+        ]
+      },
+      "created_at": "2026-11-22T08:51:00.000Z"
+    },
+    {
+      "slug": "returnal",
+      "title": "Returnal",
+      "subtitle": "A fast-paced science-fiction shooter built around a hostile shifting world.",
+      "excerpt": "Returnal combines demanding third-person combat, atmospheric environments and advanced PC graphics features.",
+      "description": "Returnal is a third-person action shooter developed by Housemarque and published by Sony Interactive Entertainment. It follows Selene, an astronaut trapped on the alien planet Atropos, where each death sends her back into a changing version of the environment. The game blends fast movement, projectile-heavy combat, exploration and roguelike progression with a science-fiction mystery.\n\nThe PC edition brings additional graphics and performance options to a game built around detailed alien environments, particle effects and intense combat encounters. PlayStation's official PC information documents the game's hardware targets, including configurations for different performance levels and ray-traced effects. Returnal is a useful choice for players researching demanding third-person shooters and PC ports of console-developed games. Its fast combat also makes stable frame rates and responsive controls important parts of the experience.",
+      "genres": [
+        "Action",
+        "Shooter",
+        "Adventure"
+      ],
+      "platforms": [
+        "PC",
+        "PS5"
+      ],
+      "release_date": "2023-02-15",
+      "release_status": "Released",
+      "developer": "Housemarque",
+      "publisher": "Sony Interactive Entertainment",
+      "rating": 9,
+      "metacritic_score": 86,
+      "trending": false,
+      "is_featured": false,
+      "verdict": {
+        "summary": "Returnal is a precise, atmospheric shooter that turns repetition into mastery without losing its sense of danger.",
+        "badge": "Editors' Choice",
+        "pros": [
+          "Excellent fast-paced combat",
+          "Atmospheric alien world",
+          "Strong audio and controller feedback",
+          "Roguelike loop encourages mastery"
+        ],
+        "cons": [
+          "Punishing difficulty curve",
+          "Narrative delivery can be cryptic",
+          "PC version demands capable hardware"
+        ]
+      },
+      "specs": {
+        "min": {
+          "os": "Windows 10 64-bit (version 1903)",
+          "cpu": "Intel Core i5-6400 (4 cores, 2.7 GHz) or AMD Ryzen 5 1500X (4 cores, 3.5 GHz)",
+          "gpu": "NVIDIA GeForce GTX 1060 (6 GB) or AMD Radeon RX 580 (8 GB)",
+          "ram": "16 GB",
+          "storage": "60 GB available; SSD recommended"
+        },
+        "recommended": {
+          "os": "Windows 10 64-bit (version 1903)",
+          "cpu": "Intel Core i7-8700 (6 cores, 3.7 GHz) or AMD Ryzen 7 2700X (8 cores, 3.7 GHz)",
+          "gpu": "NVIDIA GeForce RTX 2070 Super (8 GB) or AMD Radeon RX 6700 XT (12 GB)",
+          "ram": "16 GB",
+          "storage": "60 GB available; SSD required"
+        }
+      },
+      "purchase_links": {
+        "steam": "https://store.steampowered.com/app/1649240/Returnal/"
+      },
+      "seo": {
+        "meta_title": "Returnal PC Requirements and Graphics Guide",
+        "meta_description": "Check Returnal PC requirements, recommended hardware, ray-traced effects and the fast third-person combat on the alien planet Atropos.",
+        "primary_keyword": "Returnal PC requirements",
+        "keywords": [
+          "Returnal PC specs",
+          "Returnal recommended GPU",
+          "Returnal ray tracing PC",
+          "Housemarque games",
+          "Returnal gameplay",
+          "Returnal PC performance"
+        ],
+        "ai_summary": "Returnal is a third-person action shooter developed by Housemarque and published by Sony Interactive Entertainment. It launched for PlayStation 5 in April 2021 and arrived on PC on February 15, 2023. Players control Selene on the hostile alien planet Atropos, where environments change after each death. The PC edition includes additional graphics and performance settings, making its official hardware requirements useful for PC buyers.",
+        "tldr": "Returnal is a science-fiction third-person shooter in which Selene explores a shifting alien world and fights through repeated, challenging encounters.",
+        "key_facts": [
+          "PC release date: February 15, 2023",
+          "Developed by Housemarque",
+          "Published by Sony Interactive Entertainment",
+          "Available on PC and PS5",
+          "Set on the alien planet Atropos",
+          "Features changing environments and roguelike progression"
+        ],
+        "entities": [
+          "Housemarque",
+          "Sony Interactive Entertainment",
+          "Returnal",
+          "Selene",
+          "Atropos",
+          "Steam",
+          "PlayStation 5"
+        ],
+        "target_queries": [
+          "What are the PC requirements for Returnal?",
+          "Is Returnal available on PC?",
+          "Does Returnal support ray tracing on PC?",
+          "Who developed Returnal?",
+          "What type of game is Returnal?"
+        ],
+        "faqs": [
+          {
+            "question": "When did Returnal release on PC?",
+            "answer": "Returnal launched on PC on February 15, 2023. Housemarque developed the game, and Sony Interactive Entertainment published it for PC after its original PlayStation 5 release. The PC version includes additional graphics and performance options. The PC release also supports ultrawide displays and additional tuning options."
+          },
+          {
+            "question": "What kind of game is Returnal?",
+            "answer": "Returnal is a third-person science-fiction action shooter with roguelike progression. Players control Selene as she explores the alien planet Atropos, fights hostile creatures and returns to changing environments after each death. Fast movement and projectile-heavy combat are central to the experience."
+          },
+          {
+            "question": "What are the PC requirements for Returnal?",
+            "answer": "The official minimum is a Core i5-6400 or Ryzen 5 1500X, 16 GB of RAM, a GTX 1060 6 GB or RX 580 and 60 GB of storage. The recommended configuration uses an i7-8700 or Ryzen 7 2700X with an RTX 2070 Super or RX 6700 XT."
+          },
+          {
+            "question": "Does Returnal support ray tracing on PC?",
+            "answer": "Yes. The PC version supports ray-traced reflections and ray-traced shadows, along with additional performance and graphics settings. Players can use upscaling technologies to improve frame rates when enabling these features on compatible hardware. The fast combat makes stable performance especially important."
+          },
+          {
+            "question": "Is Returnal a roguelike?",
+            "answer": "Yes. Returnal uses roguelike progression: after each death, Selene returns to a changed version of Atropos with different layouts, enemies and items. Permanent upgrades and unlocked abilities help her progress across repeated runs. The structure is designed around repeated attempts and gradual mastery."
+          }
+        ]
+      },
+      "created_at": "2026-11-24T20:16:00.000Z"
+    },
+    {
+      "slug": "avatar-frontiers-of-pandora",
+      "title": "Avatar: Frontiers of Pandora",
+      "subtitle": "Explore a richly detailed frontier on the alien moon Pandora.",
+      "excerpt": "Avatar: Frontiers of Pandora uses detailed environments and demanding PC graphics settings to bring Pandora to life.",
+      "description": "Avatar: Frontiers of Pandora is an open-world action-adventure developed by Massive Entertainment and published by Ubisoft. Set on the moon Pandora, the game follows a Na'vi protagonist who explores the Western Frontier, reconnects with their heritage and confronts the human organisation exploiting the region. Exploration, combat, crafting, traversal and interaction with Pandora's wildlife shape the experience.\n\nThe PC version is designed around detailed vegetation, environmental effects and large outdoor spaces. Ubisoft's official system requirements identify specific hardware targets for 1080p Low and 1080p High play, including an RX 6700 XT or RTX 3060 Ti in the recommended configuration. The publisher also publishes separate higher-resolution configurations, with stronger GPUs listed for 1440p and 4K targets. These official requirements make the game a relevant reference for players evaluating demanding open-world PC releases.",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Open World"
+      ],
+      "platforms": [
+        "PC",
+        "PS5",
+        "Xbox Series X"
+      ],
+      "release_date": "2023-12-07",
+      "release_status": "Released",
+      "developer": "Massive Entertainment",
+      "publisher": "Ubisoft",
+      "rating": 7.6,
+      "metacritic_score": 72,
+      "trending": false,
+      "is_featured": false,
+      "verdict": {
+        "summary": "Avatar: Frontiers of Pandora is at its best when you stop to explore Pandora, even if its mission design rarely matches the scenery.",
+        "badge": "Recommended",
+        "pros": [
+          "Pandora is visually stunning",
+          "Flight and traversal feel excellent",
+          "Detailed wildlife and ecosystems",
+          "Strong environmental art direction"
+        ],
+        "cons": [
+          "Mission design is formulaic",
+          "Story and characters are forgettable",
+          "High PC requirements for the best visuals"
+        ]
+      },
+      "specs": {
+        "min": {
+          "os": "Windows 10 or Windows 11, 64-bit",
+          "cpu": "AMD Ryzen 5 3600 at 3.6 GHz or Intel Core i7-8700K at 3.70 GHz or better",
+          "gpu": "AMD RX 5700 8 GB, Intel Arc A750 8 GB with ReBAR enabled, or NVIDIA GeForce GTX 1070 8 GB or better",
+          "ram": "16 GB dual-channel",
+          "storage": "90 GB available on an SSD"
+        },
+        "recommended": {
+          "os": "Windows 10 or Windows 11, 64-bit",
+          "cpu": "AMD Ryzen 5 5600X at 3.7 GHz or Intel Core i5-11600K at 3.9 GHz or better",
+          "gpu": "AMD Radeon RX 6700 XT 12 GB or NVIDIA GeForce RTX 3060 Ti 8 GB or better",
+          "ram": "16 GB dual-channel",
+          "storage": "90 GB available on an SSD"
+        }
+      },
+      "purchase_links": {},
+      "seo": {
+        "meta_title": "Avatar Frontiers of Pandora PC Requirements",
+        "meta_description": "Explore Avatar Frontiers of Pandora PC requirements, recommended GPUs, Pandora's open world and the hardware needed for High settings.",
+        "primary_keyword": "Avatar Frontiers of Pandora PC requirements",
+        "keywords": [
+          "Avatar Frontiers of Pandora PC specs",
+          "Avatar Frontiers of Pandora recommended GPU",
+          "Pandora open world game",
+          "Massive Entertainment games",
+          "Ubisoft PC requirements",
+          "Avatar PC graphics"
+        ],
+        "ai_summary": "Avatar: Frontiers of Pandora is an open-world action-adventure developed by Massive Entertainment and published by Ubisoft. It launched on December 7, 2023, for PC, PlayStation 5 and Xbox Series X. Set on Pandora, it features a large alien frontier with detailed vegetation, wildlife and environmental effects. Ubisoft recommends an RX 6700 XT or RTX 3060 Ti for its 1080p High PC configuration.",
+        "tldr": "Avatar: Frontiers of Pandora is an open-world action-adventure set on Pandora, featuring exploration, combat and a detailed alien ecosystem.",
+        "key_facts": [
+          "Released December 7, 2023",
+          "Developed by Massive Entertainment",
+          "Published by Ubisoft",
+          "Available on PC, PS5 and Xbox Series X",
+          "Recommended GPU for 1080p High: RX 6700 XT or RTX 3060 Ti",
+          "Requires 90 GB of SSD storage"
+        ],
+        "entities": [
+          "Massive Entertainment",
+          "Ubisoft",
+          "Avatar",
+          "Pandora",
+          "AMD Radeon RX 6700 XT",
+          "NVIDIA GeForce RTX 3060 Ti",
+          "PlayStation 5",
+          "Xbox Series X"
+        ],
+        "target_queries": [
+          "What are the PC requirements for Avatar Frontiers of Pandora?",
+          "What GPU is recommended for Avatar Frontiers of Pandora?",
+          "How much storage does Avatar Frontiers of Pandora need?",
+          "Is Avatar Frontiers of Pandora open world?",
+          "Can I play Avatar Frontiers of Pandora on PC?"
+        ],
+        "faqs": [
+          {
+            "question": "What GPU is recommended for Avatar: Frontiers of Pandora?",
+            "answer": "Ubisoft recommends an AMD Radeon RX 6700 XT with 12 GB of VRAM or an NVIDIA GeForce RTX 3060 Ti with 8 GB for its 1080p High configuration. Higher-resolution targets require stronger graphics cards. The game also supports upscaling and other performance options."
+          },
+          {
+            "question": "How much storage does Avatar: Frontiers of Pandora require?",
+            "answer": "Ubisoft lists 90 GB of available SSD storage for the PC version. An SSD is part of the official minimum and recommended configurations, so players should ensure they have sufficient space before installation. Additional free space is useful for updates and temporary files."
+          },
+          {
+            "question": "When was Avatar: Frontiers of Pandora released?",
+            "answer": "Avatar: Frontiers of Pandora launched on December 7, 2023. Massive Entertainment developed the game, and Ubisoft published it for PC, PlayStation 5 and Xbox Series X. It is set on the moon Pandora and follows a Na'vi protagonist in the Western Frontier."
+          },
+          {
+            "question": "Is Avatar: Frontiers of Pandora open world?",
+            "answer": "Yes. Avatar: Frontiers of Pandora is an open-world action-adventure set on Pandora. Players explore the Western Frontier, complete main and side missions, interact with wildlife and use different traversal options across a large connected environment. The world is designed around exploration and environmental interaction."
+          },
+          {
+            "question": "Is Avatar: Frontiers of Pandora connected to the films?",
+            "answer": "The game is set in the Avatar universe and tells an original story rather than adapting the films directly. Its events take place on Pandora and expand the setting's lore, factions and wildlife, but familiarity with the films is not required to follow the campaign."
+          }
+        ]
+      },
+      "created_at": "2026-11-26T13:09:00.000Z"
+    },
+    {
+      "slug": "star-wars-outlaws",
+      "title": "Star Wars Outlaws",
+      "subtitle": "A cinematic open-world crime adventure across the Star Wars galaxy.",
+      "excerpt": "Star Wars Outlaws combines open-world exploration and cinematic action with demanding PC graphics options.",
+      "description": "Star Wars Outlaws is an open-world action-adventure developed by Massive Entertainment and published by Ubisoft in collaboration with Lucasfilm Games. Set between The Empire Strikes Back and Return of the Jedi, it follows Kay Vess, a scoundrel seeking freedom and a new start. Players explore planets, take on jobs, engage in blaster combat, pilot a ship and navigate relationships with criminal syndicates.\n\nThe PC edition includes advanced rendering features and several official hardware targets. Ubisoft recommends an RX 6700 XT or RTX 3060 Ti for 1080p High at 60 frames per second, while its higher-resolution configurations call for more powerful graphics cards. The official requirements also specify an SSD and 16 GB of RAM. Players researching demanding PC games should consider the intended resolution and preset when comparing their system with Ubisoft's published recommendations.",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Open World"
+      ],
+      "platforms": [
+        "PC",
+        "PS5",
+        "Xbox Series X"
+      ],
+      "release_date": "2024-08-30",
+      "release_status": "Released",
+      "developer": "Massive Entertainment",
+      "publisher": "Ubisoft",
+      "rating": 7.8,
+      "metacritic_score": 77,
+      "trending": false,
+      "is_featured": false,
+      "verdict": {
+        "summary": "Star Wars Outlaws captures the fantasy of a scoundrel's life, but uneven stealth and familiar open-world chores hold it back.",
+        "badge": "Recommended",
+        "pros": [
+          "Authentic Star Wars atmosphere",
+          "Kay Vess is a likable lead",
+          "Syndicate reputation adds meaningful choices",
+          "Space combat broadens the adventure"
+        ],
+        "cons": [
+          "Stealth systems feel inconsistent",
+          "Mission structure becomes repetitive",
+          "Technical performance can be rough"
+        ]
+      },
+      "specs": {
+        "min": {
+          "os": "Windows 10 or Windows 11, 64-bit",
+          "cpu": "AMD Ryzen 5 3600 at 3.6 GHz or Intel Core i7-8700K at 3.7 GHz or better",
+          "gpu": "AMD Radeon RX 5600 XT 6 GB, Intel Arc A750 8 GB, or NVIDIA GeForce GTX 1660 6 GB or better",
+          "ram": "16 GB dual-channel",
+          "storage": "65 GB available on an SSD"
+        },
+        "recommended": {
+          "os": "Windows 10 or Windows 11, 64-bit",
+          "cpu": "AMD Ryzen 5 5600X at 3.7 GHz or Intel Core i5-10400 at 2.9 GHz or better",
+          "gpu": "AMD Radeon RX 6700 XT 12 GB or NVIDIA GeForce RTX 3060 Ti 8 GB or better",
+          "ram": "16 GB dual-channel",
+          "storage": "65 GB available on an SSD"
+        }
+      },
+      "purchase_links": {},
+      "seo": {
+        "meta_title": "Star Wars Outlaws PC Requirements and Specs",
+        "meta_description": "Check Star Wars Outlaws PC requirements, recommended GPUs, SSD storage and graphics targets for its open-world Star Wars adventure.",
+        "primary_keyword": "Star Wars Outlaws PC requirements",
+        "keywords": [
+          "Star Wars Outlaws PC specs",
+          "Star Wars Outlaws recommended GPU",
+          "Star Wars Outlaws graphics settings",
+          "Massive Entertainment",
+          "Ubisoft Star Wars game",
+          "Kay Vess game"
+        ],
+        "ai_summary": "Star Wars Outlaws is an open-world action-adventure developed by Massive Entertainment and published by Ubisoft with Lucasfilm Games. It launched on August 30, 2024, for PC, PlayStation 5 and Xbox Series X. The game follows Kay Vess through a criminal underworld set between two original Star Wars films. Ubisoft recommends an RX 6700 XT or RTX 3060 Ti for 1080p High at 60 frames per second on PC.",
+        "tldr": "Star Wars Outlaws is an open-world action-adventure about Kay Vess, a scoundrel navigating the criminal underworld of the Star Wars galaxy.",
+        "key_facts": [
+          "Released August 30, 2024",
+          "Developed by Massive Entertainment",
+          "Published by Ubisoft with Lucasfilm Games",
+          "Available on PC, PS5 and Xbox Series X",
+          "Recommended GPU for 1080p High: RX 6700 XT or RTX 3060 Ti",
+          "Requires 65 GB of SSD storage"
+        ],
+        "entities": [
+          "Massive Entertainment",
+          "Ubisoft",
+          "Lucasfilm Games",
+          "Star Wars",
+          "Kay Vess",
+          "AMD Radeon RX 6700 XT",
+          "NVIDIA GeForce RTX 3060 Ti",
+          "PlayStation 5"
+        ],
+        "target_queries": [
+          "What are the PC requirements for Star Wars Outlaws?",
+          "What GPU is recommended for Star Wars Outlaws?",
+          "How much SSD storage does Star Wars Outlaws need?",
+          "Is Star Wars Outlaws an open-world game?",
+          "When did Star Wars Outlaws release?"
+        ],
+        "faqs": [
+          {
+            "question": "What GPU is recommended for Star Wars Outlaws on PC?",
+            "answer": "Ubisoft recommends an AMD Radeon RX 6700 XT with 12 GB of VRAM or an NVIDIA GeForce RTX 3060 Ti with 8 GB for its 1080p High, 60 FPS configuration. Higher resolutions require more powerful graphics cards. The game also supports upscaling and frame-generation features."
+          },
+          {
+            "question": "How much storage does Star Wars Outlaws require?",
+            "answer": "The official PC requirements list 65 GB of available storage and specify that an SSD is required. Players should make sure the drive has enough free space before downloading and installing the game, and leave room for future updates. An SSD also helps reduce loading times between areas."
+          },
+          {
+            "question": "When was Star Wars Outlaws released?",
+            "answer": "Star Wars Outlaws launched on August 30, 2024. Massive Entertainment developed the game, and Ubisoft published it in collaboration with Lucasfilm Games for PC, PlayStation 5 and Xbox Series X. It is set between The Empire Strikes Back and Return of the Jedi."
+          },
+          {
+            "question": "Is Star Wars Outlaws an open-world game?",
+            "answer": "Yes. Star Wars Outlaws is an open-world game with multiple planets and large explorable areas. Players can take on contracts, explore settlements, engage in combat and pilot a ship as they move between locations in the criminal underworld. Space combat and ground exploration use separate control systems."
+          },
+          {
+            "question": "Who is Kay Vess in Star Wars Outlaws?",
+            "answer": "Kay Vess is the protagonist of Star Wars Outlaws. She is a scoundrel trying to build a new life and take on a major heist, and her story connects her with criminal syndicates, rival factions and other characters across the galaxy."
+          }
+        ]
+      },
+      "created_at": "2026-11-28T17:44:00.000Z"
+    },
+    {
+      "slug": "alan-wake-2",
+      "title": "Alan Wake 2",
+      "subtitle": "A psychological survival horror experience with demanding ray-traced visuals.",
+      "excerpt": "Alan Wake 2 combines cinematic survival horror with advanced lighting, ray tracing and demanding PC graphics options.",
+      "description": "Alan Wake 2 is a survival horror game developed by Remedy Entertainment and published by Epic Games Publishing. It follows two playable characters, writer Alan Wake and FBI agent Saga Anderson, whose investigations connect through a supernatural mystery. The game blends exploration, puzzle-solving, resource management and combat, with a strong emphasis on atmosphere and psychological tension.\n\nIts PC version is notable for advanced lighting, detailed environments and optional ray tracing and path-tracing features. Remedy's PC requirements distinguish between standard graphics settings and higher-end ray-tracing configurations, with the latter demanding substantially more capable hardware. The game is therefore relevant to players researching visually demanding PC releases and the hardware needed for advanced rendering features. Players should consult the official Epic Games Store requirements and Remedy's graphics guidance before selecting a configuration.",
+      "genres": [
+        "Horror",
+        "Adventure",
+        "Psychological"
+      ],
+      "platforms": [
+        "PC",
+        "PS5",
+        "Xbox Series X"
+      ],
+      "release_date": "2023-10-27",
+      "release_status": "Released",
+      "developer": "Remedy Entertainment",
+      "publisher": "Epic Games Publishing",
+      "rating": 9.3,
+      "metacritic_score": 89,
+      "trending": false,
+      "is_featured": false,
+      "verdict": {
+        "summary": "Alan Wake 2 is a bold, atmospheric horror game that blends two mysteries into one of Remedy's most memorable stories.",
+        "badge": "Must Play",
+        "pros": [
+          "Exceptional atmosphere and art direction",
+          "Dual protagonists create distinct perspectives",
+          "Strong performances and writing",
+          "Path tracing pushes PC visuals forward"
+        ],
+        "cons": [
+          "Very demanding on high-end GPUs",
+          "Puzzle pacing can slow the story",
+          "Combat is intentionally simple"
+        ]
+      },
+      "specs": {
+        "min": {
+          "os": "Windows 10/11 64-bit",
+          "cpu": "Intel Core i5-7600K or AMD equivalent",
+          "gpu": "NVIDIA GeForce GTX 1070 or AMD Radeon RX 5600 XT",
+          "ram": "16 GB",
+          "storage": "90 GB available; SSD required"
+        },
+        "recommended": {
+          "os": "Windows 10/11 64-bit",
+          "cpu": "AMD Ryzen 7 3700X or Intel equivalent",
+          "gpu": "NVIDIA GeForce RTX 3060 or AMD Radeon RX 6600 XT",
+          "ram": "16 GB",
+          "storage": "90 GB available; SSD required"
+        }
+      },
+      "purchase_links": {
+        "epic": "https://store.epicgames.com/en-US/p/alan-wake-2"
+      },
+      "seo": {
+        "meta_title": "Alan Wake 2 PC Requirements and Ray Tracing",
+        "meta_description": "Explore Alan Wake 2 PC requirements, ray tracing and path tracing options, and the hardware needed for its atmospheric survival horror.",
+        "primary_keyword": "Alan Wake 2 PC requirements",
+        "keywords": [
+          "Alan Wake 2 PC specs",
+          "Alan Wake 2 ray tracing",
+          "Alan Wake 2 path tracing",
+          "Remedy Entertainment games",
+          "Alan Wake 2 recommended GPU",
+          "survival horror PC games"
+        ],
+        "ai_summary": "Alan Wake 2 is a psychological survival horror game developed by Remedy Entertainment and published by Epic Games Publishing. It launched on October 27, 2023, for PC, PlayStation 5 and Xbox Series X. The story follows writer Alan Wake and FBI agent Saga Anderson through a supernatural mystery. Its PC edition offers advanced ray tracing and path tracing options that can require high-end graphics hardware.",
+        "tldr": "Alan Wake 2 is a psychological survival horror game that follows two characters through a supernatural mystery and offers advanced PC ray tracing features.",
+        "key_facts": [
+          "Released October 27, 2023",
+          "Developed by Remedy Entertainment",
+          "Published by Epic Games Publishing",
+          "Available on PC, PS5 and Xbox Series X",
+          "Features optional ray tracing and path tracing on PC",
+          "PC version is sold through the Epic Games Store"
+        ],
+        "entities": [
+          "Remedy Entertainment",
+          "Epic Games Publishing",
+          "Alan Wake",
+          "Saga Anderson",
+          "Epic Games Store",
+          "NVIDIA GeForce RTX",
+          "PlayStation 5",
+          "Xbox Series X"
+        ],
+        "target_queries": [
+          "What are the PC requirements for Alan Wake 2?",
+          "Does Alan Wake 2 support path tracing?",
+          "What GPU is needed for Alan Wake 2 ray tracing?",
+          "Who developed Alan Wake 2?",
+          "Is Alan Wake 2 available on Steam?"
+        ],
+        "faqs": [
+          {
+            "question": "Does Alan Wake 2 support path tracing on PC?",
+            "answer": "Yes. Alan Wake 2 includes optional path-tracing features on PC, alongside ray-tracing options. These advanced rendering settings can require much more powerful graphics hardware than the game's standard graphics configurations, especially at higher resolutions. Players should check Remedy's current guidance before enabling them."
+          },
+          {
+            "question": "Who developed Alan Wake 2?",
+            "answer": "Alan Wake 2 was developed by Remedy Entertainment and published by Epic Games Publishing. The game launched on October 27, 2023, for PC, PlayStation 5 and Xbox Series X, and it expands the connected universe established by Remedy's earlier titles."
+          },
+          {
+            "question": "Where can I buy Alan Wake 2 for PC?",
+            "answer": "The PC version is available through the Epic Games Store. The official store page provides purchase information and PC details, while Remedy's technical guidance explains the hardware needed for different graphics settings and ray-tracing modes. Players should check the store's current price and edition options."
+          },
+          {
+            "question": "What are the PC requirements for Alan Wake 2?",
+            "answer": "The official minimum is an Intel Core i5-7600K or AMD equivalent, 16 GB of RAM, a GTX 1070 or RX 5600 XT and 90 GB of SSD space. The recommended build uses a Ryzen 7 3700X or Intel equivalent with an RTX 3060 or RX 6600 XT."
+          },
+          {
+            "question": "Is Alan Wake 2 a sequel?",
+            "answer": "Yes. Alan Wake 2 is a sequel to the original Alan Wake and also connects to Remedy's wider universe, including Control. The story introduces FBI agent Saga Anderson alongside Alan Wake, so newcomers can follow the mystery but will miss some references."
+          }
+        ]
+      },
+      "created_at": "2026-11-30T10:38:00.000Z"
+    }
+  ]
+}

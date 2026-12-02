@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "images:game": "node scripts/game-images.mjs",
+    "images:dir": "node scripts/game-images-batch.mjs game-art",
     "b2:migrate": "node scripts/b2-migrate.mjs",
     "games:import": "node scripts/games-import.mjs",
     "test:b2": "node --test scripts/b2.test.mjs",

@@ -43,6 +43,7 @@ next-env.d.ts
 /docs
 /templates
 /scripts
+/game-art
 tests/
 output/
 .playwright-cli/
