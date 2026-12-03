@@ -1,0 +1,3445 @@
+{
+  "categories": [
+    {
+      "name": "News",
+      "slug": "news"
+    },
+    {
+      "name": "Feature",
+      "slug": "feature"
+    },
+    {
+      "name": "Review",
+      "slug": "review"
+    },
+    {
+      "name": "Industry",
+      "slug": "industry"
+    },
+    {
+      "name": "Hardware",
+      "slug": "hardware"
+    },
+    {
+      "name": "Preview",
+      "slug": "preview"
+    },
+    {
+      "name": "Deals",
+      "slug": "deals"
+    }
+  ],
+  "articles": [
+    {
+      "slug": "astro-bot-review-joy-of-gaming",
+      "title": "Astro Bot Review: The Antidote to Open-World Fatigue and Live-Service Cynicism",
+      "seoTitle": "Astro Bot Review (PS5): Why Team ASOBI Beats Open-World Fatigue",
+      "metaDescription": "Our Astro Bot PS5 review explores how Team ASOBI crafted a bloat-free 3D platformer across 50+ galaxies with unmatched DualSense haptic feedback.",
+      "excerpt": "Team ASOBI delivers a masterclass in 3D platforming joy across 50+ galaxies, turning every DualSense vibration into pure mechanical wit.",
+      "categorySlug": "review",
+      "creatorSlug": "elena-rostova",
+      "platform": "PS5",
+      "isBreaking": false,
+      "publishedAt": "2026-10-21T10:00:00Z",
+      "primaryKeyword": "astro bot review",
+      "secondaryKeywords": [
+        "astrobot review",
+        "astro bot ps5",
+        "astrobot news",
+        "team asobi astro bot"
+      ],
+      "tags": [
+        "AstroBot",
+        "PS5",
+        "Review",
+        "Platformer"
+      ],
+      "highlights": [
+        "Scored 9.7/10 on BondsGame alongside a 94 Metacritic critical consensus.",
+        "Over 50 distinct galaxies and 300+ collectible VIP bots with zero checklist filler.",
+        "Industry-leading DualSense adaptive trigger tension and surface-specific micro-haptics.",
+        "Standalone single-player campaign with zero microtransactions or seasonal battle passes."
+      ],
+      "cover": {
+        "publicUrl": "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&fm=webp&w=1600&h=900&q=85",
+        "sourceUrl": "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3",
+        "credit": "Unsplash Community Contributor",
+        "altText": "PlayStation 5 DualSense wireless controller resting in cool blue studio lighting",
+        "caption": "Photo via Unsplash (Unsplash License) - PlayStation 5 DualSense controller",
+        "width": 1600,
+        "height": 900
+      },
+      "contentJson": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Astro Bot is one of the finest 3D platformers on PlayStation 5, earning a 9.7/10 verdict on BondsGame and a 94 Metacritic rating. Developed by Team ASOBI, it replaces open-world bloat and live-service grind with over 50 inventive galaxies and unmatched DualSense tactile feedback."
+              }
+            ]
+          },
+          {
+            "type": "blockquote",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Quick answer: Astro Bot is a pure single-player PS5 platformer with zero microtransactions, 300+ collectible bots across 50+ galaxies, and the best DualSense haptic implementation on Sony hardware."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Zero Filler, Pure Mechanical Wit"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "In an era dominated by 100-hour checklist maps, seasonal battle passes, and incremental 2% stat trees, "
+              },
+              {
+                "type": "text",
+                "text": "Astro Bot",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " respects your time from the opening DualSense spaceship sequence. There are no crafting menus or radiant fetch quests."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Instead, Team ASOBI introduces a fresh mechanical hook in nearly every stage. Levels pivot smoothly from vertical platforming challenges to physics-driven boss fights without repeating the same puzzle template. Over 300 stranded bots (including classic VIP PlayStation cameos) reward natural curiosity rather than map-clearing chores."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "DualSense Magic Redefined"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Many players assumed "
+              },
+              {
+                "type": "text",
+                "text": "Astro's Playroom",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " had already peaked on PS5 hardware. "
+              },
+              {
+                "type": "text",
+                "text": "Astro Bot",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " pushes Sony controller telemetry significantly further:"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Surface-Specific Micro-Haptics: ",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": "Footsteps over glass, wet sand, metal grates, and ice produce distinct physical vibrations in your palms."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Adaptive Trigger Tension: ",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": "Stretching rubber slingshots, compressing spring power-ups, and smashing ceramic barriers as an armadillo sphere carry crisp resistance."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Spatial Audio Layering: ",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": "Rainfall patter and subtle mechanical clicks sync directly with the controller speaker."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Astro Bot Key Scorecard & Specs"
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "content": [
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableHeader",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Metric"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableHeader",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Verified Detail"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Developer / Publisher"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Team ASOBI / Sony Interactive Entertainment"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Platform"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "PlayStation 5 (Native)"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "BondsGame / Metacritic Score"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "9.7/10 (Must Play) / 94"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Main Story / Completionist"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "11h 6m Main / 18h 31m 100%"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Explore the full verdict breakdown on our "
+              },
+              {
+                "type": "text",
+                "text": "Astro Bot review and specs page",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "https://www.bondsgame.click/games/astro-bot"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", or check our "
+              },
+              {
+                "type": "text",
+                "text": "Astro Bot PS5 price, length, and sales guide",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "https://www.bondsgame.click/news/astro-bot-ps5-guide-price-specs-length-score-and-sales"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Frequently Asked Questions"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Is Astro Bot a full-length PS5 game or a tech demo?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Astro Bot is a full standalone PS5 release spanning more than 50 galaxies, 300+ rescue bots, and roughly 11 to 18 hours of play depending on completion goals."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Does Astro Bot have microtransactions or co-op?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "No. It is a single-player campaign with zero microtransactions or battle passes, supported by free post-launch challenge levels."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "black-myth-wukong-20-million-copies-industry-shift",
+      "title": "Black Myth: Wukong Smashes 20 Million Sales: How Game Science Changed AAA Economics",
+      "seoTitle": "Black Myth: Wukong Hits 20M Sales ($900M Revenue) & Reshapes AAA",
+      "metaDescription": "Game Science's Black Myth: Wukong surpassed 20 million copies and an estimated $900M in gross revenue without battle passes or live-service hooks.",
+      "excerpt": "Surpassing 20 million copies across PC and PS5 in record time, Game Science forced major publishers to reconsider the live-service obsession.",
+      "categorySlug": "industry",
+      "creatorSlug": "ashaaz-ahmed",
+      "platform": "PC / PS5",
+      "isBreaking": false,
+      "publishedAt": "2026-10-22T09:00:00Z",
+      "primaryKeyword": "black myth wukong gross revenue",
+      "secondaryKeywords": [
+        "black myth wukong 20 million copies",
+        "game science sales",
+        "black myth wukong sales"
+      ],
+      "tags": [
+        "BlackMythWukong",
+        "Industry",
+        "GameScience",
+        "SinglePlayer"
+      ],
+      "highlights": [
+        "Over 20 million copies sold across Steam, WeGame, and PS5 in roughly one month.",
+        "Estimated $900 million in gross revenue generated from a single-player launch.",
+        "Over 80 distinct boss encounters built in Unreal Engine 5 with zero live-service FOMO.",
+        "Proves high-craft single-player games remain commercially competitive against live-service models."
+      ],
+      "cover": {
+        "publicUrl": "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&fm=webp&w=1600&h=900&q=85",
+        "sourceUrl": "https://images.unsplash.com/photo-1542751371-adc38448a05e",
+        "credit": "Florian Olivo on Unsplash",
+        "altText": "Competitive PC gaming arena illuminated in purple and cyan lighting",
+        "caption": "Photo by Florian Olivo via Unsplash (Unsplash License)",
+        "width": 1600,
+        "height": 900
+      },
+      "contentJson": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Game Science sold more than 20 million copies of Black Myth: Wukong across Steam, WeGame, and PlayStation 5 within roughly a month of release, generating an estimated $900 million in gross revenue without season passes, cosmetic stores, or live-service monetization."
+              }
+            ]
+          },
+          {
+            "type": "blockquote",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Quick answer: Black Myth: Wukong reached 20M+ units and ~$900M in estimated gross revenue as a pure single-player release, challenging the industry assumption that AAA blockbusters require live-service hooks."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Defying the Live-Service Playbook"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For seven years, major publisher boardrooms operated under one dominant thesis: recurring revenue from battle passes and cosmetic shops was the only reliable path to AAA return on investment. Game Science, founded by former Tencent veterans, spent five years crafting a focused single-player "
+              },
+              {
+                "type": "text",
+                "text": "Journey to the West",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " adaptation instead."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Why the Monkey King Resonated Globally"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "While domestic Chinese demand drove historic day-one concurrency, sustained sales across North America, Europe, and Japan came down to three execution pillars:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Uncompromised Boss Variety: ",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": "Over 80 distinct yaoguai chiefs and bosses powered by Unreal Engine 5 Lumen lighting and Nanite geometry, with minimal asset recycling."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Flexible Combat Expression: ",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": "Three distinct staff stances (Smash, Pillar, Thrust) paired with spells like Immobilize and Cloud Step gave both hardcore Souls fans and broader action players clear paths to victory."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Zero Microtransaction Cynicism: ",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": "Players bought a complete day-one campaign for $60-$70 with zero battle passes or FOMO timers."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Commercial & Technical Snapshot"
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "content": [
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableHeader",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Metric"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableHeader",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Verified Figure"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Copies Sold (Month 1 Window)"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "20 Million+ (Steam, WeGame, PS5)"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Estimated Gross Revenue"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "~$900 Million USD"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Boss Encounters"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "80+ Unique Bosses"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "BondsGame Review Score"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "9.3/10 (Editors Choice)"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "See full PC requirements and our editorial scorecard on the "
+              },
+              {
+                "type": "text",
+                "text": "Black Myth: Wukong game page",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "https://www.bondsgame.click/games/black-myth-wukong"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", or compare 4K ray-traced performance in our "
+              },
+              {
+                "type": "text",
+                "text": "RTX 5090 vs RTX 4090 showdown",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "https://www.bondsgame.click/hardware/rtx-5090-vs-4090"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Frequently Asked Questions"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "How much revenue did Black Myth: Wukong generate?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "At over 20 million copies sold across PC and PS5, industry estimates place gross launch-window revenue around $900 million."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Does Black Myth: Wukong have microtransactions or co-op?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "No. It is a strictly single-player action RPG with no in-game store, season pass, or battle pass."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "nvidia-rtx-5090-specs-benchmark-leak",
+      "title": "NVIDIA RTX 5090 Benchmark Leak: Is 4K 144Hz Path Tracing Finally Here?",
+      "seoTitle": "NVIDIA RTX 5090 Specs & Benchmark Leak: 32GB GDDR7 & 512-Bit Bus",
+      "metaDescription": "Leaked Blackwell GB202 specs put the NVIDIA GeForce RTX 5090 at 21,760 CUDA cores, 32GB GDDR7 on a 512-bit bus (1,792 GB/s), and 65%+ gains over RTX 4090.",
+      "excerpt": "Alleged 3DMark Time Spy Extreme and 4K Path Tracing results point to a 65% to 78% jump powered by 32GB GDDR7 and a 512-bit memory bus.",
+      "categorySlug": "hardware",
+      "creatorSlug": "marcus-thorne",
+      "platform": "PC Hardware",
+      "isBreaking": false,
+      "publishedAt": "2026-10-22T12:00:00Z",
+      "primaryKeyword": "nvidia rtx 5090 specs",
+      "secondaryKeywords": [
+        "rtx 5090 benchmark leak",
+        "rtx 5090 vs rtx 4090",
+        "rtx 5090 32gb gddr7"
+      ],
+      "tags": [
+        "RTX5090",
+        "NVIDIA",
+        "Blackwell",
+        "Hardware"
+      ],
+      "highlights": [
+        "Blackwell GB202 silicon on TSMC 4NP packs 21,760 CUDA cores (up from 16,384 on RTX 4090).",
+        "32GB GDDR7 on a 512-bit bus delivers 1,792 GB/s bandwidth (+77.8% over RTX 4090).",
+        "Leaked 3DMark Time Spy Extreme reaches ~32,100 graphics points vs ~19,450 on RTX 4090.",
+        "Total Board Power climbs to 500-600W (550W target) via native 12V-2x6; 1000W ATX 3.1 PSU advised."
+      ],
+      "cover": {
+        "publicUrl": "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&fm=webp&w=1600&h=900&q=85",
+        "sourceUrl": "https://images.unsplash.com/photo-1591488320449-011701bb6704",
+        "credit": "Unsplash Community Contributor",
+        "altText": "NVIDIA GeForce desktop graphics card shroud and cooling fans inside a PC build",
+        "caption": "Photo via Unsplash (Unsplash License) - High-end desktop GPU hardware",
+        "width": 1600,
+        "height": 900
+      },
+      "contentJson": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Leaked engineering specifications for NVIDIA Blackwell GB202 indicate the GeForce RTX 5090 pairs 21,760 CUDA cores with 32GB of GDDR7 memory on a 512-bit bus, reaching 1,792 GB/s of memory bandwidth and 65% to 78% faster 4K Path Tracing performance than the RTX 4090."
+              }
+            ]
+          },
+          {
+            "type": "blockquote",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Quick answer: The RTX 5090 expands from a 384-bit GDDR6X bus to a 512-bit 32GB GDDR7 subsystem (1,792 GB/s), pushing Cyberpunk 2077 4K RT Overdrive to 132-142 FPS while drawing ~550W TBP."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "The Blackwell Architecture Leap"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Built on TSMC customized 4NP silicon, the RTX 5090 directly targets the hardest bottleneck in modern 4K rendering: multi-bounce ray reconstruction and Unreal Engine 5 Nanite geometry streaming. Doubling down on memory bus width prevents the 1% low frametime hitches that appear when 24GB buffers saturate under full path tracing."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Leaked RTX 5090 vs. RTX 4090 Specifications"
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "content": [
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableHeader",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Specification"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableHeader",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "GeForce RTX 5090 (Blackwell)"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableHeader",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "GeForce RTX 4090 (Ada Lovelace)"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Process Node"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "TSMC 4NP Custom"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "TSMC 4N Custom"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "CUDA Cores"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "21,760 Cores"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "16,384 Cores"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "VRAM & Bus Width"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "32 GB GDDR7 / 512-bit"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "24 GB GDDR6X / 384-bit"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Memory Bandwidth"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "1,792 GB/s"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "1,008 GB/s"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "3DMark Time Spy Extreme"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "~32,100 Graphics"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "~19,450 Graphics"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Total Board Power (TBP)"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "550W (500-600W Range)"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "450W"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Real-World Path Tracing Implications"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "In leaked 4K Path Tracing runs, "
+              },
+              {
+                "type": "text",
+                "text": "Cyberpunk 2077: Phantom Liberty",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " scales from 78 FPS on the RTX 4090 to 132 FPS (and up to 142 FPS in tuned lab leaks) with DLSS 3.5 Ray Reconstruction. In "
+              },
+              {
+                "type": "text",
+                "text": "Black Myth: Wukong",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " 4K Cinematic RT native rendering, throughput rises from 52 FPS to 84 FPS. See our complete "
+              },
+              {
+                "type": "text",
+                "text": "RTX 5090 vs RTX 4090 Flagship Showdown",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "https://www.bondsgame.click/hardware/rtx-5090-vs-4090"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "text",
+                "text": "Cyberpunk 2077: Phantom Liberty specs",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "https://www.bondsgame.click/games/cyberpunk-2077-phantom-liberty"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Frequently Asked Questions"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Will an 850W PSU run the RTX 5090 safely?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "With TBP reaching 500-600W and transient spikes, an 850W PSU risks tripping Over Current Protection. A 1000W ATX 3.1 power supply with a native 12V-2x6 cable is strongly recommended."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Does DLSS 3.5 Ray Reconstruction require an RTX 5090?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "No. DLSS 3.5 Ray Reconstruction runs across RTX 20, 30, 40, and 50 series GPUs, though the RTX 5090 bandwidth delivers substantially higher frame rates."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "gta-vi-leaks-ps5-pro-60fps",
+      "title": "GTA VI Leaks: Rockstar Reportedly Targeting Native 60FPS Mode on PS5 Pro Hardware",
+      "seoTitle": "GTA VI on PS5 Pro: PSSR AI Upscaling & 60FPS Mode Explained",
+      "metaDescription": "Developer briefs suggest Rockstar North and Sony are tuning custom PSSR upscaling profiles so Grand Theft Auto VI targets a stable 60 FPS mode on PS5 Pro.",
+      "excerpt": "Internal developer documentation points to custom PSSR AI upscaling profiles helping GTA VI target 60 FPS alongside enhanced ray-traced reflections in Vice City.",
+      "categorySlug": "news",
+      "creatorSlug": "alex-mercer",
+      "platform": "PS5 Pro / PC",
+      "isBreaking": true,
+      "publishedAt": "2026-10-22T15:00:00Z",
+      "primaryKeyword": "gta vi ps5 pro 60fps",
+      "secondaryKeywords": [
+        "gta 6 ps5 pro pssr",
+        "gta vi performance mode",
+        "gta 6 vice city ray tracing"
+      ],
+      "tags": [
+        "GTA6",
+        "PS5Pro",
+        "Rockstar",
+        "RayTracing"
+      ],
+      "highlights": [
+        "Rockstar North and Sony are reportedly tuning custom PSSR AI upscaling profiles for PS5 Pro.",
+        "Target Performance Mode renders near 1440p internally and reconstructs to 4K at 60 FPS.",
+        "Enhanced ray-traced reflections reduce shimmer on wet asphalt, chrome, and Ocean Drive glass.",
+        "Launches the foundation for future PC path tracing and DLSS Ray Reconstruction support."
+      ],
+      "cover": {
+        "publicUrl": "https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?auto=format&fit=crop&fm=webp&w=1600&h=900&q=85",
+        "sourceUrl": "https://unsplash.com/photos/1533106497176-45ae19e68ba2",
+        "credit": "Unsplash Community Contributor",
+        "altText": "Palm trees and Art Deco buildings lit by neon pink and blue lights at night in Miami",
+        "caption": "Photo via Unsplash (Unsplash License) - Neon Miami skyline at dusk",
+        "width": 1600,
+        "height": 900
+      },
+      "contentJson": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Engineering briefs indicate Rockstar North and Sony have collaborated on specialized PlayStation Spectral Super Resolution (PSSR) profiles for Grand Theft Auto VI on PS5 Pro, aiming to deliver a stable 60 FPS Performance Mode reconstructed from ~1440p to 4K alongside cleaner ray-traced reflections across Vice City."
+              }
+            ]
+          },
+          {
+            "type": "blockquote",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Quick answer: PSSR machine-learning upscaling on PS5 Pro is reportedly being tuned to help GTA VI hit 60 FPS with ray-traced reflections in Leonida without compromising crowd AI density."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "The 60FPS Target: A Technical Shift for Rockstar"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For decades, Rockstar Games prioritized living-world density, Euphoria physics, and complex NPC routines over 60 FPS console modes. From "
+              },
+              {
+                "type": "text",
+                "text": "GTA IV",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "text",
+                "text": "Red Dead Redemption 2",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", 30 FPS on launch hardware was the accepted trade-off."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "AI Upscaling Meets Vice City and Leonida"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Rendering Leonida province challenges both GPU shading and CPU simulation simultaneously due to dense crowd agents, tidal water reflections, and volumetric storm fronts. Offloading anti-aliasing and reconstruction to PS5 Pro machine-learning silicon targets three concrete gains:"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Stable 60 FPS Performance Mode: ",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": "Internal rendering around 1440p reconstructed cleanly to 4K output."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Cleaner Ray-Traced Reflections: ",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": "Real-time reflections across chrome vehicles, rain-soaked asphalt, and Ocean Drive storefronts with less temporal fizz."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Dynamic Ambient Occlusion: ",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": "Richer contact shadowing in tight alleyways and coastal mangrove biomes."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Track release timelines and console coverage on our "
+              },
+              {
+                "type": "text",
+                "text": "Grand Theft Auto VI hub",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "https://www.bondsgame.click/games/gta-vi"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", or compare "
+              },
+              {
+                "type": "text",
+                "text": "GTA 6 Xbox vs PS5 pricing",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "https://www.bondsgame.click/news/gta-6-xbox-price-vs-ps5-price-which-console-is-cheaper"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "text",
+                "text": "GTA 6 file size and pre-load requirements",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "https://www.bondsgame.click/news/gta-6-file-size-and-pre-load-guide-storage-needed-by-november-19"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Frequently Asked Questions"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Will base PS5 also run GTA VI at 60 FPS?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Base PS5 and Xbox Series X|S remain more constrained by GPU ray-tracing and CPU simulation headroom; PS5 Pro PSSR gives Sony mid-gen hardware the strongest path to a 60 FPS mode."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "What does this mean for the eventual GTA VI PC version?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When GTA VI arrives on PC, the same ray-tracing foundations point toward full hardware path tracing and NVIDIA DLSS Ray Reconstruction."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "pc-gaming-deals-best-steam-epic-discounts",
+      "title": "Weekend Vault: The Best Steam & Epic PC Deals Under $20 Right Now",
+      "seoTitle": "Best Steam & Epic PC Game Deals Under $20: Top Bargains",
+      "metaDescription": "Save up to 75% on critically acclaimed PC games under $20 across Steam, GOG, and the Epic Games Store, including Cyberpunk 2077, Hades, and Disco Elysium.",
+      "excerpt": "Autumn PC sales across Steam, GOG, and Epic offer hundreds of hours of critically acclaimed RPG, Metroidvania, and FPS gameplay under $20.",
+      "categorySlug": "deals",
+      "creatorSlug": "ashaaz-ahmed",
+      "platform": "PC",
+      "isBreaking": false,
+      "publishedAt": "2026-10-20T14:00:00Z",
+      "primaryKeyword": "best pc gaming deals under 20",
+      "secondaryKeywords": [
+        "steam epic discounts",
+        "cheap pc games",
+        "autumn pc game sale"
+      ],
+      "tags": [
+        "Deals",
+        "Steam",
+        "PCGaming",
+        "Discounts"
+      ],
+      "highlights": [
+        "Five editor-verified PC bargains all priced under $20 with 50% to 75% discounts.",
+        "Disco Elysium: The Final Cut drops 75% to $9.99 across major PC storefronts.",
+        "Cyberpunk 2077 Standard Edition hits $19.99 (60% off) post-Update 2.0 overhaul.",
+        "Hollow Knight ($7.49) and Hades ($8.49) deliver 50+ hours each for under $10."
+      ],
+      "cover": {
+        "publicUrl": "https://images.unsplash.com/photo-1760999896198-b7e780e42500?auto=format&fit=crop&fm=webp&w=1600&h=900&q=85",
+        "sourceUrl": "https://unsplash.com/photos/gaming-setup-with-laptop-keyboard-and-rgb-lighting-e760b4bd3bfb",
+        "credit": "Gavin Phillips on Unsplash",
+        "altText": "PC gaming desk setup with laptop, mechanical keyboard, and colorful RGB ambient lighting",
+        "caption": "Photo by Gavin Phillips via Unsplash (Unsplash License)",
+        "width": 1600,
+        "height": 900
+      },
+      "contentJson": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Autumn digital sales across Steam, GOG, and the Epic Games Store let PC players pick up top-tier RPGs, Metroidvanias, and arena shooters for under $20. Five standout discounts deliver between 50% and 75% off launch pricing with zero filler."
+              }
+            ]
+          },
+          {
+            "type": "blockquote",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Quick answer: Top PC deals under $20 include Disco Elysium ($9.99, 75% off), Hollow Knight ($7.49, 50% off), Hades ($8.49, 66% off), DOOM Eternal Deluxe ($17.49, 75% off), and Cyberpunk 2077 ($19.99, 60% off)."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Top 5 PC Storefront Bargains Under $20"
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "content": [
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableHeader",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Game Title"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableHeader",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Sale Price"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableHeader",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Discount"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableHeader",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Genre & Value Pitch"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Disco Elysium: The Final Cut"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "$9.99"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "75% off"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Voice-acted narrative RPG masterpiece"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Hollow Knight"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "$7.49"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "50% off"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Atmospheric 40+ hour Metroidvania"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Cyberpunk 2077 Standard Edition"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "$19.99"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "60% off"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Overhauled post-Update 2.0 Night City RPG"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "DOOM Eternal Deluxe Edition"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "$17.49"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "75% off"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Includes both Ancient Gods DLC campaigns"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Hades"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "$8.49"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "66% off"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Greek mythology action roguelike benchmark"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Why These Five Picks Beat Random Sale Bundles"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Rather than chasing deep discounts on forgotten backlog padding, each title above represents a genre benchmark. "
+              },
+              {
+                "type": "text",
+                "text": "Cyberpunk 2077",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " pairs well with the "
+              },
+              {
+                "type": "text",
+                "text": "Phantom Liberty expansion breakdown",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "https://www.bondsgame.click/games/cyberpunk-2077-phantom-liberty"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", while "
+              },
+              {
+                "type": "text",
+                "text": "DOOM Eternal Deluxe",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " includes every single-player DLC chapter in one sub-$18 package. Check live rotating storefront promos on our "
+              },
+              {
+                "type": "text",
+                "text": "BondsGame Deals Hub",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "https://www.bondsgame.click/deals"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Frequently Asked Questions"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Should I buy on Steam, Epic Games Store, or GOG?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Choose GOG if you prefer DRM-free offline installers, Steam for SteamOS/Steam Deck shader pre-caching, or Epic when regional store coupons stack."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Is Cyberpunk 2077 Standard Edition worth buying before Phantom Liberty?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Yes. Update 2.0 reworked perks, police AI, and vehicle combat across the base game for free, making the $19.99 entry point exceptional value."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "steam-deck-oled-vs-rog-ally-x",
+      "title": "Steam Deck OLED vs ROG Ally X: 6-Month Long-Term Daily Driver Verdict",
+      "seoTitle": "Steam Deck OLED vs ROG Ally X: 6-Month Handheld Verdict",
+      "metaDescription": "After six months of travel and daily play, we compare Steam Deck OLED vs ROG Ally X across 80Wh battery life, 90Hz OLED vs 120Hz VRR, and SteamOS vs Windows 11.",
+      "excerpt": "SteamOS ergonomics and a 90Hz HDR OLED panel versus Windows 11 flexibility, 24GB RAM, and an 80Wh battery after six months of real travel.",
+      "categorySlug": "hardware",
+      "creatorSlug": "marcus-thorne",
+      "platform": "Handhelds",
+      "isBreaking": false,
+      "publishedAt": "2026-10-21T16:00:00Z",
+      "primaryKeyword": "steam deck oled vs rog ally x",
+      "secondaryKeywords": [
+        "rog ally x battery life",
+        "steam deck oled vs ally x",
+        "best pc gaming handheld"
+      ],
+      "tags": [
+        "SteamDeck",
+        "ROGAlly",
+        "Handhelds",
+        "Hardware"
+      ],
+      "highlights": [
+        "ROG Ally X 80Wh battery outlasts Steam Deck OLED by ~45 minutes in 17W+ AAA loads.",
+        "At 7-10W indie workloads, Valve custom APU and OLED panel match Ally X endurance.",
+        "Steam Deck OLED 90Hz HDR panel wins on contrast; Ally X 120Hz VRR smooths 45-55 FPS.",
+        "SteamOS sleep/resume remains seamless, whereas Windows 11 still risks sleep audio/launcher quirks."
+      ],
+      "cover": {
+        "publicUrl": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&fm=webp&w=1600&h=900&q=85",
+        "sourceUrl": "https://images.unsplash.com/photo-1550745165-9bc0b252726f",
+        "credit": "Lorenzo Herrera on Unsplash",
+        "altText": "Portable and classic gaming electronics hardware photographed in moody blue lighting",
+        "caption": "Photo by Lorenzo Herrera via Unsplash (Unsplash License)",
+        "width": 1600,
+        "height": 900
+      },
+      "contentJson": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "After six months of carrying both the Valve Steam Deck OLED (512GB) and ASUS ROG Ally X (24GB RAM, 80Wh battery) on flights and daily commutes, each handheld wins a distinct audience: Steam Deck OLED dominates display quality and effortless SteamOS sleep/resume, while ROG Ally X wins raw 17W+ battery endurance, VRR smoothness, and Game Pass compatibility."
+              }
+            ]
+          },
+          {
+            "type": "blockquote",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Quick answer: Buy Steam Deck OLED for HDR contrast, low-TDP efficiency, and console-like SteamOS convenience; buy ROG Ally X for 80Wh AAA battery life, 120Hz VRR, and native Windows 11 Game Pass support."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "6-Month Handheld Telemetry Comparison"
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "content": [
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableHeader",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Category"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableHeader",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Steam Deck OLED (512GB)"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableHeader",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "ASUS ROG Ally X (24GB)"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Display"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "90Hz HDR OLED (True Blacks)"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "120Hz IPS with VRR (45-55 FPS Smoothness)"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Battery (17W+ AAA)"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Baseline (~45 min shorter than Ally X)"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "80Wh Battery (+45 min in Cyberpunk 2077)"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Battery (7-10W Indie)"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Matches Ally X via custom APU"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Comparable multi-hour indie runtime"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "OS & Sleep/Resume"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "SteamOS (Instant, reliable suspend)"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Windows 11 (Game Pass native, sleep quirks)"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Battery, Display, and Software Friction in Daily Use"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Battery Life Across Wattages"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The ROG Ally X 80Wh pack is a workhorse at 17W+ in demanding games like "
+              },
+              {
+                "type": "text",
+                "text": "Cyberpunk 2077",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", lasting roughly 45 minutes longer than the Deck OLED. Drop down to 7-10W indie workloads, however, and Valve custom APU efficiency ties the gap."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "90Hz HDR OLED vs. 120Hz VRR"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Dark horror and indie games look dramatically richer on the Steam Deck OLED screen. Where titles hover between 45 and 55 FPS, the Ally X 120Hz Variable Refresh Rate (VRR) display hides frame-pacing dips far better."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "SteamOS vs. Windows 11"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "SteamOS sleep/resume mid-combat remains unmatched. Suspending Windows 11 on the Ally X still produces occasional audio driver dropouts or launcher errors on wake. Compare more desktop and portable benchmarks in our "
+              },
+              {
+                "type": "text",
+                "text": "Hardware Testing Lab",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "https://www.bondsgame.click/hardware"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Frequently Asked Questions"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Which handheld is better for Xbox Game Pass and anti-cheat multiplayer?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "ASUS ROG Ally X is the clear pick because native Windows 11 supports PC Game Pass downloads and kernel-level anti-cheat without dual-booting."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Which handheld is easier to pick up for 15-minute sessions?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Steam Deck OLED wins thanks to instant, reliable SteamOS sleep and wake behavior."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "monster-hunter-wilds-hands-on-preview",
+      "title": "Monster Hunter Wilds Hands-On: 25 Hours in the Living Sandstorms",
+      "seoTitle": "Monster Hunter Wilds Preview: Focus Mode & Living Ecosystems",
+      "metaDescription": "Our 25-hour Monster Hunter Wilds hands-on preview breaks down dynamic Windward Plains electrical sandstorms, Doshaguma herds, apex Rey Dau, and Focus Mode.",
+      "excerpt": "Dynamic weather shifts, predatory Rey Dau wyverns, and precision Focus Mode wound targeting transform Capcom flagship hunting loop.",
+      "categorySlug": "preview",
+      "creatorSlug": "david-chen",
+      "platform": "PS5 / PC",
+      "isBreaking": false,
+      "publishedAt": "2026-10-21T11:00:00Z",
+      "primaryKeyword": "monster hunter wilds preview",
+      "secondaryKeywords": [
+        "monster hunter wilds focus mode",
+        "windward plains rey dau",
+        "monster hunter wilds hands on"
+      ],
+      "tags": [
+        "MonsterHunter",
+        "Capcom",
+        "Preview",
+        "PS5"
+      ],
+      "highlights": [
+        "25 hours tested on PS5 Pro across the shifting biomes of the Windward Plains.",
+        "Dynamic electrical sandstorms alter monster behavior, triggering Doshaguma herd panics.",
+        "Apex wyvern Rey Dau actively hunts injured monsters mid-storm.",
+        "Focus Mode enables directional wound targeting and heavy stagger Focus Strikes."
+      ],
+      "cover": {
+        "publicUrl": "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&fm=webp&w=1600&h=900&q=85",
+        "sourceUrl": "https://unsplash.com/photos/ff9c5deb0cd9",
+        "credit": "Unsplash Community Contributor",
+        "altText": "Sweeping golden desert sand dunes under dramatic storm clouds evoking the Windward Plains",
+        "caption": "Photo via Unsplash (Unsplash License) - Sweeping desert dunes before a storm",
+        "width": 1600,
+        "height": 900
+      },
+      "contentJson": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "After 25 hours with a late PS5 Pro build of Monster Hunter Wilds, Capcom has evolved its flagship formula beyond isolated boss patrols into a reactive food chain. Dynamic electrical sandstorms in the Windward Plains alter pack movement and trigger apex Rey Dau hunts while Focus Mode adds surgical wound targeting to every weapon."
+              }
+            ]
+          },
+          {
+            "type": "blockquote",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Quick answer: Monster Hunter Wilds introduces real-time climate shifts in the Windward Plains alongside Focus Mode, letting hunters aim attacks directly at monster wounds for stagger windows and bonus drops."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Living Food Chains in the Windward Plains"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "In earlier Monster Hunter entries, monsters largely followed fixed patrol loops. In "
+              },
+              {
+                "type": "text",
+                "text": "Monster Hunter Wilds",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", weather events reshape encounters dynamically. When an electrical sandstorm rolled across the Windward Plains during our preview, a pack of Doshaguma scattered in panic as apex wyvern "
+              },
+              {
+                "type": "text",
+                "text": "Rey Dau",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " descended from lightning-charged clouds to ambush an injured juvenile."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Seamless movement between base camp and active hunting grounds also removes loading interruptions during multi-monster chases."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Focus Mode: The Mechanical Evolution"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Holding the left trigger activates "
+              },
+              {
+                "type": "text",
+                "text": "Focus Mode",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", aligning weapon swings and camera aim precisely onto glowing wounds opened by sustained damage. Landing Focus Strikes shatters wounds for high-impact stagger animations and extra crafting materials, sharpening both heavy greatsword timing and fast dual-blade combos compared to "
+              },
+              {
+                "type": "text",
+                "text": "World",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "text",
+                "text": "Rise",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Check full platform details, verdict, and system specs on our "
+              },
+              {
+                "type": "text",
+                "text": "Monster Hunter Wilds game page",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "https://www.bondsgame.click/games/monster-hunter-wilds"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Frequently Asked Questions"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "What does Focus Mode do in Monster Hunter Wilds?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Focus Mode lets hunters aim attacks and guards precisely at lacerated wounds on a monster, unlocking Focus Strikes that cause major staggers and bonus drops."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "How do weather changes affect hunts in the Windward Plains?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Severe electrical sandstorms alter visibility, scatter monster herds like Doshaguma, and draw out apex predators such as Rey Dau."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "helldivers-2-galactic-war-report-community-victory",
+      "title": "The Battle for Tarsh: How 150,000 Helldivers Outsmarted Game Master Joel",
+      "seoTitle": "Helldivers 2 Battle for Tarsh: 150,000 Players Beat Joel",
+      "metaDescription": "A look back at the Battle for Tarsh in Helldivers 2, where 150,000 coordinated players stopped an Automaton push with 14 minutes left on the clock.",
+      "excerpt": "Faced with an Automaton flanking offensive on Tarsh, 150,000 Helldivers coordinated across Discord and Reddit to liberate the sector with 14 minutes left.",
+      "categorySlug": "feature",
+      "creatorSlug": "david-chen",
+      "platform": "PC / PS5",
+      "isBreaking": false,
+      "publishedAt": "2026-10-20T18:00:00Z",
+      "primaryKeyword": "helldivers 2 battle for tarsh",
+      "secondaryKeywords": [
+        "helldivers 2 galactic war report",
+        "helldivers 2 game master joel",
+        "helldivers 2 tarsh"
+      ],
+      "tags": [
+        "Helldivers2",
+        "GalacticWar",
+        "Community",
+        "Coop"
+      ],
+      "highlights": [
+        "Over 150,000 Helldivers deployed to the jungle planet Tarsh within a 6-hour window.",
+        "Prevented an Automaton push aimed at cutting orbital supply lines to three sectors.",
+        "Squads standardized EMP mortars, expendable anti-tank drops, and orbital lasers.",
+        "Liberation reached 100% with just 14 minutes left on the defense timer."
+      ],
+      "cover": {
+        "publicUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&fm=webp&w=1600&h=900&q=85",
+        "sourceUrl": "https://unsplash.com/photos/43490279c0fa",
+        "credit": "Unsplash Community Contributor",
+        "altText": "Planet illuminated by glowing networks from orbital space representing Galactic War strategy",
+        "caption": "Photo via Unsplash (Unsplash License) - Orbital planetary view",
+        "width": 1600,
+        "height": 900
+      },
+      "contentJson": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "During the Helldivers 2 Battle for Tarsh, more than 150,000 players mobilized within a six-hour window to stop an Automaton counter-offensive steered by Arrowhead Game Master Joel, pushing planetary liberation to 100% with just 14 minutes remaining on the mission clock."
+              }
+            ]
+          },
+          {
+            "type": "blockquote",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Quick answer: Over 150,000 Helldivers coordinated via Discord, Reddit, and in-game orders to liberate Tarsh in 6 hours with 14 minutes left, protecting orbital supply lines to three sectors."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "When a Community Becomes an Army"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Most multiplayer shooters resolve seasonal storylines through pre-scripted cutscenes regardless of player effort. In "
+              },
+              {
+                "type": "text",
+                "text": "Helldivers 2",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", the Galactic War runs as a live tabletop campaign overseen by Arrowhead real-time Game Master, Joel."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Holding the Supply Lines on Tarsh"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Joel triggered a heavy Automaton flanking assault on the jungle planet Tarsh designed to sever Super Earth orbital supply lines across three vital sectors. Rather than scattering across minor fronts, the community rallied across Discord, Reddit, and tactical map pings."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Within six hours, 150,000+ players converged on Tarsh running synchronized EMP mortars, expendable anti-tank launchers, and orbital laser salvos, hitting 100% liberation with only 14 minutes to spare. View our full "
+              },
+              {
+                "type": "text",
+                "text": "Helldivers 2 review and 9.1/10 scorecard",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "https://www.bondsgame.click/games/helldivers-2"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " or join active discussions in the "
+              },
+              {
+                "type": "text",
+                "text": "BondsGame Community Hub",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "https://www.bondsgame.click/community"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Frequently Asked Questions"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Who is Game Master Joel in Helldivers 2?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Joel is Arrowhead Game Studios live campaign director who dynamically adjusts Galactic War orders, enemy offensives, and supply line pressures in real time."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Why was Tarsh strategically important?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Losing Tarsh would have severed orbital resupply links feeding three surrounding Galactic War sectors."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

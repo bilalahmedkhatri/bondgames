@@ -25,19 +25,37 @@ const joins = `FROM public.blog_posts p
 const supported = (locale: string) => blogConfig.locales.includes(locale);
 
 export async function listPosts(locale: string, page = 1, pageSize = blogConfig.pageSize, category?: string) {
-  if (!supported(locale)) return { posts: [] as PostRow[], hasNext: false, page: 1 };
+  if (!supported(locale)) return { posts: [] as PostRow[], hasNext: false, page: 1, total: 0, totalPages: 1 };
   await connection();
   const boundedPage = Number.isSafeInteger(page) ? Math.min(blogConfig.maxPage, Math.max(1, page)) : 1;
   const size = Number.isSafeInteger(pageSize) ? Math.min(blogConfig.maxPageSize, Math.max(1, pageSize)) : blogConfig.pageSize;
   const filter = typeof category === 'string' ? category.slice(0, 160) : null;
-  const rows = await readQuery(async sql => await sql.unsafe(
-    `SELECT ${projection} ${joins}
-     WHERE p.status = 'published' AND p.locale = $1
-     AND ($2::text IS NULL OR c.slug = $2 OR lower(c.name) = lower($2))
-     ORDER BY p.published_at DESC, p.id DESC LIMIT $3 OFFSET $4`,
-    [locale, filter, size + 1, (boundedPage - 1) * size],
-  )) as unknown as PostRow[];
-  return { posts: rows.slice(0, size), hasNext: rows.length > size && boundedPage < blogConfig.maxPage, page: boundedPage };
+  const { rows, total } = await readQuery(async sql => {
+    const countRows = await sql.unsafe(
+      `SELECT COUNT(*)::int AS total
+       FROM public.blog_posts p
+       LEFT JOIN public.blog_categories c ON c.id = p.category_id
+       WHERE p.status = 'published' AND p.locale = $1
+       AND ($2::text IS NULL OR c.slug = $2 OR lower(c.name) = lower($2))`,
+      [locale, filter],
+    ) as unknown as { total: number }[];
+    const rows = await sql.unsafe(
+      `SELECT ${projection} ${joins}
+       WHERE p.status = 'published' AND p.locale = $1
+       AND ($2::text IS NULL OR c.slug = $2 OR lower(c.name) = lower($2))
+       ORDER BY p.published_at DESC, p.id DESC LIMIT $3 OFFSET $4`,
+      [locale, filter, size + 1, (boundedPage - 1) * size],
+    ) as unknown as PostRow[];
+    return { rows, total: Number(countRows[0]?.total || 0) };
+  });
+  const totalPages = Math.max(1, Math.ceil(total / size));
+  return {
+    posts: rows.slice(0, size),
+    hasNext: rows.length > size && boundedPage < blogConfig.maxPage,
+    page: boundedPage,
+    total,
+    totalPages,
+  };
 }
 
 // React cache only deduplicates within one server request. No cross-request
