@@ -26,7 +26,7 @@ export const INITIAL_CREATORS: Creator[] = [
     socials: {
       twitter: 'https://x.com/bondsgame',
       github: 'https://github.com',
-      email: 'bilal@bondsgame.click'
+      email: 'merceralexrusskie@gmail.com'
     },
     stats: {
       articlesPublished: 2,
