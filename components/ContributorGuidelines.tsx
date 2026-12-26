@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Script from 'next/script';
 import { SectionHeader } from '@/components/ui/SectionHeader';
-import { CONTRIBUTOR_EMAIL, contributorFaqs, contributorPackages, contributorSections } from '@/lib/contributor-guidelines';
+import { CONTRIBUTOR_EMAIL, SPONSORED_PLACEMENT_POLICY, contributorFaqs, contributorPackages, contributorSections } from '@/lib/contributor-guidelines';
 
 export function ContributorGuidelines() {
   const faqJsonLd = {
@@ -74,11 +74,7 @@ export function ContributorGuidelines() {
                     )}
                   </div>
                   <p className="text-sm text-brand-muted leading-relaxed flex-1">
-                    {pkg.description.split('do-follow').map((part, i, arr) =>
-                      i < arr.length - 1
-                        ? <span key={i}>{part}<strong className="text-white">do-follow</strong></span>
-                        : <span key={i}>{part}</span>
-                    )}
+                    {pkg.description}
                   </p>
                   <ul className="space-y-1 text-xs text-brand-muted">
                     {pkg.features.map(feature => (
@@ -91,7 +87,7 @@ export function ContributorGuidelines() {
               );
             })}
           </div>
-          <p className="text-xs text-brand-muted">Sponsored posts are paid advertising placements and must be clearly disclosed. Payment does not buy a positive editorial outcome or guaranteed indexing. <Link href="/advertise" className="text-brand-cyan underline underline-offset-4">Discuss a larger sponsorship</Link>.</p>
+          <p className="text-xs text-brand-muted">{SPONSORED_PLACEMENT_POLICY} <Link href="/editorial-guidelines#commercial-disclosures" className="text-brand-cyan underline underline-offset-4">Read our editorial policy</Link>.</p>
         </section>
 
         <section id="contributor-faq" aria-label="Frequently asked questions" className="scroll-mt-28">

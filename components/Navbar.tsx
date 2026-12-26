@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -13,6 +13,7 @@ interface NavbarProps {
 export function Navbar({ onOpenSearch }: NavbarProps) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
 
   const navLinks: { label: string; href: string; highlight?: boolean }[] = [
     { label: 'Home', href: '/' },
@@ -75,7 +76,10 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
             <button
               onClick={onOpenSearch}
               className="hidden sm:flex items-center gap-2 bg-brand-surface hover:bg-brand-surfaceHover text-brand-muted hover:text-white px-3 py-2 rounded-lg border border-brand-border text-xs font-mono transition-colors"
-              title="Search games, hardware, and news (Cmd+K)"
+              aria-label="Open site search"
+              aria-haspopup="dialog"
+              aria-controls="site-search"
+              title="Search (Ctrl or Command + K)"
             >
               <Search className="w-3.5 h-3.5 text-brand-red" />
               <span className="hidden md:inline">Search...</span>
@@ -86,9 +90,11 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
 
             {/* Mobile Menu Toggle Button */}
             <button
+              ref={menuToggleRef}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="lg:hidden p-2 text-brand-muted hover:text-white rounded-lg border border-brand-border bg-brand-surface"
               aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -102,14 +108,17 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
           {/* Mobile Search Trigger inside drawer */}
           <button
             onClick={() => {
+              menuToggleRef.current?.focus();
               setMobileMenuOpen(false);
               onOpenSearch?.();
             }}
+            aria-haspopup="dialog"
+            aria-controls="site-search"
             className="w-full flex items-center justify-between bg-brand-bg hover:bg-brand-surfaceHover text-brand-muted hover:text-white px-3.5 py-2.5 rounded-lg border border-brand-border text-xs font-mono transition-colors mb-2"
           >
             <span className="flex items-center gap-2">
               <Search className="w-4 h-4 text-brand-red" />
-              <span>Search games, news & tech...</span>
+              <span>Search games</span>
             </span>
             <kbd className="bg-black/60 px-1.5 py-0.5 text-[10px] rounded border border-brand-border text-brand-muted font-sans">
               ⌘K

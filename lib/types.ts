@@ -119,6 +119,7 @@ export interface Article {
   highlights?: string[];
   isLead?: boolean;
   isBreaking?: boolean;
+  isSponsored?: boolean;
   isFeatured?: boolean;
 }
 

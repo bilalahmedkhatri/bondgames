@@ -120,6 +120,8 @@ export function CommentSection({ targetId, targetType, initialComments = [], cla
             <input
               value={author}
               onChange={(e) => setAuthor(e.target.value)}
+              aria-label="Your name"
+              maxLength={128}
               placeholder="Your name"
               className="w-full bg-slate-900 border border-slate-700 rounded-lg text-slate-200 placeholder-slate-500 focus:outline-none focus:border-brand-cyan px-4 py-2.5 text-sm"
             />
@@ -128,10 +130,12 @@ export function CommentSection({ targetId, targetType, initialComments = [], cla
         <Textarea
           value={content}
           onChange={(e) => setContent(e.target.value)}
+          aria-label="Comment"
+          maxLength={5000}
           placeholder="Share your thoughts..."
           rows={3}
         />
-        {error && <p className="text-xs text-red-400">{error}</p>}
+        {error && <p role="alert" className="text-xs text-red-400">{error}</p>}
         {notice && <p role="status" className="text-xs text-emerald-400">{notice}</p>}
         <div className="flex justify-end">
           <Button type="submit" loading={submitting} icon={<Send className="w-4 h-4" />} iconPosition="right">

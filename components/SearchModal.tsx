@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Search, X, Gamepad, Newspaper, Cpu, ArrowRight } from 'lucide-react';
@@ -12,82 +12,64 @@ interface SearchModalProps {
 
 export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const router = useRouter();
-  const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
-  const dialogRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => {
-        inputRef.current?.focus();
-      }, 50);
-    } else {
-      setQuery('');
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (isOpen && !dialog.open) {
+      dialog.showModal();
+      inputRef.current?.focus();
+    } else if (!isOpen && dialog.open) {
+      dialog.close();
+      if (inputRef.current) inputRef.current.value = '';
     }
   }, [isOpen]);
 
-  // Global keydown handler for Cmd+K and Escape
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        if (isOpen) onClose();
-      }
-      if (e.key === 'Escape' && isOpen) {
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
-
   const popularTags = [
-    { label: '#GTA6', query: 'GTA VI', href: '/games/gta-vi' },
-    { label: '#RTX5090', query: 'RTX 5090', href: '/hardware/rtx-5090-vs-4090' },
-    { label: '#PS5Pro', query: 'PS5 Pro', href: '/games/astro-bot' },
-    { label: '#EldenRing', query: 'Elden Ring', href: '/games/elden-ring-shadow-of-the-erdtree' },
-    { label: '#MonsterHunter', query: 'Monster Hunter', href: '/games/monster-hunter-wilds' },
-    { label: '#Benchmarks', query: 'Benchmarks', href: '/hardware' }
+    { label: '#GTA6', href: '/games/gta-vi' },
+    { label: '#RTX5090', href: '/hardware/rtx-5090-vs-4090' },
+    { label: '#PS5Pro', href: '/games/astro-bot' },
+    { label: '#EldenRing', href: '/games/elden-ring-shadow-of-the-erdtree' },
+    { label: '#MonsterHunter', href: '/games/monster-hunter-wilds' },
+    { label: '#Benchmarks', href: '/hardware' }
   ];
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (query.trim()) {
+    const query = inputRef.current?.value.trim();
+    if (query) {
       onClose();
-      router.push(`/games?q=${encodeURIComponent(query.trim())}`);
+      router.push(`/games?q=${encodeURIComponent(query)}`);
     }
   };
 
   return (
-    <div
-      className="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 transition-all"
-      onClick={(e) => {
-        if (dialogRef.current && !dialogRef.current.contains(e.target as Node)) {
-          onClose();
-        }
-      }}
+    <dialog
+      id="site-search"
+      ref={dialogRef}
+      aria-label="Site search"
+      className="fixed inset-0 mx-auto mt-16 max-h-[calc(100dvh-5rem)] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-xl border border-brand-border bg-brand-surface text-brand-text shadow-2xl backdrop:bg-black/85 backdrop:backdrop-blur-sm sm:mt-24 sm:max-h-[calc(100dvh-7rem)]"
+      onCancel={(e) => { e.preventDefault(); onClose(); }}
+      onClick={(e) => { if (e.currentTarget === e.target) onClose(); }}
     >
-      <div
-        ref={dialogRef}
-        className="bg-brand-surface border border-brand-border w-full max-w-2xl rounded-xl p-5 space-y-5 shadow-2xl animate-in fade-in zoom-in-95 duration-150"
-      >
+      <div className="space-y-5 p-5">
         {/* Header Search Input */}
         <form onSubmit={handleSearchSubmit} className="flex items-center justify-between border-b border-brand-border pb-3.5 gap-3">
           <div className="flex items-center gap-3 flex-1 text-white font-mono text-sm">
             <Search className="w-5 h-5 text-brand-red shrink-0" />
             <input
               ref={inputRef}
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search 5,000+ games, hardware, reviews (e.g. GTA VI, RTX 5090)..."
-              className="bg-transparent border-none focus:outline-none w-full text-white font-mono text-xs sm:text-sm placeholder:text-brand-muted"
+              type="search"
+              aria-label="Search the game catalogue"
+              placeholder="Search the game catalogue"
+              className="w-full rounded border-none bg-transparent font-mono text-xs text-white placeholder:text-brand-muted focus-visible:outline-2 focus-visible:outline-brand-cyan sm:text-sm"
             />
           </div>
           <button
             type="button"
+            aria-label="Close search"
             onClick={onClose}
             className="text-brand-muted hover:text-white p-1 rounded hover:bg-brand-border transition-colors font-mono text-xs flex items-center gap-1"
           >
@@ -107,7 +89,6 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 key={tag.label}
                 type="button"
                 onClick={() => {
-                  setQuery(tag.query);
                   onClose();
                   router.push(tag.href);
                 }}
@@ -161,6 +142,6 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
           Press <kbd className="bg-black/80 px-1 py-0.5 rounded text-white border border-brand-border">Enter</kbd> to search or <kbd className="bg-black/80 px-1 py-0.5 rounded text-white border border-brand-border">ESC</kbd> to close
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

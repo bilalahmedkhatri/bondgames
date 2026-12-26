@@ -4,25 +4,18 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { Button } from '@/components/ui/Button';
-import { Send, CheckCircle2, TrendingUp, Users, Monitor, Award } from 'lucide-react';
+import { Send, CheckCircle2 } from 'lucide-react';
 
 export default function AdvertisePage() {
   const [companyName, setCompanyName] = useState('');
   const [contactName, setContactName] = useState('');
   const [email, setEmail] = useState('');
   const [budgetRange, setBudgetRange] = useState('$2,500 - $5,000');
-  const [campaignObjective, setCampaignObjective] = useState('Brand Awareness');
+  const [campaignObjective, setCampaignObjective] = useState('Brand Awareness Display');
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
-
-  const stats = [
-    { label: 'Monthly Pageviews', value: '40K+', icon: Monitor },
-    { label: 'Unique Readers', value: '18K+', icon: Users },
-    { label: 'Avg Session Duration', value: '4m 32s', icon: TrendingUp },
-    { label: 'Core Enthusiast Ratio', value: '74%', icon: Award },
-  ];
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -52,7 +45,8 @@ export default function AdvertisePage() {
       if (res.ok) {
         setSubmitted(true);
       } else {
-        setError('Submission error. Please try again.');
+        const result = await res.json().catch(() => null);
+        setError(typeof result?.error === 'string' ? result.error : 'Could not send the inquiry. Please try again.');
       }
     } catch {
       setError('Connection failure.');
@@ -74,32 +68,10 @@ export default function AdvertisePage() {
           Showcase Your Brand to Gaming Enthusiasts
         </h1>
         <p className="text-sm sm:text-base text-brand-muted leading-relaxed">
-          From sponsored GPU teardowns to high-visibility takeovers, connect directly with tech-forward hardware buyers and gamers.
+          Book clearly labelled sponsored articles and display placements for gaming and hardware audiences. Sponsorship does not buy a favourable review or a link that passes ranking credit.
         </p>
         <Link href="/media-kit" className="inline-flex text-sm font-semibold text-brand-cyan underline underline-offset-4 hover:text-white">View the media kit & audience information</Link>
-      </div >
-
-      {/* Media Kit Metric Cards */}
-      < div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6" >
-        {
-          stats.map((s, i) => {
-            const Icon = s.icon;
-            return (
-              <div
-                key={i}
-                className="bg-brand-surface border border-brand-border rounded-2xl p-6 text-center space-y-2 shadow-xl"
-              >
-                <Icon className="w-6 h-6 text-brand-cyan mx-auto mb-1" />
-                <p className="font-heading text-lg sm:text-xl font-black text-white font-mono">
-                  {s.value}
-                </p>
-                <p className="text-xs font-mono uppercase text-brand-muted">
-                  {s.label}
-                </p>
-              </div>
-            );
-          })
-        }
+        <Link href="/submit-post#sponsored-content" className="block text-sm font-semibold text-brand-cyan underline underline-offset-4 hover:text-white">See sponsored article packages</Link>
       </div >
 
       {/* Inquiry Form Container */}
@@ -114,7 +86,7 @@ export default function AdvertisePage() {
                 Inquiry Dispatched!
               </h3>
               <p className="text-sm text-brand-muted max-w-md mx-auto">
-                Our advertising partnerships director will review your campaign goals and provide our complete 2026 Media Kit and rate card to <span className="text-white font-mono">{email}</span> within 24 hours.
+                We&apos;ll use <span className="text-white font-mono">{email}</span> to follow up about available placements and rates.
               </p>
             </div>
           ) : (
@@ -200,9 +172,8 @@ export default function AdvertisePage() {
                       className="w-full bg-black/40 border border-brand-border rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-cyan font-mono"
                     >
                       <option value="Game Launch">Game Launch</option>
-                      <option value="Hardware Review & Teardown">Hardware Review & Teardown</option>
+                      <option value="Sponsored Hardware Feature">Sponsored Hardware Feature</option>
                       <option value="Brand Awareness Display">Brand Awareness Display</option>
-                      <option value="Newsletter & Discord Sponsorship">Newsletter & Discord Sponsorship</option>
                     </select>
                   </div>
                 </div>

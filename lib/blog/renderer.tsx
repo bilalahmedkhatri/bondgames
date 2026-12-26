@@ -2,12 +2,13 @@ import React, { createElement, type ReactNode } from 'react';
 import type { DocNode } from './document';
 import type { Asset } from './types';
 import { mediaUrl, safeLink, youtubeUrl } from './urls';
+import { blogLinkRel } from './sponsorship';
 import { blogConfig } from './config';
 
 const label = (value: unknown) => typeof value === 'string' ? value.slice(0, 1000) : '';
 
 // Accept only a validated document. React escapes every text and attribute.
-export function BlogContent({ document, assets }: { document: DocNode | null; assets: Asset[] }) {
+export function BlogContent({ document, assets, sponsored = false }: { document: DocNode | null; assets: Asset[]; sponsored?: boolean }) {
   if (!document) return <p role="status">This article content is not available in a supported format.</p>;
   const byId = new Map(assets.map(asset => [asset.id, asset]));
   const byUrl = new Map(assets.map(asset => [asset.public_url, asset]));
@@ -45,7 +46,7 @@ export function BlogContent({ document, assets }: { document: DocNode | null; as
           const href = safeLink(mark.attrs?.href);
           if (href) {
             const external = href.startsWith('https://') && new URL(href).origin !== new URL(blogConfig.origin).origin;
-            text = <a href={href} target="_blank" rel={external ? 'nofollow noopener noreferrer' : 'noopener noreferrer'} className="text-brand-cyan underline underline-offset-4">{text}</a>;
+            text = <a href={href} target="_blank" rel={blogLinkRel(external, sponsored, mark.attrs?.rel)} className="text-brand-cyan underline underline-offset-4">{text}</a>;
           }
         }
       }

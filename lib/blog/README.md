@@ -17,6 +17,10 @@ The existing Neon helper speaks Neon HTTP and silently falls back to seeds, so i
 
 Queries call Next's `connection()`; detail uses React request-local cache only. There is no persistent post cache: the next request observes admin publication changes without an invalidation hook. Sitemap is also dynamic. Database/configuration failures throw a sanitized error and are never translated to empty results, seeded posts or a missing-post 404. A successful exact published lookup with no row produces `notFound()` before rendering the detail.
 
+## Sponsored articles
+
+For a paid placement, set the existing post metadata JSON field `is_sponsored` to the boolean `true` before publishing. The detail page labels the article **Sponsored Content** above the headline and qualifies external body links with `rel="sponsored"`. For an individual paid link within otherwise editorial content, flag its link mark with `rel: "sponsored"` and put the reader-facing disclosure near the link. Preview the published markup; an unmarked legacy article will not be guessed to be paid. Keep paid-placement review, disclosure and link checks in the publishing workflow.
+
 ## Reuse
 
 Copy `lib/blog` and install `postgres`. Change `config.ts` (origin, route base, locales, media origins), `database.ts` environment/connection wiring, and `adapter.ts`/`seo.ts` to match the target app's existing view model and metadata helpers. Queries, document validation and URL safety are independent of UI. The renderer's classes are the BondsGame UI skin; adapt those tokens if necessary.

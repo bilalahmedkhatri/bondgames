@@ -1,22 +1,22 @@
 import type { Metadata } from 'next';
-import { Inter, Syne } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { ClientShell } from '@/components/ClientShell';
 import { SITE_NAME, SITE_URL, SITE_DESCRIPTION, isPreview } from '@/lib/seo';
 import { Analytics } from "@vercel/analytics/next"
 import Script from "next/script";
 
-const inter = Inter({
+const inter = localFont({
+  src: '../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
   variable: '--font-inter',
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
+  weight: '300 800',
   display: 'swap',
 });
 
-const syne = Syne({
+const syne = localFont({
+  src: '../node_modules/@fontsource-variable/syne/files/syne-latin-wght-normal.woff2',
   variable: '--font-syne',
-  subsets: ['latin'],
-  weight: ['700', '800'],
+  weight: '700 800',
   display: 'swap',
 });
 

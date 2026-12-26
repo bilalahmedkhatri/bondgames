@@ -14,10 +14,10 @@ import { ArticleCard } from '@/components/ArticleCard';
 import { GameCard } from '@/components/GameCard';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { CategoryBadge } from '@/components/ui/CategoryBadge';
+import { SPONSORED_CONTENT_LABEL } from '@/lib/blog/sponsorship';
 import { RatingBadge } from '@/components/ui/RatingBadge';
 import { BenchmarkChart } from '@/components/BenchmarkChart';
 import { CommunityPoll } from '@/components/CommunityPoll';
-import { NewsletterBanner } from '@/components/NewsletterBanner';
 import { Sidebar } from '@/components/Sidebar';
 
 import {
@@ -83,7 +83,7 @@ export default async function HomePage() {
           <div className="border-b border-brand-border pb-3 mb-3 flex items-center justify-between">
             <h2 className="font-heading text-sm font-black uppercase tracking-wider text-white flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-brand-red animate-pulse" />
-              Breaking Feed
+              Latest Stories
             </h2>
           </div>
 
@@ -91,7 +91,7 @@ export default async function HomePage() {
             {sideArticles.map((article) => (
               <article key={article.id} className="py-3 group">
                 <div className="flex items-center gap-2 text-[10px] font-mono text-brand-muted mb-1">
-                  <CategoryBadge label={article.category} size="xs" />
+                  <CategoryBadge label={article.isSponsored ? SPONSORED_CONTENT_LABEL : article.category} size="xs" />
                   <span>•</span>
                   <span className="flex items-center gap-1">
                     <Clock className="w-3 h-3 text-brand-amber" />
@@ -279,8 +279,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── SECTION 6: VIP NEWSLETTER CALLOUT ───────────────────────── */}
-      <NewsletterBanner />
     </div>
   );
 }

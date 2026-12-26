@@ -13,9 +13,12 @@
     "games:import": "node scripts/games-import.mjs",
     "test:b2": "node --test scripts/b2.test.mjs",
     "test:seo": "node --test scripts/seo.test.mjs",
+    "test:web": "node --test scripts/web-input.test.mjs",
     "check:seo": "node scripts/check-seo.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource-variable/syne": "^6.0.0",
     "@microsoft/clarity": "^1.0.2",
     "@neondatabase/serverless": "^1.2.0",
     "@vercel/analytics": "^2.0.1",

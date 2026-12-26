@@ -8,6 +8,7 @@ import Image from 'next/image';
 import type { Article } from '@/lib/types';
 import { formatArticleDate } from '@/lib/date-format';
 import { CategoryBadge } from '@/components/ui/CategoryBadge';
+import { SPONSORED_CONTENT_LABEL } from '@/lib/blog/sponsorship';
 import { Clock, User } from 'lucide-react';
 
 interface ArticleCardProps {
@@ -24,7 +25,7 @@ function FeatureCard({ article }: { article: Article }) {
           <Image src={article.thumbnail} alt={article.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" sizes="600px" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
           <div className="absolute bottom-3 left-3">
-            <CategoryBadge label={article.category} />
+            <CategoryBadge label={article.isSponsored ? SPONSORED_CONTENT_LABEL : article.category} />
           </div>
         </div>
         <div className="p-5 space-y-3">
@@ -51,7 +52,7 @@ function ListCard({ article }: { article: Article }) {
           <Image src={article.thumbnail} alt={article.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" sizes="112px" />
         </div>
         <div className="flex-1 min-w-0 space-y-1.5">
-          <CategoryBadge label={article.category} size="xs" />
+          <CategoryBadge label={article.isSponsored ? SPONSORED_CONTENT_LABEL : article.category} size="xs" />
           <h4 className="text-sm font-semibold text-white line-clamp-2 group-hover:text-brand-cyan transition-colors leading-snug">
             {article.title}
           </h4>
@@ -75,6 +76,7 @@ function MiniCard({ article }: { article: Article }) {
           <Image src={article.thumbnail} alt={article.title} fill className="object-cover" sizes="64px" />
         </div>
         <div className="flex-1 min-w-0">
+          {article.isSponsored && <span className="text-[10px] font-semibold text-brand-amber">{SPONSORED_CONTENT_LABEL}</span>}
           <p className="text-xs font-semibold text-white line-clamp-2 group-hover:text-brand-cyan transition-colors leading-snug">
             {article.title}
           </p>

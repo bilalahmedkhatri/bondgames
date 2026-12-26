@@ -19,7 +19,7 @@ export const mediaKitPage: PartnerPageContent = {
     {
       id: 'formats', title: 'Campaign formats to discuss',
       paragraphs: ['Availability and pricing are confirmed individually. A proposed format is not a booked placement until its scope, dates and terms have been agreed.'],
-      items: ['Clearly labelled sponsored articles that provide useful gaming or hardware information.', 'Display placements with dimensions, device coverage and duration agreed in advance.', 'Relevant product launches or partner features with a clear advertising disclosure.', 'Supporting social or newsletter distribution only where a channel and schedule have been confirmed.'],
+      items: ['Clearly labelled sponsored articles that provide useful gaming or hardware information.', 'Display placements with dimensions, device coverage and duration agreed in advance.', 'Relevant product launches or partner features with a clear advertising disclosure.', 'Additional promotion only where a channel and schedule have been confirmed in writing.'],
     },
     {
       id: 'creative-brief', title: 'Creative & campaign brief',
@@ -28,7 +28,7 @@ export const mediaKitPage: PartnerPageContent = {
     },
     {
       id: 'measurement', title: 'Measurement & editorial boundaries',
-      paragraphs: ['Agree reporting definitions, tracking links and any permitted measurement tools before launch. Forecasts should identify their source and assumptions; they are not guarantees of clicks, sales or search visibility.', 'A sponsorship does not purchase a favourable verdict or editorial control. Paid placements need a visible label, and paid links must be qualified as sponsored.'],
+      paragraphs: ['Agree reporting definitions, tracking links and any permitted measurement tools before launch. Forecasts should identify their source and assumptions; they are not guarantees of clicks, sales or search visibility.', 'We label paid articles Sponsored Content and mark paid links with rel="sponsored". Sponsorship buys placement for readers, not editorial control or ranking credit.'],
     },
   ],
   contact: { title: 'Request a campaign proposal', description: 'Use the existing advertising enquiry form to share your brief and ask for current availability, creative specifications and any verified audience reports.', label: 'Contact advertising', href: '/advertise' },
@@ -64,7 +64,7 @@ export const editorialGuidelinesPage: PartnerPageContent = {
     },
     {
       id: 'commercial-disclosures', title: 'Sponsored & affiliate content',
-      paragraphs: ['Sponsored articles must be visibly labelled. A commercial relationship does not justify hiding drawbacks or changing a conclusion. Paid links need a sponsored attribute, and affiliate relationships should be disclosed close to the relevant recommendation.', 'Editorial links should help readers understand or verify the article. Remove unrelated promotional links and disclose a contributor relationship with a linked company.'],
+      paragraphs: ['Place the Sponsored Content label above the headline. Qualify paid links with rel="sponsored" and disclose affiliate relationships near the relevant recommendation. A commercial relationship does not justify hiding drawbacks or changing a conclusion.', 'Review paid submissions for originality, accuracy and relevance to gaming or hardware readers. Reject pieces chiefly intended to benefit from BondsGame’s search ranking or pass ranking credit, even if their links are marked sponsored. Editorial references should help readers verify the article.'],
     },
     {
       id: 'corrections', title: 'Corrections & updates',
@@ -87,7 +87,7 @@ export const affiliatePolicyPage: PartnerPageContent = {
     {
       id: 'disclosures', title: 'Where disclosures belong',
       paragraphs: ['Readers should be able to identify a commercial recommendation before acting on it. An affiliate disclosure belongs near the relevant recommendations or purchase links, rather than relying only on a link to this policy.'],
-      items: ['Use plain language explaining that qualifying purchases may earn a commission.', 'Qualify paid or affiliate links with the sponsored attribute where a commercial relationship applies.', 'Label paid articles separately from ordinary editorial content; an affiliate disclosure is not a substitute for a sponsorship label.', 'Do not mark an ordinary source link as a paid endorsement when there is no such relationship.'],
+      items: ['Use plain language explaining that qualifying purchases may earn a commission.', 'Mark paid or commission-earning links with rel="sponsored".', 'Label paid articles separately from ordinary editorial content; an affiliate disclosure is not a substitute for a sponsorship label.', 'Do not mark an ordinary source link as a paid endorsement when there is no such relationship.'],
     },
     {
       id: 'independence', title: 'Recommendations & editorial independence',

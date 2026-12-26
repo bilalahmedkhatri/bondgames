@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import { getPost, listPosts } from '@/lib/blog/queries';
 import { postArticle } from '@/lib/blog/adapter';
 import { BlogContent } from '@/lib/blog/renderer';
+import { SPONSORED_CONTENT_LABEL } from '@/lib/blog/sponsorship';
 import { postSeo } from '@/lib/blog/seo';
 import { getCommentsByTarget } from '@/lib/db/comments';
 import { getGames } from '@/lib/db/games';
@@ -80,6 +81,11 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
           <header className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
               <CategoryBadge label={article.category} size="md" />
+              {article.isSponsored && (
+                <Link href="/editorial-guidelines#commercial-disclosures" className="rounded bg-brand-amber/15 px-2.5 py-1 text-xs font-bold text-brand-amber">
+                  {SPONSORED_CONTENT_LABEL}
+                </Link>
+              )}
               {article.isBreaking && (
                 <span className="px-2.5 py-1 rounded bg-brand-red text-white text-[11px] font-mono font-black uppercase tracking-wider flex items-center gap-1.5 shadow-md shadow-brand-red/20">
                   <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
@@ -128,7 +134,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
           />
 
           <div className="prose prose-invert max-w-none text-slate-200 leading-relaxed space-y-6 text-base sm:text-lg">
-            <BlogContent document={result.document} assets={result.assets} />
+            <BlogContent document={result.document} assets={result.assets} sponsored={article.isSponsored} />
           </div>
 
           {/* Tags */}

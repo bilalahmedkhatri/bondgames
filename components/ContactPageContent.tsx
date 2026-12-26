@@ -51,7 +51,8 @@ export function ContactPageContent({
       if (res.ok) {
         setSubmitted(true);
       } else {
-        setError('Transmission failure. Please try again.');
+        const result = await res.json().catch(() => null);
+        setError(typeof result?.error === 'string' ? result.error : 'Could not send the message. Please try again.');
       }
     } catch {
       setError('Connection failure.');

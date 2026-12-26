@@ -42,7 +42,10 @@ next-env.d.ts
 
 /docs
 /templates
-/scripts
+/scripts/*
+!/scripts/check-seo.mjs
+!/scripts/seo.test.mjs
+!/scripts/web-input.test.mjs
 /game-art
 tests/
 output/

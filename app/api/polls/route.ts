@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getPoll, recordVote } from '@/lib/db/poll';
+import { InputError, inputErrorResponse, readJsonInput, textInput } from '@/lib/api-input';
 
 export async function GET() {
   const poll = await getPoll();
@@ -8,14 +9,15 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
-    const { optionId } = body;
-    if (!optionId) {
-      return NextResponse.json({ error: 'optionId is required' }, { status: 400 });
+    const body = await readJsonInput(req);
+    const optionId = textInput(body.optionId, 'Poll option', 64);
+    const poll = await getPoll();
+    if ((body.pollId != null && body.pollId !== poll.id) || !poll.options.some(option => option.id === optionId)) {
+      throw new InputError('Choose an option from the current poll.');
     }
     const updatedPoll = await recordVote(optionId);
     return NextResponse.json(updatedPoll);
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message || 'Internal Server Error' }, { status: 500 });
+  } catch (error) {
+    return inputErrorResponse(error, 'Could not submit the vote. Please try again.');
   }
 }

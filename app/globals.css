@@ -51,8 +51,15 @@ body {
   animation: ticker 35s linear infinite;
 }
 
-.animate-ticker:hover {
+.animate-ticker:hover,
+.animate-ticker:focus-within {
   animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation: none;
+  }
 }
 
 /* Custom Webkit Scrollbar */

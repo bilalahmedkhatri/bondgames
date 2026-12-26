@@ -1,31 +1,19 @@
-'use client';
-
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
 
 export function TopTicker() {
-  const [currentDate, setCurrentDate] = useState('Oct 22, 2026');
-
-  useEffect(() => {
-    setCurrentDate(new Date().toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric'
-    }));
-  }, []);
-
   return (
     <div className="border-b border-brand-border bg-black/90 text-xs py-2 px-4 font-mono z-30 relative">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
         <div className="flex items-center gap-3 overflow-hidden">
           <span className="bg-brand-red text-white px-2.5 py-0.5 font-extrabold uppercase text-[10px] tracking-widest shrink-0 flex items-center gap-1.5 rounded-sm">
             <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-            BREAKING
+            IN FOCUS
           </span>
           <div className="overflow-hidden relative w-[280px] sm:w-[480px] md:w-[650px] lg:w-full text-brand-muted text-xs">
             <div className="animate-ticker space-x-8">
               <Link href="/games/gta-vi" className="hover:text-white transition-colors">
-                GTA VI Leaks: Rockstar Reportedly Targeting 60FPS Mode on PS5 Pro
+                Grand Theft Auto VI: game overview
               </Link>
               <span>•</span>
               <Link href="/hardware/rtx-5090-vs-4090" className="hover:text-white transition-colors">
@@ -33,15 +21,15 @@ export function TopTicker() {
               </Link>
               <span>•</span>
               <Link href="/games/monster-hunter-wilds" className="hover:text-white transition-colors">
-                Monster Hunter Wilds Hands-On: 20 Hours in Dynamic Ecosystem
+                Monster Hunter Wilds: game overview
               </Link>
               <span>•</span>
               <Link href="/games/cyberpunk-2077-phantom-liberty" className="hover:text-white transition-colors">
-                Cyberpunk 2077 Sequel 'Project Orion' Enters Full Pre-Production
+                Cyberpunk 2077: Phantom Liberty
               </Link>
               <span>•</span>
               <Link href="/hardware" className="hover:text-white transition-colors">
-                Steam Deck OLED vs ROG Ally X: 6-Month Reliability Verdict
+                Gaming hardware comparisons
               </Link>
             </div>
           </div>

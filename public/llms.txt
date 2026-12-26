@@ -2,7 +2,7 @@
 
 > BondsGame is a high-performance gaming news, review, and hardware benchmark web portal inspired by IGN, GameSpot, and Polygon, covering PC, PlayStation 5, Xbox Series X, and Nintendo Switch.
 
-BondsGame delivers in-depth editorial journalism, verified hardware frame-rate testing (including flagship GPU benchmarks like RTX 5090 vs RTX 4090), comprehensive game scorecards, and expert walkthrough guides.
+BondsGame publishes gaming news, game scorecards, walkthrough guides, and hardware specifications and comparisons, including RTX 5090 vs RTX 4090.
 
 Website: https://www.bondsgame.click
 
@@ -10,9 +10,9 @@ Website: https://www.bondsgame.click
 
 - [Latest Gaming News](https://www.bondsgame.click/news): Breaking industry news, studio acquisitions, publisher earnings, and patch breakdowns.
 - [Game Reviews & Scorecards](https://www.bondsgame.click/games): Rigorous editorial reviews, specs requirements, pros/cons, and verified scores (0-10) for AAA and indie releases.
-- [Hardware Testing Lab & Benchmarks](https://www.bondsgame.click/hardware): Real-world in-game FPS measurements across 4K Ultra and 1440p High, architectural deep dives, and flagship GPU showdowns.
-- [Curated Gaming Deals](https://www.bondsgame.click/deals): Verified discounts and bargain vaults across Steam, Epic Games Store, and PlayStation Network.
-- [Team, Creators & Staff](https://www.bondsgame.click/creators): Official verified team members, hardware test benches, specialized genres, and published dispatches.
+- [Hardware Testing Lab & Benchmarks](https://www.bondsgame.click/hardware): Hardware comparisons, benchmark figures and test settings. Consult the individual page for sources and methodology.
+- [Curated Gaming Deals](https://www.bondsgame.click/deals): Buying guides and retailer links. Check the retailer for current prices and availability.
+- [Team, Creators & Staff](https://www.bondsgame.click/creators): Contributor profiles and published work.
 - [Community Hub & Polls](https://www.bondsgame.click/community): Community voting on Game of the Year, active discussions, and gaming debates.
 
 ## Team, Creators & Staff

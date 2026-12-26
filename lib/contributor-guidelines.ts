@@ -1,5 +1,6 @@
 // Add the receiving email here to show a clickable contact link on the guest-post page.
 export const CONTRIBUTOR_EMAIL: string = 'merceralexrusskie@gmail.com';
+export const SPONSORED_PLACEMENT_POLICY = 'The fee covers editorial review, publication of approved content, and any promotion agreed in writing. Published paid articles are labelled Sponsored Content. Links included as part of the placement use rel="sponsored". Payment does not buy ranking credit, indexing, or a favourable review.';
 
 // Canonical pricing data - source of truth for all contribution packages.
 // Keep in sync with GuestPostSubmission.packageType in lib/types.ts.
@@ -12,8 +13,8 @@ export const contributorPackages = [
     price: '$120',
     per: '/ 5 articles',
     saving: 'Save $30 vs Standard',
-    description: 'Pre-purchase 5 sponsored articles at a discounted rate. Each post includes a permanent do-follow link and sponsored disclosure.',
-    features: ['5 sponsored articles', 'Permanent do-follow links', 'Priority scheduling', 'Dedicated account manager'],
+    description: 'Book five sponsored placements at a discounted rate. Each article is reviewed before it is approved for publication.',
+    features: ['5 sponsored articles', 'Priority scheduling', 'Dedicated account manager'],
     packageType: 'Bulk Package ($120 / 5 articles)' as const,
   },
   {
@@ -24,8 +25,8 @@ export const contributorPackages = [
     price: '$30',
     per: null,
     saving: null,
-    description: 'Sponsored placement with a permanent do-follow link. Must be disclosed as sponsored content.',
-    features: ['Byline & author bio', 'Permanent do-follow link', 'Sponsored label applied'],
+    description: 'Publish one approved sponsored article for BondsGame readers.',
+    features: ['Editorial review', 'Byline & author bio', 'Sponsored Content label'],
     packageType: 'Standard ($30)' as const,
   },
   {
@@ -36,8 +37,8 @@ export const contributorPackages = [
     price: '$50',
     per: null,
     saving: null,
-    description: 'Priority placement with do-follow link, homepage feature consideration, and newsletter inclusion.',
-    features: ['Everything in Standard', 'Homepage feature slot', 'Newsletter promotion'],
+    description: 'Get priority scheduling and consideration for a homepage feature. We confirm any additional promotion before you book.',
+    features: ['Everything in Standard', 'Priority scheduling', 'Homepage feature consideration'],
     packageType: 'Featured Editorial ($50)' as const,
   },
 ] as const;
@@ -57,7 +58,7 @@ export const contributorSections = [
     title: 'Why write for us',
     paragraphs: [],
     items: [
-      { title: 'Reach', description: 'Share your experience with readers interested in gaming and hardware. Newsletter and social promotion are considered by the editorial team; audience size and distribution are not guaranteed.' },
+      { title: 'Reach', description: 'Share your experience with gaming and hardware readers. Any additional promotion is confirmed before booking; audience size and distribution are not guaranteed.' },
       { title: 'Credit', description: 'Accepted articles include your byline and a short contributor bio. Include a photo you have permission to use and a relevant website or portfolio link.' },
       { title: 'Editorial support', description: 'We can work with you on the angle, outline and revisions so the finished article is clear and useful.' },
       { title: 'Payment', description: 'Any commissioned contributor fee and payment schedule must be agreed in writing before work starts. Sponsored placement fees are charges to advertisers, not payments to writers.' },
@@ -154,12 +155,13 @@ export const contributorSections = [
 export const contributorFaqs = [
   { question: 'Does BondsGame accept gaming guest posts?', answer: 'Yes. If you want to write for a gaming blog, pitch an original guide, tutorial, opinion piece or case study. Send a 200–300 word outline explaining who it helps, what they will learn and what first-hand experience you bring.' },
   { question: 'Do I need writing experience?', answer: 'No. You need a useful idea, relevant experience and a clear outline. Editorial feedback can help you turn that outline into an article.' },
-  { question: 'What is the Bulk Package?', answer: 'The Bulk Package lets you pre-purchase 5 sponsored articles for $120 — saving $30 compared to buying Standard placements individually. Each article includes a permanent do-follow link, priority scheduling, and a dedicated account manager. Contact the editorial team to get started.' },
-  { question: 'What is the difference between Standard and Featured Editorial?', answer: 'Standard ($30) includes a permanent do-follow link with sponsored disclosure. Featured Editorial ($50) adds homepage feature consideration and newsletter promotion on top of everything in Standard.' },
-  { question: 'Can I link to my company or portfolio?', answer: 'Yes, in your bio and where a link helps the reader. Disclose your connection. Paid placement links must be clearly disclosed as sponsored content.' },
+  { question: 'What is the Bulk Package?', answer: 'The Bulk Package costs $120 for five sponsored placements, saving $30 compared with five Standard placements. It includes priority scheduling and a dedicated account manager.' },
+  { question: 'What is the difference between Standard and Featured Editorial?', answer: 'Standard ($30) covers one approved sponsored article. Featured Editorial ($50) adds priority scheduling and consideration for a homepage feature.' },
+  { question: 'Can I link to my company or portfolio?', answer: 'Yes, where the link helps readers and the editorial team approves it. Disclose your connection. Links included as part of a paid placement use rel="sponsored"; ordinary editorial references are not paid links.' },
   { question: 'What word count do you prefer?', answer: 'We look for 1,200–2,500 words. Practical guides and installation walkthroughs typically work well at 1,500–2,000 words. Agree a target length with your editor before you start writing.' },
   { question: 'What formatting should I follow?', answer: 'Use clear H2/H3 headings, short paragraphs, and bullet points or numbered lists where helpful. Open with the problem, include real examples or screenshots, and close with actionable next steps. Avoid keyword stuffing and promotional language.' },
   { question: 'Can I republish my article on my own blog later?', answer: 'Ask your editor before republishing. Any waiting period, attribution and canonical link back to BondsGame must be agreed in writing.' },
   { question: 'What if my pitch is rejected?', answer: 'You are welcome to pitch again with a different topic or angle. A rejection does not prevent you from contributing in the future.' },
   { question: 'Are contributors paid, or do contributors pay?', answer: 'Sponsored placement fees are paid by the advertiser or submitting partner. Any separate commissioned writing fee must be agreed with the editor before work begins. Sending an enquiry does not arrange a contributor payment or guarantee publication.' },
+  { question: 'What should I confirm before paying?', answer: 'Confirm the package, fee, publication scope, agreed promotion, and any cancellation or refund terms in writing before paying. Sending an inquiry does not book a placement.' },
 ];

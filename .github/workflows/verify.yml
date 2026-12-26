@@ -1,0 +1,24 @@
+name: Verify
+
+on:
+  pull_request:
+  push:
+    branches: [bilal_main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node --test scripts/b2.test.mjs scripts/seo.test.mjs scripts/web-input.test.mjs
+      - run: npm run build
+      - run: npx --no-install tsc --noEmit

@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { pageMetadata } from '@/lib/seo';
+import { SPONSORED_PLACEMENT_POLICY } from '@/lib/contributor-guidelines';
 
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 
@@ -16,27 +17,31 @@ export default function TermsPage() {
           Terms of Service & Editorial Guidelines
         </h1>
         <p className="text-sm font-mono text-brand-muted">
-          Last revised: October 2026 • BondsGame Media Network
+          BondsGame Media Network
         </p>
       </div>
 
       <div className="prose prose-invert max-w-none text-slate-300 space-y-6 text-sm sm:text-base leading-relaxed">
         <h2 className="font-heading text-xl font-bold text-white">1. Editorial Independence & Review Standards</h2>
         <p>
-          At BondsGame, editorial scores (0 to 10) are determined entirely by independent reviewer evaluations. Review codes, hardware samples, and publisher briefings are accepted under the strict condition that editorial autonomy remains uncompromising. Publishers and advertisers hold no editorial oversight, advance copy review privileges, or scoring influence.
+          BondsGame controls its independent review scores, benchmark conclusions and recommendations. Review access, hardware samples, affiliate commissions and sponsorship do not buy a score, a favourable verdict or control over independent coverage.
         </p>
         <p><Link href="/editorial-guidelines" className="text-brand-cyan underline underline-offset-4">Read the full editorial guidelines</Link> for sourcing, reviews, benchmark methodology and corrections.</p>
 
         <h2 className="font-heading text-xl font-bold text-white">2. Affiliate Disclosures & Transparency</h2>
         <p>
-          Some product purchase links (e.g. Steam, PlayStation Store, Amazon, Best Buy) may generate an affiliate commission that supports our independent journalism. These links never influence review outcomes, benchmark conclusions, or product recommendations.
+          Where an affiliate arrangement applies, BondsGame may earn a commission from a qualifying purchase. We disclose that relationship near the link and mark commission-earning links with <code>rel=&quot;sponsored&quot;</code>. A retailer link alone does not indicate an affiliate relationship.
         </p>
         <p><Link href="/affiliate-policy" className="text-brand-cyan underline underline-offset-4">Read the affiliate policy</Link> for link disclosures, retailer purchases and commercial relationships.</p>
 
         <h2 className="font-heading text-xl font-bold text-white">3. Contributor & Sponsored Content Guidelines</h2>
         <p>
-          All sponsored content, sponsored hardware tests, and paid guest posts are clearly marked with a dedicated disclaimer tag. Paid placement links must use rel=&quot;sponsored&quot;. Publication does not guarantee search indexing or rankings. All external claims regarding hardware performance must meet verifiable lab benchmark standards.
+          {SPONSORED_PLACEMENT_POLICY}
         </p>
+        <p>
+          Before booking, confirm the package, fee, publication scope, any agreed promotion, and the applicable cancellation or refund terms in writing. Sending an inquiry does not book a placement or commit you to pay.
+        </p>
+        <p><Link href="/submit-post#sponsored-content" className="text-brand-cyan underline underline-offset-4">View sponsored article packages</Link>.</p>
       </div>
     </div>
   );

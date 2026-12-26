@@ -26,11 +26,13 @@ export function CommunityPoll({ pollId, question, options: initialOptions, total
   const [totalVotes, setTotalVotes] = useState(initialTotal);
   const [voted, setVoted] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const total = Math.max(totalVotes, options.reduce((a, o) => a + o.votes, 0));
 
   async function handleVote(optionId: string) {
     if (voted || loading) return;
+    setError('');
     setLoading(true);
     try {
       const res = await fetch('/api/polls', {
@@ -42,7 +44,12 @@ export function CommunityPoll({ pollId, question, options: initialOptions, total
         setOptions((prev) => prev.map((o) => o.id === optionId ? { ...o, votes: o.votes + 1 } : o));
         setTotalVotes((v) => v + 1);
         setVoted(optionId);
+      } else {
+        const result = await res.json().catch(() => null);
+        setError(typeof result?.error === 'string' ? result.error : 'Could not submit the vote. Please try again.');
       }
+    } catch {
+      setError('Could not submit the vote. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -57,6 +64,7 @@ export function CommunityPoll({ pollId, question, options: initialOptions, total
       </div>
 
       <p className="font-heading text-sm font-bold text-white mb-4 leading-snug">{question}</p>
+      {error && <p role="alert" className="mb-3 text-xs text-red-400">{error}</p>}
 
       {/* Options */}
       <div className="space-y-3">

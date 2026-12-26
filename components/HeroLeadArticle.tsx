@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { Article } from '@/lib/types';
 import { formatArticleDate } from '@/lib/date-format';
+import { SPONSORED_CONTENT_LABEL } from '@/lib/blog/sponsorship';
 import { Clock, MessageSquare, ArrowRight } from 'lucide-react';
 
 interface HeroLeadArticleProps {
@@ -21,7 +22,8 @@ export function HeroLeadArticle({ article, className = '' }: HeroLeadArticleProp
           src={article.coverImage || article.thumbnail}
           alt={article.title}
           fill
-          priority
+          loading="eager"
+          fetchPriority="high"
           className="object-cover group-hover:scale-105 transition-transform duration-700 opacity-80"
           sizes="(max-width: 1024px) 100vw, 75vw"
         />
@@ -49,7 +51,7 @@ export function HeroLeadArticle({ article, className = '' }: HeroLeadArticleProp
           {/* Metadata */}
           <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-brand-muted">
             <span className="text-brand-red font-bold uppercase tracking-wider">
-              {article.category}
+              {article.isSponsored ? SPONSORED_CONTENT_LABEL : article.category}
             </span>
             <span>•</span>
             <span className="text-white font-medium">By {article.author}</span>

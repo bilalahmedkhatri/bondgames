@@ -6,7 +6,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ArticleCard } from '@/components/ArticleCard';
 import { GameCard } from '@/components/GameCard';
 import { BenchmarkChart } from '@/components/BenchmarkChart';
-import { Creator, GameReview, HardwareBenchmarkRow } from '@/lib/types';
+import type { Article, Creator, Game, GameReview, HardwareBenchmarkRow } from '@/lib/types';
 import { 
   ShieldCheck, 
   Cpu, 
@@ -27,7 +27,16 @@ interface CreatorProfileViewProps {
   validGameSlugs?: string[];
   benchmarks?: HardwareBenchmarkRow[];
   reviews?: GameReview[];
-  blogPosts?: any[];
+  blogPosts?: {
+    id: number;
+    slug: string;
+    title: string;
+    excerpt?: string | null;
+    cover_image?: string | null;
+    category_name?: string | null;
+    author_name?: string | null;
+    published_at?: Date | string | null;
+  }[];
 }
 
 export function CreatorProfileView({
@@ -47,38 +56,48 @@ export function CreatorProfileView({
   }));
 
   // Articles published strictly by this creator from blog_posts table
-  const displayArticles = blogPosts.map(p => ({
-    id: `blog-${p.id}`,
-    slug: p.slug,
-    title: p.title,
-    excerpt: p.excerpt || 'Read the full dispatch on BondsGame.',
-    coverImage: p.cover_image || 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80',
-    category: p.category_name || 'Editorial',
-    author: p.author_name || creator.name,
-    publishedAt: p.published_at ? new Date(p.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recent',
-    readTime: '5 min read',
-    commentCount: 0,
-    viewCount: 1250,
-    isLead: false,
-    isBreaking: false,
-  }));
+  const displayArticles = blogPosts.map<Article>(p => {
+    const cover = p.cover_image || 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80';
+    const excerpt = p.excerpt || 'Read the full dispatch on BondsGame.';
+    return {
+      id: `blog-${p.id}`,
+      slug: p.slug,
+      title: p.title,
+      subtitle: excerpt,
+      excerpt,
+      content: '',
+      coverImage: cover,
+      thumbnail: cover,
+      category: p.category_name || 'Editorial',
+      author: p.author_name || creator.name,
+      publishedAt: p.published_at ? String(p.published_at) : '',
+      readTime: 5,
+      commentCount: 0,
+      viewCount: 0,
+      tags: [],
+    };
+  });
 
   // Games scored strictly by this creator from game_reviews table
-  const displayGames = reviews.map(r => ({
+  const displayGames = reviews.map<Game>(r => ({
     id: r.id,
     slug: r.gameSlug,
     title: r.gameTitle,
-    excerpt: r.verdictSummary || 'Tested and scored under rigorous laboratory conditions.',
+    excerpt: r.verdictSummary || '',
+    description: r.verdictSummary || '',
     coverImage: r.coverImage || 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80',
-    genres: r.genres && r.genres.length > 0 ? r.genres : ['Action', 'RPG'],
-    platforms: r.platforms && r.platforms.length > 0 ? r.platforms : ['PC', 'PS5 Pro'],
-    releaseStatus: 'Released' as const,
-    developer: 'Editorial Certified',
-    publisher: 'Verified Score',
+    heroImage: r.heroImage || r.coverImage || '',
+    genres: r.genres || [],
+    platforms: r.platforms || [],
+    releaseDate: r.releaseDate || null,
+    releaseStatus: 'Released',
+    developer: '',
+    publisher: '',
     rating: r.score,
     verdict: {
       score: r.score,
-      summary: r.verdictSummary || 'Outstanding gaming achievement.',
+      summary: r.verdictSummary || '',
+      badge: '',
       pros: r.pros || [],
       cons: r.cons || []
     }
@@ -89,7 +108,7 @@ export function CreatorProfileView({
   const totalGamesScored = displayGames.length > 0 ? displayGames.length : (creator.stats?.gamesScored || 0);
   const averageRating = displayGames.length > 0 
     ? (displayGames.reduce((acc, g) => acc + (g.rating || 0), 0) / displayGames.length).toFixed(1)
-    : (creator.stats?.averageScore || 9.2);
+    : (creator.stats?.averageScore ?? '—');
 
   return (
     <div className="max-w-7xl mx-auto lg:px-0 md:px-4 px-3 py-6 space-y-12">
@@ -358,7 +377,7 @@ export function CreatorProfileView({
 
         {displayArticles.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {displayArticles.map((article: any) => (
+            {displayArticles.map(article => (
               <ArticleCard key={article.id} article={article} variant="feature" />
             ))}
           </div>
@@ -384,7 +403,7 @@ export function CreatorProfileView({
 
         {displayGames.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {displayGames.map((game: any) => (
+            {displayGames.map(game => (
               <GameCard
                 key={game.id}
                 game={game}

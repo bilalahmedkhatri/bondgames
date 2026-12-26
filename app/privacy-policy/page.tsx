@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { pageMetadata } from '@/lib/seo';
 
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
@@ -15,20 +16,22 @@ export default function PrivacyPolicyPage() {
           Privacy Policy
         </h1>
         <p className="text-sm font-mono text-brand-muted">
-          Effective: October 2026 • BondsGame Privacy Office
+          BondsGame
         </p>
       </div>
 
       <div className="prose prose-invert max-w-none text-slate-300 space-y-6 text-sm sm:text-base leading-relaxed">
         <h2 className="font-heading text-xl font-bold text-white">Information We Collect</h2>
         <p>
-          We collect minimal telemetry necessary to deliver fast, secure page loads, community voting integrity, and newsletter subscriptions. We do not sell your personal data or browsing behavior to third-party data brokers.
+          If you contact us about editorial work, sponsorship or advertising, we use the details you send, including your reply address, to review the request and follow up. If you submit a comment, your display name and comment may appear publicly. When you vote in a poll, we use your selected option to calculate the results.
         </p>
 
-        <h2 className="font-heading text-xl font-bold text-white">Cookies & Local Storage</h2>
+        <h2 className="font-heading text-xl font-bold text-white">Analytics & Cookies</h2>
         <p>
-          We utilize essential local storage mechanisms to store your UI preferences (dark mode, search history) and prevent duplicate votes on interactive community polls.
+          We use Vercel Analytics, Ahrefs Analytics and Microsoft Clarity to understand site usage and identify usability issues. These services may use cookies or similar technologies to measure visits and interactions. Retailers linked from BondsGame apply their own privacy policies.
         </p>
+        <h2 className="font-heading text-xl font-bold text-white">Privacy Requests</h2>
+        <p>For a question about your information or a request to correct or remove it, <Link href="/contact#contact-form" className="text-brand-cyan underline underline-offset-4">contact the BondsGame team</Link>. Include the affected page or submission if you know it. Do not include passwords or payment card details.</p>
       </div>
     </div>
   );
