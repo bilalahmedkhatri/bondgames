@@ -152,6 +152,7 @@ export const contributorSections = [
 ];
 
 export const contributorFaqs = [
+  { question: 'Does BondsGame accept gaming guest posts?', answer: 'Yes. If you want to write for a gaming blog, pitch an original guide, tutorial, opinion piece or case study. Send a 200–300 word outline explaining who it helps, what they will learn and what first-hand experience you bring.' },
   { question: 'Do I need writing experience?', answer: 'No. You need a useful idea, relevant experience and a clear outline. Editorial feedback can help you turn that outline into an article.' },
   { question: 'What is the Bulk Package?', answer: 'The Bulk Package lets you pre-purchase 5 sponsored articles for $120 — saving $30 compared to buying Standard placements individually. Each article includes a permanent do-follow link, priority scheduling, and a dedicated account manager. Contact the editorial team to get started.' },
   { question: 'What is the difference between Standard and Featured Editorial?', answer: 'Standard ($30) includes a permanent do-follow link with sponsored disclosure. Featured Editorial ($50) adds homepage feature consideration and newsletter promotion on top of everything in Standard.' },

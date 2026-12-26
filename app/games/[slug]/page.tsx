@@ -17,6 +17,7 @@ import { SpecsTable } from '@/components/ui/SpecsTable';
 import { ShareButtons } from '@/components/ui/ShareButtons';
 import { CommentSection } from '@/components/CommentSection';
 import { GameCard } from '@/components/GameCard';
+import { pcRequirementsNotes } from './pc-requirements';
 import {
   Calendar,
   Building,
@@ -52,6 +53,8 @@ export default async function GameDetailPage({ params }: GamePageProps) {
   if (!game) {
     notFound();
   }
+
+  const pcRequirements = pcRequirementsNotes[game.slug];
 
   const [comments, relatedGames, allArticles] = await Promise.all([
     getCommentsByTarget(game.slug, 'game'),
@@ -223,13 +226,13 @@ export default async function GameDetailPage({ params }: GamePageProps) {
           </section>
 
           {/* System Requirements Table */}
-          {game.specs && (
+          {(game.specs || pcRequirements) && (
             <section className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Monitor className="w-5 h-5 text-brand-cyan" />
                   <h2 className="font-heading text-2xl font-bold text-white">
-                    System Requirements (PC)
+                    {pcRequirements?.heading ?? 'System Requirements (PC)'}
                   </h2>
                 </div>
                 <Link
@@ -239,7 +242,15 @@ export default async function GameDetailPage({ params }: GamePageProps) {
                   <Cpu className="w-3.5 h-3.5" /> Hardware Lab Benchmarks →
                 </Link>
               </div>
-              <SpecsTable specs={game.specs} />
+              {pcRequirements && (
+                <p className="text-sm leading-relaxed text-slate-300">
+                  {pcRequirements.note}{' '}
+                  <a href={pcRequirements.sourceUrl} className="text-brand-cyan underline underline-offset-4 hover:text-white">
+                    {pcRequirements.sourceName}
+                  </a>
+                </p>
+              )}
+              {game.specs && <SpecsTable specs={game.specs} />}
 
               {/* Contextual Hardware Lab Bridge Banner */}
               <div className="p-4 rounded-xl bg-gradient-to-r from-brand-surface via-brand-surface to-brand-bg border border-brand-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-lg">
