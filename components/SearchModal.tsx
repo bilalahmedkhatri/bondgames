@@ -41,7 +41,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
     const query = inputRef.current?.value.trim();
     if (query) {
       onClose();
-      router.push(`/games?q=${encodeURIComponent(query)}`);
+      router.push(`/search?q=${encodeURIComponent(query)}`);
     }
   };
 

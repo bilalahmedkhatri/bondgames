@@ -7,7 +7,7 @@ import { companyLinks } from '@/lib/company-navigation';
 const socialLinks = [
   { platform: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/bondsgame/' },
   { platform: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/bondsgame/' },
-  { platform: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/bondsgame/' },
+  { platform: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/bondsgameclick' },
 ] as const;
 
 type SocialPlatform = (typeof socialLinks)[number]['platform'];

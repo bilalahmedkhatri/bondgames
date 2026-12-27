@@ -17,7 +17,7 @@ export function PartnerInfoPage({ content, eyebrow = 'BondsGame partners', relat
     <div className="max-w-5xl mx-auto lg:px-0 md:px-4 p-3 space-y-10">
       <Breadcrumbs items={[{ label: content.title }]} />
 
-      <header className="max-w-3xl space-y-4 border-b border-brand-border pb-8">
+      <header className="max-w-5xl space-y-4 border-b border-brand-border pb-8">
         <p className="text-xs font-mono font-bold uppercase tracking-widest text-brand-cyan">{eyebrow}</p>
         <h1 className="font-heading text-3xl sm:text-5xl font-black tracking-tight text-white">{content.title}</h1>
         <p className="text-sm sm:text-base leading-relaxed text-brand-muted">{content.introduction}</p>
