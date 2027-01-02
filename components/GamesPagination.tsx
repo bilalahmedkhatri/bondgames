@@ -1,6 +1,3 @@
-'use client';
-
-import { useRouter } from 'next/navigation';
 import { Pagination } from '@/components/Pagination';
 
 interface GamesPaginationProps {
@@ -16,9 +13,7 @@ interface GamesPaginationProps {
 }
 
 export function GamesPagination({ page, totalPages, params }: GamesPaginationProps) {
-  const router = useRouter();
-
-  const goToPage = (nextPage: number) => {
+  const hrefForPage = (nextPage: number) => {
     const search = new URLSearchParams();
     if (params.q) search.set('q', params.q);
     if (params.genre && params.genre !== 'all') search.set('genre', params.genre);
@@ -28,8 +23,8 @@ export function GamesPagination({ page, totalPages, params }: GamesPaginationPro
     if (nextPage > 1) search.set('page', String(nextPage));
 
     const query = search.toString();
-    router.push(query ? `/games?${query}` : '/games');
+    return query ? `/games?${query}` : '/games';
   };
 
-  return <Pagination page={page} totalPages={totalPages} onPageChange={goToPage} className="pt-2" />;
+  return <Pagination page={page} totalPages={totalPages} hrefForPage={hrefForPage} className="pt-2" />;
 }

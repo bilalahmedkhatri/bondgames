@@ -52,3 +52,7 @@ output/
 .playwright-cli/
 /gsc
 .text.txt
+
+# Business operations tooling (exports remain private in ignored output/)
+!/scripts/sales.mjs
+!/scripts/sales.test.mjs

@@ -1,0 +1,12 @@
+.env*
+output/**
+.codex/**
+.agents/**
+.git/**
+node_modules/**
+.next/**
+.vercel/**
+gsc/**
+game-art/**
+tests/**
+*.tsbuildinfo

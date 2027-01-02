@@ -50,6 +50,7 @@ export function CreatorProfileView({
   const validGameSlugSet = validGameSlugs ? new Set(validGameSlugs) : null;
   // Format benchmark results strictly for this creator's rig
   const chartResults = benchmarks.map(b => ({
+    id: b.id,
     hardware: b.hardwareName,
     score: b.fpsScore,
     resolution: b.resolution,

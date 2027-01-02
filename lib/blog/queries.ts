@@ -93,6 +93,17 @@ export async function publishedIndex() {
 }
 
 
+/** Lightweight links for the public news hub, independent of filtered pages. */
+export async function publishedStoryLinks(locale: string) {
+  if (!supported(locale)) return [];
+  await connection();
+  return readQuery(async sql => await sql<{ slug: string; title: string }[]>`
+    SELECT slug, title FROM public.blog_posts
+    WHERE status = 'published' AND locale = ${locale}
+    ORDER BY published_at DESC, id DESC
+  `);
+}
+
 export async function publishedCategories(locale: string) {
   if (!supported(locale)) return [];
   await connection();

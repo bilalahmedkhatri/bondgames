@@ -1,0 +1,11 @@
+const fs=require('node:fs'),ts=require('typescript'),Module=require('node:module'),assert=require('node:assert/strict');
+Module._extensions['.tsx']=(m,p)=>m._compile(ts.transpileModule(fs.readFileSync(p,'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText,p);
+const {BenchmarkChart}=require('../components/BenchmarkChart.tsx');
+const hardware='RTX 4090 OC (Bilal Ahmed Test Rig)';
+const rows=[{id:41,hardware,score:100,resolution:'4K'},{id:42,hardware,score:130,resolution:'1440p'}];
+const keys=results=>BenchmarkChart({results}).props.children[1].props.children.map(row=>row.key);
+assert.deepEqual(keys(rows),['41','42']);
+assert.deepEqual(keys([...rows].reverse()),['42','41']);
+const legacy=[{hardware,score:100},{hardware,score:130}];
+assert.equal(new Set(keys(legacy)).size,2);
+console.log('PASS: repeated hardware rows have unique keys; database keys survive reordering; legacy rows remain distinct.');

@@ -101,8 +101,8 @@ function byFrequency(values: string[]): string[] {
     .map(([value]) => value);
 }
 
-export async function getGameFacets(): Promise<GameFacets> {
-  const games = await getGames();
+export async function getGameFacets(catalogue?: Game[]): Promise<GameFacets> {
+  const games = catalogue ?? await getGames();
   return {
     genres: byFrequency(games.flatMap((game) => game.genres)),
     platforms: byFrequency(games.flatMap((game) => game.platforms)),

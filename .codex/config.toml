@@ -1,0 +1,4 @@
+# BondsGame only: loaded from this repository; does not change user-wide MCP settings.
+# Project-scoped Vercel MCP URLs were removed; requests must use the IDs in operations/vercel-setup.md.
+[mcp_servers.vercel_bondsgame]
+url = "https://mcp.vercel.com"

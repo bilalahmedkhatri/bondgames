@@ -87,6 +87,7 @@ export interface SystemSpec {
 }
 
 export interface BenchmarkResult {
+  id?: number;
   hardware: string;
   score: number;
   unit?: string;
@@ -163,7 +164,7 @@ export interface ComparisonMetric {
 }
 
 export interface GuestPostSubmission {
-  id: string | number;
+  id: number;
   title: string;
   draftUrl: string;
   authorName: string;
@@ -176,7 +177,7 @@ export interface GuestPostSubmission {
 }
 
 export interface AdInquiry {
-  id: string | number;
+  id: number;
   companyName: string;
   contactName: string;
   email: string;
@@ -187,7 +188,7 @@ export interface AdInquiry {
 }
 
 export interface ContactMessage {
-  id: string | number;
+  id: number;
   name: string;
   email: string;
   subject: string;

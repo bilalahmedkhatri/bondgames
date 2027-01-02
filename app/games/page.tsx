@@ -2,11 +2,12 @@ import React from 'react';
 import { pageMetadata } from '@/lib/seo';
 
 import Link from 'next/link';
-import { getGamesPage, getGameFacets } from '@/lib/db/games';
+import { getGames, getGamesPage, getGameFacets } from '@/lib/db/games';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { GameCard } from '@/components/GameCard';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { GamesPagination } from '@/components/GamesPagination';
+import { ContentDirectory } from '@/components/ContentDirectory';
 import { SlidersHorizontal, Gamepad2 } from 'lucide-react';
 
 const PAGE_SIZE = 12;
@@ -57,7 +58,7 @@ export default async function GameCataloguePage({ searchParams }: GamesPageProps
   const query = params.q || '';
   const requestedPage = Math.max(1, Number.parseInt(params.page || '1', 10) || 1);
 
-  const [result, facets] = await Promise.all([
+  const [result, catalogue] = await Promise.all([
     getGamesPage({
       genre: genre !== 'all' ? genre : undefined,
       platform: platform !== 'all' ? platform : undefined,
@@ -67,10 +68,13 @@ export default async function GameCataloguePage({ searchParams }: GamesPageProps
       page: requestedPage,
       pageSize: PAGE_SIZE,
     }),
-    getGameFacets(),
+    getGames(),
   ]);
+  const facets = await getGameFacets(catalogue);
 
   const { games, total, page, totalPages } = result;
+  const visibleSlugs = new Set(games.map(game => game.slug));
+  const showDirectory = requestedPage === 1 && !query.trim() && genre.toLowerCase() === 'all' && platform.toLowerCase() === 'all' && status.toLowerCase() === 'all' && sort === 'popular';
   const currentParams = { q: query, genre, platform, status, sort };
   const genres = ['all', ...facets.genres];
   const platforms = ['all', ...facets.platforms];
@@ -180,6 +184,11 @@ export default async function GameCataloguePage({ searchParams }: GamesPageProps
       )}
 
       <GamesPagination page={page} totalPages={totalPages} params={currentParams} />
+      <ContentDirectory
+        title="More Games in the Catalogue"
+        description="Find more game reviews, platform details and PC requirements."
+        items={showDirectory ? catalogue.filter(game => !visibleSlugs.has(game.slug)).map(game => ({ href: `/games/${game.slug}`, title: game.title })) : []}
+      />
     </div>
   );
 }

@@ -100,6 +100,8 @@ export function Footer() {
               <li><Link href="/games?sort=rating" rel="nofollow" className="hover:text-white transition-colors">Game Reviews</Link></li>
               <li><Link href="/hardware" className="hover:text-white transition-colors">Hardware Benchmarks</Link></li>
               <li><Link href="/news" className="hover:text-white transition-colors">Live News Wire</Link></li>
+              <li><Link href="/deals" className="hover:text-white transition-colors">Gaming Deals</Link></li>
+              <li><Link href="/community" className="hover:text-white transition-colors">Community & Polls</Link></li>
             </ul>
           </div>
 

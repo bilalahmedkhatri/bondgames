@@ -2,13 +2,7 @@ import React, { cache } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { absoluteUrl, isPreview } from '@/lib/seo';
-import { 
-  getCreators, 
-  getCreatorBySlug, 
-  getCreatorBenchmarks, 
-  getCreatorGameReviews, 
-  getCreatorBlogPosts 
-} from '@/lib/db/creators';
+import { getCreatorProfileBySlug } from '@/lib/db/creators';
 import { getGames } from '@/lib/db/games';
 import { CreatorProfileView } from '@/components/CreatorProfileView';
 
@@ -16,7 +10,7 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-const getCreator = cache(getCreatorBySlug);
+const getCreatorProfile = cache(getCreatorProfileBySlug);
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -24,10 +18,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: 'Creator Not Found | BondsGame' };
   }
 
-  const creator = await getCreator(slug);
-  if (!creator || creator.slug !== slug) {
+  const profile = await getCreatorProfile(slug);
+  if (!profile) {
     return { title: 'Creator Not Found | BondsGame' };
   }
+  const { creator } = profile;
 
   return {
     title: `${creator.name} - ${creator.role}`,
@@ -53,18 +48,12 @@ export default async function CreatorIndividualPage({ params }: PageProps) {
     notFound();
   }
 
-  const creator = await getCreator(slug);
-  if (!creator || creator.slug !== slug) {
+  const profile = await getCreatorProfile(slug);
+  if (!profile) {
     notFound();
   }
-
-  const [allCreators, allGames, benchmarks, reviews, blogPosts] = await Promise.all([
-    getCreators(),
-    getGames(),
-    getCreatorBenchmarks(creator.id),
-    getCreatorGameReviews(creator.id),
-    getCreatorBlogPosts(creator.id),
-  ]);
+  const { creator, allCreators, benchmarks, reviews, blogPosts } = profile;
+  const allGames = await getGames();
 
   return (
     <CreatorProfileView

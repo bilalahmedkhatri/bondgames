@@ -90,6 +90,24 @@ export async function runQuery<T = any>(sqlQuery: string, params: any[] = []): P
 // Backward compatibility alias for modules importing runNeonQuery
 export const runNeonQuery = runQuery;
 
+/** Reserve one connection for a bounded group of public profile reads. */
+export async function runReadOnlyTransaction<T>(query: (sql: postgres.TransactionSql) => Promise<T>): Promise<T> {
+  const sql = getSqlClient();
+  if (!sql) throw new Error('Profile database is not configured.');
+  return await sql.begin('read only', async transaction => {
+    await transaction`SET LOCAL statement_timeout = '8s'`;
+    await transaction`SET LOCAL lock_timeout = '2s'`;
+    return query(transaction);
+  }) as T;
+}
+
+/** Inquiries must never report success when persistence failed. */
+export async function runRequiredQuery<T = Record<string, unknown>>(query: string, params: any[] = []): Promise<T[]> {
+  const sql = getSqlClient();
+  if (!sql) throw new Error('Inquiry database is not configured.');
+  return await sql.unsafe(query, params) as unknown as T[];
+}
+
 /**
  * Initializes database tables in Supabase / PostgreSQL if connected.
  * Follows the relational model: creators (parent) -> blog_posts, game_reviews, hardware_benchmarks.

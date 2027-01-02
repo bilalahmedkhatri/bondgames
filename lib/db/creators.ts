@@ -1,5 +1,5 @@
 import { Creator, GameReview, HardwareBenchmarkRow } from '../types';
-import { runQuery } from './neon';
+import { isDatabaseConfigured, runQuery, runReadOnlyTransaction } from './neon';
 
 export const INITIAL_CREATORS: Creator[] = [
   {
@@ -349,8 +349,8 @@ const TEAM_GROUP_ORDER = `CASE team_group
   WHEN 'management' THEN 0 WHEN 'engineer' THEN 1 WHEN 'developer' THEN 2
   WHEN 'marketer' THEN 3 WHEN 'analyst' THEN 4 ELSE 5 END`;
 
-export async function getCreators(): Promise<Creator[]> {
-  const rows = await runQuery<any>(
+export async function getCreators(query = runQuery): Promise<Creator[]> {
+  const rows = await query<any>(
     `SELECT * FROM creators ORDER BY is_founder DESC, ${TEAM_GROUP_ORDER}, name ASC`
   );
   if (rows && rows.length > 0) {
@@ -359,8 +359,8 @@ export async function getCreators(): Promise<Creator[]> {
   return INITIAL_CREATORS;
 }
 
-export async function getCreatorBySlug(slug: string): Promise<Creator | undefined> {
-  const rows = await runQuery<any>('SELECT * FROM creators WHERE slug = $1 LIMIT 1', [slug]);
+export async function getCreatorBySlug(slug: string, query = runQuery): Promise<Creator | undefined> {
+  const rows = await query<any>('SELECT * FROM creators WHERE slug = $1 LIMIT 1', [slug]);
   if (rows && rows.length > 0) {
     return mapDbRowToCreator(rows[0]);
   }
@@ -370,8 +370,8 @@ export async function getCreatorBySlug(slug: string): Promise<Creator | undefine
 /**
  * Fetches real hardware benchmarks linked to a creator from Supabase hardware_benchmarks
  */
-export async function getCreatorBenchmarks(creatorId: string | number): Promise<HardwareBenchmarkRow[]> {
-  const rows = await runQuery<any>(
+export async function getCreatorBenchmarks(creatorId: string | number, query = runQuery): Promise<HardwareBenchmarkRow[]> {
+  const rows = await query<any>(
     'SELECT * FROM hardware_benchmarks WHERE creator_id = $1 ORDER BY fps_score DESC',
     [creatorId]
   );
@@ -394,8 +394,8 @@ export async function getCreatorBenchmarks(creatorId: string | number): Promise<
 /**
  * Fetches real game reviews linked to a creator from Supabase game_reviews
  */
-export async function getCreatorGameReviews(creatorId: string | number): Promise<GameReview[]> {
-  const rows = await runQuery<any>(
+export async function getCreatorGameReviews(creatorId: string | number, query = runQuery): Promise<GameReview[]> {
+  const rows = await query<any>(
     'SELECT * FROM game_reviews WHERE creator_id = $1 ORDER BY score DESC',
     [creatorId]
   );
@@ -424,8 +424,8 @@ export async function getCreatorGameReviews(creatorId: string | number): Promise
 /**
  * Fetches blog posts linked to a creator from Supabase blog_posts
  */
-export async function getCreatorBlogPosts(creatorId: string | number): Promise<any[]> {
-  const rows = await runQuery<any>(
+export async function getCreatorBlogPosts(creatorId: string | number, query = runQuery): Promise<any[]> {
+  const rows = await query<any>(
     `SELECT p.id, p.slug, p.title, p.excerpt, p.published_at, p.author_name, p.author_designation,
             a.public_url as cover_image, c.name as category_name
      FROM blog_posts p
@@ -436,4 +436,26 @@ export async function getCreatorBlogPosts(creatorId: string | number): Promise<a
     [creatorId]
   );
   return rows || [];
+}
+
+/** Keep the profile's related reads on one reserved connection. Mixing these
+ * independent queries on the shared pool could leave a queued review read
+ * unsettled. The transaction supplies local query/lock timeouts. */
+export async function getCreatorProfileBySlug(slug: string) {
+  const load = async (query: typeof runQuery) => {
+    const creator = await getCreatorBySlug(slug, query);
+    if (!creator || creator.slug !== slug) return undefined;
+
+    const allCreators = await getCreators(query);
+    const benchmarks = await getCreatorBenchmarks(creator.id, query);
+    const reviews = await getCreatorGameReviews(creator.id, query);
+    const blogPosts = await getCreatorBlogPosts(creator.id, query);
+    return { creator, allCreators, benchmarks, reviews, blogPosts };
+  };
+
+  // Preserve the existing local seed workflow when no database is configured.
+  if (!isDatabaseConfigured) return load(runQuery);
+  return runReadOnlyTransaction(sql => load(async <T>(text: string, params: any[] = []) =>
+    await sql.unsafe(text, params) as unknown as T[]
+  ));
 }

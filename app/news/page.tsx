@@ -1,13 +1,14 @@
 import React from 'react';
 import { pageMetadata } from '@/lib/seo';
 
-import { listPosts, publishedCategories } from '@/lib/blog/queries';
+import { listPosts, publishedCategories, publishedStoryLinks } from '@/lib/blog/queries';
 import { postArticle } from '@/lib/blog/adapter';
-import { blogConfig } from '@/lib/blog/config';
+import { blogConfig, blogPath } from '@/lib/blog/config';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 
 import { ArticleCard } from '@/components/ArticleCard';
 import { NewsPagination } from '@/components/NewsPagination';
+import { ContentDirectory } from '@/components/ContentDirectory';
 
 import Link from 'next/link';
 
@@ -29,12 +30,15 @@ export default async function NewsHubPage({ searchParams }: NewsPageProps) {
   const currentCategory = params.category || 'all';
   const requestedPage = Math.max(1, Number.parseInt(params.page || '1', 10) || 1);
 
-  const [result, databaseCategories] = await Promise.all([
+  const showDirectory = currentCategory === 'all' && requestedPage === 1;
+  const [result, databaseCategories, storyLinks] = await Promise.all([
     listPosts('en', requestedPage, blogConfig.pageSize, currentCategory !== 'all' ? currentCategory : undefined),
     publishedCategories('en'),
+    showDirectory ? publishedStoryLinks('en') : Promise.resolve([]),
   ]);
 
   const allArticles = result.posts.map(post => postArticle(post));
+  const visibleSlugs = new Set(allArticles.map(article => article.slug));
   const categories = [{ slug: 'all', name: 'All Dispatches' }, ...databaseCategories];
 
   return (
@@ -109,6 +113,11 @@ export default async function NewsHubPage({ searchParams }: NewsPageProps) {
 
         <NewsPagination page={result.page} totalPages={result.totalPages} category={currentCategory} />
       </div>
+      <ContentDirectory
+        title="More Stories & Guides"
+        description="Explore earlier reporting, game guides and hardware coverage."
+        items={storyLinks.filter(post => !visibleSlugs.has(post.slug)).map(post => ({ href: blogPath('en', post.slug), title: post.title }))}
+      />
     </div>
   );
 }

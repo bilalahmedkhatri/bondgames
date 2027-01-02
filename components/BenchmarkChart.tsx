@@ -37,7 +37,7 @@ export function BenchmarkChart({ results, unit = 'FPS', title, maxValue, classNa
           const pct = Math.min((r.score / max) * 100, 100);
           const gradient = PALETTE[i % PALETTE.length];
           return (
-            <div key={r.hardware}>
+            <div key={r.id ?? `${r.hardware}:${r.gameSlug ?? r.href ?? r.resolution ?? ''}:${i}`}>
               <div className="flex items-center justify-between mb-1.5">
                 {(r.gameSlug || r.href) ? (
                   <Link
